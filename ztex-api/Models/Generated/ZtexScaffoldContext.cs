@@ -22950,7 +22950,7 @@ public partial class ZtexScaffoldContext : DbContext
 
             entity.Property(e => e.Id).HasColumnName("ID");
             entity.Property(e => e.SysId)
-                .ValueGeneratedOnAdd()
+                .ValueGeneratedNever()
                 .HasColumnName("SysID");
             entity.Property(e => e.交期更改)
                 .HasMaxLength(50)
