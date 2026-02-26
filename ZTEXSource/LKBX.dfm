@@ -1,0 +1,1820 @@
+object FrmLKBX: TFrmLKBX
+  Left = 15
+  Top = 97
+  BorderStyle = bsSingle
+  Caption = #20184#27454#30003#35831#21333#30331#35760
+  ClientHeight = 652
+  ClientWidth = 928
+  Color = clBtnFace
+  Font.Charset = ANSI_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -12
+  Font.Name = #23435#20307
+  Font.Style = []
+  OldCreateOrder = False
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCloseQuery = FormCloseQuery
+  OnCreate = FormCreate
+  OnResize = FormResize
+  OnShow = FormShow
+  PixelsPerInch = 96
+  TextHeight = 12
+  object MsgPnl: TAutoPanel
+    Left = 296
+    Top = 216
+    Width = 185
+    Height = 41
+    BevelInner = bvLowered
+    Caption = #27491#22312#23457#25209#21333#25454','#35831#31245#20505'...'
+    Color = clYellow
+    TabOrder = 2
+    Visible = False
+  end
+  object AutoPanel1: TAutoPanel
+    Left = 0
+    Top = 0
+    Width = 928
+    Height = 41
+    Align = alTop
+    BevelInner = bvLowered
+    TabOrder = 0
+    object Label1: TLabel
+      Left = 339
+      Top = 8
+      Width = 105
+      Height = 21
+      Caption = #20184#27454#30003#35831#21333
+      Font.Charset = ANSI_CHARSET
+      Font.Color = clMaroon
+      Font.Height = -21
+      Font.Name = #23435#20307
+      Font.Style = []
+      ParentFont = False
+    end
+    object Label2: TLabel
+      Left = 689
+      Top = 14
+      Width = 60
+      Height = 12
+      Caption = #25253' '#38144' '#21333#21495
+    end
+    object NoBox: TcxTextEdit
+      Tag = 99
+      Left = 755
+      Top = 9
+      Properties.ReadOnly = True
+      Style.Color = clBtnFace
+      TabOrder = 0
+      Width = 161
+    end
+  end
+  object pnlMain: TAutoPanel
+    Left = 0
+    Top = 41
+    Width = 928
+    Height = 572
+    AutoChildPosTop = True
+    AutoChildHeight = True
+    Align = alClient
+    BevelInner = bvLowered
+    TabOrder = 1
+    object Splitter3: TSplitter
+      Left = 2
+      Top = 216
+      Width = 924
+      Height = 3
+      Cursor = crVSplit
+      Align = alTop
+      OnMoved = Splitter1Moved
+      ExplicitLeft = 923
+      ExplicitTop = 194
+      ExplicitWidth = 52
+    end
+    object PnlHdr: TAutoPanel
+      Left = 2
+      Top = 2
+      Width = 924
+      Height = 214
+      Align = alTop
+      BevelInner = bvLowered
+      BevelOuter = bvNone
+      TabOrder = 0
+      object Bevel1: TBevel
+        Left = 0
+        Top = 164
+        Width = 921
+        Height = 23
+      end
+      object Label3: TLabel
+        Left = 11
+        Top = 40
+        Width = 48
+        Height = 12
+        Caption = #30003#35831#26085#26399
+      end
+      object Label4: TLabel
+        Left = 11
+        Top = 15
+        Width = 48
+        Height = 12
+        Caption = #20184#27454#25688#35201
+      end
+      object Label5: TLabel
+        Left = 687
+        Top = 64
+        Width = 60
+        Height = 12
+        Caption = #39046'  '#27454'  '#20154
+      end
+      object Label6: TLabel
+        Left = 230
+        Top = 64
+        Width = 60
+        Height = 12
+        Caption = #25910' '#27454' '#21333#20301
+      end
+      object Label7: TLabel
+        Left = 11
+        Top = 89
+        Width = 48
+        Height = 12
+        Caption = #25903#20184#26041#24335
+      end
+      object Label8: TLabel
+        Left = 687
+        Top = 89
+        Width = 60
+        Height = 12
+        Caption = #38134#34892#31080#25454#21495
+      end
+      object Label9: TLabel
+        Left = 687
+        Top = 15
+        Width = 60
+        Height = 12
+        Caption = #25903' '#20184' '#37329#39069
+      end
+      object Label10: TLabel
+        Left = 230
+        Top = 89
+        Width = 60
+        Height = 12
+        Caption = #25910' '#27454' '#38134#34892
+      end
+      object Label11: TLabel
+        Left = 23
+        Top = 117
+        Width = 36
+        Height = 12
+        Caption = #32463#21150#20154
+      end
+      object Label18: TLabel
+        Left = 230
+        Top = 40
+        Width = 60
+        Height = 12
+        Caption = #35746'  '#21333'  '#21495
+      end
+      object Label31: TLabel
+        Left = 218
+        Top = 170
+        Width = 72
+        Height = 12
+        Caption = #25910#21040#21457#31080#26085#26399
+      end
+      object Label32: TLabel
+        Left = 458
+        Top = 170
+        Width = 60
+        Height = 12
+        Hint = #25910#21040#21457#31080#37329#39069
+        Alignment = taRightJustify
+        Caption = #25910#21040#21457#31080#39069
+        Font.Charset = GB2312_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -12
+        Font.Name = #23435#20307
+        Font.Style = []
+        ParentFont = False
+        ParentShowHint = False
+        ShowHint = True
+        WordWrap = True
+      end
+      object Label36: TLabel
+        Left = 687
+        Top = 142
+        Width = 60
+        Height = 12
+        Hint = #23454#38469#20184#27454#26102#38388
+        Caption = #23454#20184#27454#26102#38388
+        Font.Charset = ANSI_CHARSET
+        Font.Color = clMaroon
+        Font.Height = -12
+        Font.Name = #23435#20307
+        Font.Style = []
+        ParentFont = False
+        ParentShowHint = False
+        ShowHint = True
+      end
+      object Label16: TLabel
+        Left = 11
+        Top = 64
+        Width = 48
+        Height = 12
+        Caption = #23458#25143#31616#31216
+      end
+      object Label14: TLabel
+        Left = 687
+        Top = 168
+        Width = 60
+        Height = 12
+        Caption = #25910#21040#21457#31080#21495
+      end
+      object Label13: TLabel
+        Left = 230
+        Top = 115
+        Width = 60
+        Height = 12
+        Caption = #38134' '#34892' '#36134#21495
+      end
+      object Label15: TLabel
+        Left = 21
+        Top = 137
+        Width = 36
+        Height = 24
+        Caption = #21512#21516#21495#13#10#21450#29992#36884
+      end
+      object Label17: TLabel
+        Left = 687
+        Top = 37
+        Width = 60
+        Height = 12
+        Caption = #32422#23450#20184#27454#26399
+      end
+      object cxDBDateEdit1: TcxDBDateEdit
+        Left = 66
+        Top = 36
+        DataBinding.DataField = #26085#26399
+        DataBinding.DataSource = LKBXs
+        TabOrder = 3
+        Width = 154
+      end
+      object ZyBox: TcxDBTextEdit
+        Left = 66
+        Top = 11
+        DataBinding.DataField = #25688#35201
+        DataBinding.DataSource = LKBXs
+        TabOrder = 0
+        Width = 615
+      end
+      object LBRBox: TcxDBComboBox
+        Left = 753
+        Top = 62
+        DataBinding.DataField = #39046#27454#20154
+        DataBinding.DataSource = LKBXs
+        TabOrder = 8
+        Width = 161
+      end
+      object ZFFSBox: TcxDBComboBox
+        Left = 66
+        Top = 87
+        DataBinding.DataField = #25903#20184#26041#24335
+        DataBinding.DataSource = LKBXs
+        Properties.Items.Strings = (
+          #29616#37329
+          #29616#37329#25903#31080
+          #36716#24080#25903#31080
+          #38134#34892#27719#31080
+          #30005#27719)
+        TabOrder = 9
+        Width = 154
+      end
+      object PJHBox: TcxDBTextEdit
+        Tag = 99
+        Left = 753
+        Top = 87
+        DataBinding.DataField = #31080#25454#21495
+        DataBinding.DataSource = LKBXs
+        TabOrder = 11
+        Width = 161
+      end
+      object ZFJEBox: TcxDBCurrencyEdit
+        Left = 804
+        Top = 11
+        DataBinding.DataField = #25903#20184#37329#39069
+        DataBinding.DataSource = LKBXs
+        ParentFont = False
+        Properties.AssignedValues.EditFormat = True
+        Properties.DecimalPlaces = 2
+        Properties.DisplayFormat = ',0.00'
+        Properties.OnValidate = ZFJEBoxPropertiesValidate
+        TabOrder = 2
+        Width = 110
+      end
+      object ZFYHBox: TcxDBComboBox
+        Left = 296
+        Top = 87
+        DataBinding.DataField = #25903#20184#38134#34892
+        DataBinding.DataSource = LKBXs
+        TabOrder = 10
+        Width = 385
+      end
+      object JBRBox: TcxDBComboBox
+        Left = 66
+        Top = 113
+        DataBinding.DataField = #32463#21150#20154
+        DataBinding.DataSource = LKBXs
+        TabOrder = 13
+        Width = 154
+      end
+      object BBBox: TcxDBComboBox
+        Left = 753
+        Top = 11
+        DataBinding.DataField = #25903#20184#24065#21035
+        DataBinding.DataSource = LKBXs
+        TabOrder = 1
+        Width = 51
+      end
+      object BoxSFSDFP: TcxDBCheckBox
+        Tag = 99
+        Left = 11
+        Top = 166
+        Caption = #26159#21542#25910#21040#21457#31080
+        DataBinding.DataField = #26159#21542#25910#21040#21457#31080
+        DataBinding.DataSource = LKBXs
+        Properties.Alignment = taRightJustify
+        Properties.Glyph.Data = {
+          46050000424D46050000000000003600000028000000240000000C0000000100
+          18000000000010050000130B0000130B00000000000000000000F0F0F0F0F0F0
+          F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0
+          F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0
+          F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0
+          F0F0F0F0F0F0F0F0F01B1B1B0000000000000000000000000000000000000000
+          00000000222222F0F0F0F0F0F01B1B1B00000000000000000000000000000000
+          00000000000000001B1B1BF0F0F0F0F0F0222222000000000000000000000000
+          000000000000000000000000141414F0F0F0F0F0F0000000FFFFFFFFFFFFFFFF
+          FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000F0F0F0F0F0F0000000FFFFFFFF
+          FFFFB7B7B1DEDED8FFFFFFFFFFFFFFFFFFFFFFFF000000F0F0F0F0F0F0000000
+          FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000F0F0F0F0F0
+          F0000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000F0
+          F0F0F0F0F0000000FFFFFF9F9F860202840E0E72D2D2B9FFFFFFFFFFFFFFFFFF
+          000000F0F0F0F0F0F0000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+          FFFFFFFF000000F0F0F0F0F0F0000000FFFFFFFFFFFFFDFDFDFDFDFDFDFDFDFD
+          FDFDFFFFFFFFFFFF000000F0F0F0F0F0F0000000B7B7AC02027E0202FF0202F7
+          1A1A64CFCFBCFFFFFFFFFFFF000000F0F0F0F0F0F0000000FFFFFFFFFFFFFFFF
+          FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000F0F0F0F0F0F0000000FFFFFFFF
+          FFFFFDFDFDFDFDFDFDFDFDFDFDFDFFFFFFFFFFFF000000F0F0F0F0F0F0000000
+          4949C90202FF7474FC4848FB0202F41A1A64CACAB4FFFFFF000000F0F0F0F0F0
+          F0000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000F0
+          F0F0F0F0F0000000FFFFFFFFFFFFFDFDFDFDFDFDFDFDFDFDFDFDFFFFFFFFFFFF
+          000000F0F0F0F0F0F00000008282FF5858F5FFFFFDFFFFFF3434FE0202FC0B0B
+          62D6D6C9000000F0F0F0F0F0F0000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+          FFFFFFFFFFFFFFFF000000F0F0F0F0F0F0000000FFFFFFFFFFFFFDFDFDFDFDFD
+          FDFDFDFDFDFDFFFFFFFFFFFF000000F0F0F0F0F0F0000000FFFFFFFFFFFFFFFF
+          FFFCFCFEFFFFFF4040FF0202F65353AC000000F0F0F0F0F0F0000000FFFFFFFF
+          FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000F0F0F0F0F0F0000000
+          FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000F0F0F0F0F0
+          F0000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF2929F26161FF000000F0
+          F0F0F0F0F0000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+          505050F0F0F0F0F0F0000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+          FFFFFFFF000000F0F0F0F0F0F0000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+          FFFFFFFFFFFFFFFF000000F0F0F0F0F0F0000000FFFFFFFFFFFFFFFFFFFFFFFF
+          FFFFFFFFFFFFFFFFFFFFFFFF000000F0F0F0F0F0F02A2A2A0000000000000000
+          00000000000000000000000000000000323232F0F0F0F0F0F000000000000000
+          00000000000000000000000000000000000000002A2A2AF0F0F0F0F0F0000000
+          000000000000000000000000000000000000000000000000232323F0F0F0F0F0
+          F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0
+          F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0
+          F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0
+          F0F0F0F0F0F0F0F0F0F0}
+        Properties.GlyphCount = 3
+        Properties.ReadOnly = False
+        TabOrder = 17
+        Width = 94
+      end
+      object SPRQBox: TcxDBDateEdit
+        Tag = 99
+        Left = 296
+        Top = 168
+        DataBinding.DataField = #25910#21457#31080#26085#26399
+        DataBinding.DataSource = LKBXs
+        Properties.DateOnError = deNull
+        Properties.ReadOnly = False
+        Properties.ValidateOnEnter = False
+        Style.Color = clWhite
+        TabOrder = 20
+        Width = 154
+      end
+      object FPJEBox: TcxDBCurrencyEdit
+        Tag = 99
+        Left = 520
+        Top = 166
+        DataBinding.DataField = #21457#31080#37329#39069
+        DataBinding.DataSource = LKBXs
+        Properties.DecimalPlaces = 2
+        Properties.DisplayFormat = #65509'0.00;'#65509'-0.00'
+        Properties.EditFormat = ',0.00'
+        Properties.ReadOnly = False
+        Style.Color = clWhite
+        TabOrder = 18
+        Width = 161
+      end
+      object SJFKRQBox: TcxDBDateEdit
+        Tag = 99
+        Left = 753
+        Top = 138
+        DataBinding.DataField = #23454#38469#20184#27454#26102#38388
+        DataBinding.DataSource = LKBXs
+        TabOrder = 16
+        Width = 161
+      end
+      object DDHBox: TcxDBButtonEdit
+        Left = 296
+        Top = 36
+        DataBinding.DataField = #35746#21333#21495
+        DataBinding.DataSource = LKBXs
+        Properties.Buttons = <
+          item
+            Default = True
+            Kind = bkEllipsis
+          end>
+        Properties.OnButtonClick = DDHBoxPropertiesButtonClick
+        Properties.OnValidate = DDHBoxPropertiesValidate
+        TabOrder = 4
+        Width = 385
+      end
+      object LKDWBox: TcxDBMRUEdit
+        Left = 296
+        Top = 62
+        DataBinding.DataField = #39046#27454#21333#20301
+        DataBinding.DataSource = LKBXs
+        Properties.OnButtonClick = LKDWBoxPropertiesButtonClick
+        TabOrder = 7
+        Width = 385
+      end
+      object KHJCBox: TcxDBButtonEdit
+        Left = 66
+        Top = 62
+        DataBinding.DataField = #23458#25143#31616#31216
+        DataBinding.DataSource = LKBXs
+        Properties.Buttons = <
+          item
+            Default = True
+            Kind = bkEllipsis
+          end>
+        Properties.OnButtonClick = KHJCBoxPropertiesButtonClick
+        Properties.OnValidate = KHJCBoxPropertiesValidate
+        TabOrder = 6
+        Width = 154
+      end
+      object SDFPHBox: TcxDBTextEdit
+        Tag = 99
+        Left = 753
+        Top = 166
+        DataBinding.DataField = #21407#22987#21457#31080#21495#30721
+        DataBinding.DataSource = LKBXs
+        TabOrder = 19
+        Width = 161
+      end
+      object cxDBTextEdit2: TcxDBTextEdit
+        Tag = 99
+        Left = 296
+        Top = 113
+        DataBinding.DataField = #38134#34892#36134#21495
+        DataBinding.DataSource = LKBXs
+        TabOrder = 14
+        Width = 385
+      end
+      object cxDBTextEdit4: TcxDBTextEdit
+        Tag = 99
+        Left = 66
+        Top = 138
+        DataBinding.DataField = #21512#21516#21495#21450#29992#36884
+        DataBinding.DataSource = LKBXs
+        TabOrder = 15
+        Width = 615
+      end
+      object BoxSFYF: TcxDBCheckBox
+        Tag = 99
+        Left = 681
+        Top = 112
+        Caption = #26159#21542#24050#20184#27454' '
+        DataBinding.DataField = #26159#21542#24050#20184
+        DataBinding.DataSource = LKBXs
+        Properties.Alignment = taRightJustify
+        Properties.Glyph.Data = {
+          46050000424D46050000000000003600000028000000240000000C0000000100
+          18000000000010050000130B0000130B00000000000000000000F0F0F0F0F0F0
+          F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0
+          F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0
+          F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0
+          F0F0F0F0F0F0F0F0F01B1B1B0000000000000000000000000000000000000000
+          00000000222222F0F0F0F0F0F01B1B1B00000000000000000000000000000000
+          00000000000000001B1B1BF0F0F0F0F0F0222222000000000000000000000000
+          000000000000000000000000141414F0F0F0F0F0F0000000FFFFFFFFFFFFFFFF
+          FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000F0F0F0F0F0F0000000FFFFFFFF
+          FFFFB7B7B1DEDED8FFFFFFFFFFFFFFFFFFFFFFFF000000F0F0F0F0F0F0000000
+          FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000F0F0F0F0F0
+          F0000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000F0
+          F0F0F0F0F0000000FFFFFF9F9F860202840E0E72D2D2B9FFFFFFFFFFFFFFFFFF
+          000000F0F0F0F0F0F0000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+          FFFFFFFF000000F0F0F0F0F0F0000000FFFFFFFFFFFFFDFDFDFDFDFDFDFDFDFD
+          FDFDFFFFFFFFFFFF000000F0F0F0F0F0F0000000B7B7AC02027E0202FF0202F7
+          1A1A64CFCFBCFFFFFFFFFFFF000000F0F0F0F0F0F0000000FFFFFFFFFFFFFFFF
+          FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000F0F0F0F0F0F0000000FFFFFFFF
+          FFFFFDFDFDFDFDFDFDFDFDFDFDFDFFFFFFFFFFFF000000F0F0F0F0F0F0000000
+          4949C90202FF7474FC4848FB0202F41A1A64CACAB4FFFFFF000000F0F0F0F0F0
+          F0000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000F0
+          F0F0F0F0F0000000FFFFFFFFFFFFFDFDFDFDFDFDFDFDFDFDFDFDFFFFFFFFFFFF
+          000000F0F0F0F0F0F00000008282FF5858F5FFFFFDFFFFFF3434FE0202FC0B0B
+          62D6D6C9000000F0F0F0F0F0F0000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+          FFFFFFFFFFFFFFFF000000F0F0F0F0F0F0000000FFFFFFFFFFFFFDFDFDFDFDFD
+          FDFDFDFDFDFDFFFFFFFFFFFF000000F0F0F0F0F0F0000000FFFFFFFFFFFFFFFF
+          FFFCFCFEFFFFFF4040FF0202F65353AC000000F0F0F0F0F0F0000000FFFFFFFF
+          FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000F0F0F0F0F0F0000000
+          FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000F0F0F0F0F0
+          F0000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF2929F26161FF000000F0
+          F0F0F0F0F0000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+          505050F0F0F0F0F0F0000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+          FFFFFFFF000000F0F0F0F0F0F0000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+          FFFFFFFFFFFFFFFF000000F0F0F0F0F0F0000000FFFFFFFFFFFFFFFFFFFFFFFF
+          FFFFFFFFFFFFFFFFFFFFFFFF000000F0F0F0F0F0F02A2A2A0000000000000000
+          00000000000000000000000000000000323232F0F0F0F0F0F000000000000000
+          00000000000000000000000000000000000000002A2A2AF0F0F0F0F0F0000000
+          000000000000000000000000000000000000000000000000232323F0F0F0F0F0
+          F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0
+          F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0
+          F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0
+          F0F0F0F0F0F0F0F0F0F0}
+        Properties.GlyphCount = 3
+        Properties.ReadOnly = False
+        TabOrder = 12
+        Width = 94
+      end
+      object cxDBDateEdit2: TcxDBDateEdit
+        Tag = 99
+        Left = 753
+        Top = 36
+        DataBinding.DataField = #32422#23450#20184#27454#26399
+        DataBinding.DataSource = LKBXs
+        TabOrder = 5
+        Width = 161
+      end
+    end
+    object PnlDtl: TAutoPanel
+      Left = 2
+      Top = 219
+      Width = 924
+      Height = 332
+      Align = alClient
+      BevelInner = bvLowered
+      BevelOuter = bvNone
+      TabOrder = 1
+      object Splitter1: TSplitter
+        Left = 556
+        Top = 1
+        Height = 330
+        Align = alRight
+        OnMoved = Splitter1Moved
+        ExplicitLeft = 728
+        ExplicitTop = 48
+        ExplicitHeight = 100
+      end
+      object GroupBox1: TGroupBox
+        Left = 1
+        Top = 1
+        Width = 555
+        Height = 330
+        Align = alClient
+        Caption = #20184#27454#39033#30446#26126#32454
+        TabOrder = 0
+        object PnlTool: TAutoPanel
+          Left = 525
+          Top = 14
+          Width = 28
+          Height = 314
+          Align = alRight
+          BevelInner = bvLowered
+          BevelOuter = bvNone
+          TabOrder = 1
+          object AppRecBtn: TSpeedButton
+            Left = 3
+            Top = 14
+            Width = 22
+            Height = 46
+            Cursor = crHandPoint
+            Glyph.Data = {
+              F6000000424DF600000000000000760000002800000010000000100000000100
+              0400000000008000000000000000000000001000000003000000000000000000
+              80000080000000808000800000008000800080800000C0C0C000808080000000
+              FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00DDDDDDDDDDDD
+              DDDDDDDDDDDDDDDDDDDDDDDDDD0000DDDDDDDDDDDD0BB0DDDDDDDDDDDD0BB0DD
+              DDDDDDDDDD0BB0DDDDDDDD00000BB00000DDDD0BBBBBBBBBB0DDDD0BBBBBBBBB
+              B0DDDD00000BB00000DDDDDDDD0BB0DDDDDDDDDDDD0BB0DDDDDDDDDDDD0BB0DD
+              DDDDDDDDDD0000DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD}
+            Layout = blGlyphTop
+            OnClick = AppRecBtnClick
+          end
+          object DelRecBtn: TSpeedButton
+            Left = 3
+            Top = 79
+            Width = 22
+            Height = 46
+            Cursor = crHandPoint
+            Glyph.Data = {
+              36030000424D3603000000000000360000002800000010000000100000000100
+              1800000000000003000000000000000000000000000000000000FFFFFFFFFFFF
+              FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+              FFFFFFFFFFFFFFFFFFFFFFFFFFBFBFBF3F3FBF3F3F7FFFFFFFFFFFFFFFFFFFFF
+              FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF7F7FBF7F7FBFFFFFFFFFFFFF7F7FBF
+              0000DF0000DF3F3F7FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFBFBF
+              BF7F7F9FFFFFFFFFFFFFFFFFFF7F7FBF0000FF0000FF0000DF7F7F9FFFFFFFFF
+              FFFFFFFFFFFFFFFFFFFFFFBFBFBF3F3F5F7F7FBFFFFFFFFFFFFFFFFFFFFFFFFF
+              3F3FDF0000FF0000FF3F3F7FBFBFBFFFFFFFFFFFFFFFFFFFBFBFBF3F3F5F3F3F
+              7FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF3F3FDF0000FF0000DF3F3F5FBF
+              BFBFFFFFFFBFBFBF3F3F5F0000DF7F7FBFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+              FFFFFFFFFFFF3F3FDF0000FF0000DF3F3F5F7F7F7F3F3F5F0000DF3F3FDFFFFF
+              FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF3F3FDF0000FF00
+              00DF00007F0000DF3F3FDFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+              FFFFFFFFFFFFFFFFFF7F7F7F0000DF0000FF0000FF0000DF7F7F9FFFFFFFFFFF
+              FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFBFBFBF3F3F5F0000DF00
+              00FF0000FF0000DF3F3F5FBFBFBFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+              FFFFFF7F7F7F3F3F5F0000DF0000FF3F3FDFFFFFFF3F3FDF0000DF3F3F5FBFBF
+              BFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF3F3F7F00003F0000DF0000FF3F3FDFFF
+              FFFFFFFFFFFFFFFF3F3FDF0000BF3F3F5FBFBFBFFFFFFFFFFFFFFFFFFF7F7F7F
+              0000DF0000FF0000FF3F3FDFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF3F3FDF0000
+              BF3F3F5FBFBFBFFFFFFFFFFFFF7F7FBF0000FF0000FF3F3FDFFFFFFFFFFFFFFF
+              FFFFFFFFFFFFFFFFFFFFFFFFFFFF7F7FBF3F3F9F7F7F9FFFFFFFFFFFFFBFBFBF
+              7F7FBF7F7FBFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+              FFBFBFBFBFBFBFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+              FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF}
+            Layout = blGlyphTop
+            OnClick = DelRecBtnClick
+          end
+        end
+        object cxGrid1: TcxGrid
+          Left = 2
+          Top = 14
+          Width = 523
+          Height = 314
+          Align = alClient
+          TabOrder = 0
+          object View1: TcxGridDBTableView
+            NavigatorButtons.ConfirmDelete = False
+            NavigatorButtons.Insert.Visible = False
+            NavigatorButtons.Delete.Visible = False
+            NavigatorButtons.Edit.Visible = False
+            NavigatorButtons.Post.Visible = False
+            NavigatorButtons.Cancel.Visible = False
+            NavigatorButtons.Refresh.Visible = False
+            NavigatorButtons.Filter.Visible = False
+            DataController.DataSource = LKBXMxs
+            DataController.Summary.DefaultGroupSummaryItems = <>
+            DataController.Summary.FooterSummaryItems = <
+              item
+                Format = #20849'0'#26465
+                Kind = skCount
+                Column = View1XM
+              end
+              item
+                Format = ',0.00'
+                Kind = skSum
+                FieldName = #37329#39069
+                Column = View1JE
+              end>
+            DataController.Summary.SummaryGroups = <>
+            OptionsBehavior.FocusCellOnTab = True
+            OptionsBehavior.FocusFirstCellOnNewRecord = True
+            OptionsBehavior.GoToNextCellOnEnter = True
+            OptionsBehavior.FocusCellOnCycle = True
+            OptionsCustomize.ColumnFiltering = False
+            OptionsCustomize.ColumnGrouping = False
+            OptionsCustomize.ColumnHidingOnGrouping = False
+            OptionsCustomize.ColumnsQuickCustomization = True
+            OptionsCustomize.ColumnsQuickCustomizationMaxDropDownCount = 15
+            OptionsData.Appending = True
+            OptionsSelection.MultiSelect = True
+            OptionsView.NavigatorOffset = 10
+            OptionsView.Footer = True
+            OptionsView.GroupByBox = False
+            OptionsView.Indicator = True
+            object View1XH: TcxGridDBColumn
+              DataBinding.FieldName = #24207#21495
+              Visible = False
+              Width = 36
+            end
+            object View1XM: TcxGridDBColumn
+              DataBinding.FieldName = #39033#30446
+              PropertiesClassName = 'TcxTextEditProperties'
+              HeaderAlignmentHorz = taCenter
+              HeaderAlignmentVert = vaCenter
+              Width = 167
+            end
+            object View1JE: TcxGridDBColumn
+              DataBinding.FieldName = #37329#39069
+              PropertiesClassName = 'TcxCurrencyEditProperties'
+              Properties.DisplayFormat = ',0.00;-,0.00'
+              HeaderAlignmentHorz = taCenter
+              HeaderAlignmentVert = vaCenter
+              Width = 97
+            end
+            object View1SM: TcxGridDBColumn
+              DataBinding.FieldName = #35828#26126
+              PropertiesClassName = 'TcxBlobEditProperties'
+              Properties.BlobEditKind = bekMemo
+              Properties.BlobPaintStyle = bpsText
+              HeaderAlignmentHorz = taCenter
+              HeaderAlignmentVert = vaCenter
+              Width = 200
+            end
+          end
+          object Level1: TcxGridLevel
+            GridView = View1
+          end
+        end
+      end
+      object GroupBox2: TGroupBox
+        Left = 559
+        Top = 1
+        Width = 364
+        Height = 330
+        Align = alRight
+        Caption = #20184#27454#30003#35831#22791#27880#21450#38468#20214
+        TabOrder = 1
+        object Splitter2: TSplitter
+          Left = 2
+          Top = 220
+          Width = 360
+          Height = 3
+          Cursor = crVSplit
+          Align = alBottom
+          ExplicitTop = 14
+          ExplicitWidth = 239
+        end
+        object AttGrpBox: TGroupBox
+          Left = 2
+          Top = 223
+          Width = 360
+          Height = 105
+          Align = alBottom
+          Caption = #38543#21333#38468#20214
+          TabOrder = 1
+          object attListBox: TcxListBox
+            Tag = 99
+            Left = 2
+            Top = 14
+            Width = 356
+            Height = 89
+            Align = alClient
+            ItemHeight = 12
+            PopupMenu = pm1
+            Style.Color = clGray
+            TabOrder = 0
+            OnKeyPress = attListBoxKeyPress
+            OnMouseDown = attListBoxMouseDown
+          end
+        end
+        object cxDBMemo1: TcxDBMemo
+          Left = 2
+          Top = 14
+          Align = alClient
+          DataBinding.DataField = #22791#27880
+          DataBinding.DataSource = LKBXs
+          Properties.ScrollBars = ssBoth
+          TabOrder = 0
+          Height = 206
+          Width = 360
+        end
+      end
+    end
+    object sBar: TStatusBar
+      Left = 2
+      Top = 551
+      Width = 924
+      Height = 19
+      Panels = <
+        item
+          Alignment = taCenter
+          Bevel = pbNone
+          Text = #29366#24577
+          Width = 50
+        end
+        item
+          Alignment = taCenter
+          Text = #26410#25552#20132
+          Width = 50
+        end
+        item
+          Alignment = taCenter
+          Bevel = pbNone
+          Text = #24635#32463#29702
+          Width = 50
+        end
+        item
+          Alignment = taCenter
+          Text = #26410#23457
+          Width = 50
+        end
+        item
+          Alignment = taCenter
+          Text = #31614#21517
+          Width = 100
+        end
+        item
+          Text = '1900-01-01'
+          Width = 80
+        end
+        item
+          Alignment = taCenter
+          Bevel = pbNone
+          Text = #37096#38376#32463#29702
+          Width = 50
+        end
+        item
+          Alignment = taCenter
+          Text = #26410#23457
+          Width = 50
+        end
+        item
+          Alignment = taCenter
+          Text = #31614#21517
+          Width = 100
+        end
+        item
+          Text = '1900-01-01'
+          Width = 80
+        end
+        item
+          Alignment = taCenter
+          Bevel = pbNone
+          Text = #36130#21153
+          Width = 50
+        end
+        item
+          Text = #26410#23457
+          Width = 50
+        end
+        item
+          Width = 50
+        end>
+    end
+  end
+  object AutoPanel3: TAutoPanel
+    Left = 0
+    Top = 613
+    Width = 928
+    Height = 39
+    Align = alBottom
+    BevelInner = bvLowered
+    TabOrder = 7
+    object NewBtn: TBitBtn
+      Tag = 99
+      Left = 21
+      Top = 7
+      Width = 84
+      Height = 25
+      Cursor = crHandPoint
+      Caption = #26032#24314'(&N)'
+      TabOrder = 0
+      OnClick = NewBtnClick
+      Glyph.Data = {
+        42020000424D4202000000000000420000002800000010000000100000000100
+        1000030000000002000000000000000000000000000000000000007C0000E003
+        00001F0000001F7C1F7C1F7C1F7C1F7C1F7C1F7C1F7C1F7C1F7C1F7C1F7C1F7C
+        1F7C1F7C1F7C1F7C1F7C1F7C1F7C007C00001F7C1F7C1F7C1F7C1F7C1F7C1F7C
+        1F7C1F7C1F7C1F7C1F7C1F7C007C007C007C0000000000000000000000000000
+        00001F7C1F7C1F7C1F7C1F7C007C007C007CE07FE07FE07FE07FE07FE07FE07F
+        00001F7C1F7C1F7C1F7C007C007C007C007C007CE07FE07FE07FE07FE07FE07F
+        00001F7C1F7C1F7C007C007C007C007C007C007C1F001F001F001F001F00E07F
+        00001F7C1F7CE01C007C007C0000E07F007C007C007CE07FE07FE07FE07FE07F
+        00001F7C1F7C007C00001F7C0000E07F1F00007C007C1F001F001F001F00E07F
+        00001F7C1F7C1F7C1F7C1F7C0000E07FE07F007C007C007CE07FE07FE07FE07F
+        00001F7C1F7C1F7C1F7C1F7C0000E07F1F001F00007C007C1F001F001F00E07F
+        00001F7C1F7C007C1F7C1F7C0000E07F007CE07FE07F007C007CE07FE07FE07F
+        00001F7C1F7C1F7C007C007C0000E07F007C1F001F001F00E01C007C00000000
+        00001F7C1F7C1F7C1F7C007C007C007C007CE07FE07FE07FE07FE01C007C0000
+        1F7C1F7C1F7C1F7C1F7C007C007C007C007CE07FE07FE07FE07F00000000007C
+        007C1F7C1F7C007C007C007C007C007C007C007C007C0000000000001F7C1F7C
+        1F7C1F7C1F7C1F7C1F7C1F7C007C007C1F7C1F7C1F7C1F7C1F7C1F7C1F7C1F7C
+        1F7C1F7C1F7C}
+    end
+    object SaveBtn: TBitBtn
+      Left = 155
+      Top = 7
+      Width = 84
+      Height = 25
+      Cursor = crHandPoint
+      Caption = #20445#23384'(&S)'
+      Enabled = False
+      TabOrder = 1
+      OnClick = SaveBtnClick
+      Glyph.Data = {
+        F6000000424DF600000000000000760000002800000010000000100000000100
+        0400000000008000000000000000000000001000000010000000000000000000
+        8000008000000080800080000000800080008080000080808000C0C0C0000000
+        FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00888888888888
+        888888000000000000088033000000AA03088033000000AA03088033000000AA
+        03088033000000000308803333333333330880330000000033088030BBBBBBBB
+        03088030BBBBBBBB03088030BBBBBBBB03088030BBBBBBBB03088030BBBBBBBB
+        00088030BBBBBBBB080880000000000000088888888888888888}
+    end
+    object DelBtn: TBitBtn
+      Left = 559
+      Top = 7
+      Width = 84
+      Height = 25
+      Cursor = crHandPoint
+      Caption = #21024#38500'(&D)'
+      TabOrder = 4
+      OnClick = DelBtnClick
+      Glyph.Data = {
+        36030000424D3603000000000000360000002800000010000000100000000100
+        1800000000000003000000000000000000000000000000000000FFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFBFBFBF3F3FBF3F3F7FFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF7F7FBF7F7FBFFFFFFFFFFFFF7F7FBF
+        0000DF0000DF3F3F7FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFBFBF
+        BF7F7F9FFFFFFFFFFFFFFFFFFF7F7FBF0000FF0000FF0000DF7F7F9FFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFBFBFBF3F3F5F7F7FBFFFFFFFFFFFFFFFFFFFFFFFFF
+        3F3FDF0000FF0000FF3F3F7FBFBFBFFFFFFFFFFFFFFFFFFFBFBFBF3F3F5F3F3F
+        7FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF3F3FDF0000FF0000DF3F3F5FBF
+        BFBFFFFFFFBFBFBF3F3F5F0000DF7F7FBFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFF3F3FDF0000FF0000DF3F3F5F7F7F7F3F3F5F0000DF3F3FDFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF3F3FDF0000FF00
+        00DF00007F0000DF3F3FDFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFF7F7F7F0000DF0000FF0000FF0000DF7F7F9FFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFBFBFBF3F3F5F0000DF00
+        00FF0000FF0000DF3F3F5FBFBFBFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFF7F7F7F3F3F5F0000DF0000FF3F3FDFFFFFFF3F3FDF0000DF3F3F5FBFBF
+        BFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF3F3F7F00003F0000DF0000FF3F3FDFFF
+        FFFFFFFFFFFFFFFF3F3FDF0000BF3F3F5FBFBFBFFFFFFFFFFFFFFFFFFF7F7F7F
+        0000DF0000FF0000FF3F3FDFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF3F3FDF0000
+        BF3F3F5FBFBFBFFFFFFFFFFFFF7F7FBF0000FF0000FF3F3FDFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFF7F7FBF3F3F9F7F7F9FFFFFFFFFFFFFBFBFBF
+        7F7FBF7F7FBFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFBFBFBFBFBFBFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF}
+    end
+    object PrintBtn: TBitBtn
+      Tag = 100
+      Left = 693
+      Top = 7
+      Width = 84
+      Height = 25
+      Cursor = crHandPoint
+      Caption = #25171#21360'(&P)'
+      TabOrder = 5
+      OnClick = PrintBtnClick
+      Glyph.Data = {
+        EE030000424DEE03000000000000360000002800000012000000110000000100
+        180000000000B803000000000000000000000000000000000000BFBFBFBFBFBF
+        BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF
+        BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF4902BFBFBFBFBFBFBFBFBF0000000000
+        00000000000000000000000000000000000000000000000000000000BFBFBFBF
+        BFBFBFBFBFBFBFBFFE00BFBFBFBFBFBF000000BFBFBFBFBFBFBFBFBFBFBFBFBF
+        BFBFBFBFBFBFBFBFBFBFBFBFBFBF000000BFBFBF000000BFBFBFBFBFBFBFBFBF
+        2F02BFBFBF000000000000000000000000000000000000000000000000000000
+        000000000000000000000000BFBFBF000000BFBFBFBFBFBFA602BFBFBF000000
+        BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF00FF0000FF0000FF00BFBFBFBFBF
+        BF000000000000000000BFBFBFBFBFBFE201BFBFBF000000BFBFBFBFBFBFBFBF
+        BFBFBFBFBFBFBFBFBFBF00FF0000FF0000FF00BFBFBFBFBFBF000000BFBFBF00
+        0000BFBFBFBFBFBF0600BFBFBF00000000000000000000000000000000000000
+        0000000000000000000000000000000000000000BFBFBFBFBFBF000000BFBFBF
+        7301BFBFBF000000BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF
+        BFBFBFBFBFBF000000BFBFBF000000BFBFBF000000BFBFBF1902BFBFBFBFBFBF
+        000000000000000000000000000000000000000000000000000000000000BFBF
+        BF000000BFBFBF000000000000BFBFBFAC01BFBFBFBFBFBFBFBFBF000000FFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000BFBFBF000000BF
+        BFBF000000BFBFBF8002BFBFBFBFBFBFBFBFBFBFBFBF000000FFFFFF00000000
+        0000000000000000000000FFFFFF000000000000000000000000BFBFBFBFBFBF
+        D301BFBFBFBFBFBFBFBFBFBFBFBF000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFF000000BFBFBFBFBFBFBFBFBFBFBFBFA602BFBFBFBFBFBF
+        BFBFBFBFBFBFBFBFBF000000FFFFFF000000000000000000000000000000FFFF
+        FF000000BFBFBFBFBFBFBFBFBFBFBFBFA602BFBFBFBFBFBFBFBFBFBFBFBFBFBF
+        BF000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000BF
+        BFBFBFBFBFBFBFBFA602BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF00000000
+        0000000000000000000000000000000000000000000000BFBFBFBFBFBFBFBFBF
+        A602BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF
+        BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFA602BFBFBFBFBFBF
+        BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF
+        BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF9101}
+    end
+    object ExitBtn: TBitBtn
+      Tag = 99
+      Left = 828
+      Top = 7
+      Width = 84
+      Height = 25
+      Cursor = crHandPoint
+      Caption = #20851#38381'(&X)'
+      TabOrder = 6
+      OnClick = ExitBtnClick
+      Glyph.Data = {
+        42020000424D4202000000000000420000002800000010000000100000000100
+        1000030000000002000000000000000000000000000000000000007C0000E003
+        00001F0000001F7C1F7C1F7C1F7C1F7C2104210421042104210421041F7C1F7C
+        1F7C1F7C1F7C1F7C1F7C1F7C210421046003EF3BEE37EE37EE37E70221042104
+        1F7C1F7C1F7C1F7C1F7C21046003F143F13FF03FEF3BEF3BEF3BEE37ED33E702
+        21041F7C1F7C1F7C21046003F347F24760032104210421042104E002EE37EE37
+        E70221041F7C1F7C2104F54FF44BC01121041F7C1F7C1F7C1F7C2104C011EF3B
+        EE3721041F7C21046003F54F600321041F7C1F7C210421041F7C1F7C2104E002
+        EF3BE70221042104F753F65321041F7C1F7C2104E97FE97F21041F7C1F7C2104
+        F03FEF3B21042104F857F75721041F7C1F7C2104F17FF17F21041F7C1F7C2104
+        F13FF03F21042104F857F75721041F7C1F7C2104E97FE97F21041F7C1F7C2104
+        F13FF03F21042104F857F75721041F7C1F7C2104E97FE97F21041F7C1F7C2104
+        F243F13F210421046003F857E00221041F7C1F7C210421041F7C1F7C21044002
+        F347600321041F7C2104F857F757E00221041F7C1F7C1F7C1F7C2104C011F44B
+        F34721041F7C1F7C21046003F857F757E00221041F7C1F7C21044002F54FF54F
+        600321041F7C1F7C1F7C21046003F857F85721041F7C1F7C2104F653F6536003
+        21041F7C1F7C1F7C1F7C1F7C21042104F85721041F7C1F7C2104F75721042104
+        1F7C1F7C1F7C1F7C1F7C1F7C1F7C1F7C210421041F7C1F7C210421041F7C1F7C
+        1F7C1F7C1F7C}
+    end
+    object SaveAsBtn: TBitBtn
+      Tag = 99
+      Left = 425
+      Top = 7
+      Width = 84
+      Height = 25
+      Cursor = crHandPoint
+      Caption = #21478#23384#20026'(&A)'
+      Enabled = False
+      TabOrder = 3
+      OnClick = SaveAsBtnClick
+      Glyph.Data = {
+        36030000424D3603000000000000360000002800000010000000100000000100
+        1800000000000003000000000000000000000000000000000000FFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF00000000000000000000000000000000
+        0000000000000000000000000000000000000000000000FFFFFFFFFFFF003730
+        00777000484F000000000000000000000000000000202020B0B0B09F9F9F0008
+        0F006F6F000000FFFFFFFFFFFF00383F008080004F4F00000000000000000000
+        000000000020272000FF00A0A7A0000F0F007770000000FFFFFFFFFFFF00383F
+        008080004F4F00000000000000000000000000000020272000FF00A0A7A0000F
+        0F007770000000FFFFFFFFFFFF00383F008080004F4F00000000000000000000
+        00000000000007001F1F1F1F181F000F0F007770000000FFFFFFFFFFFF00383F
+        0080800077700067600067600067600067600067600067600067600067600068
+        6F007770000000FFFFFFFFFFFF00383F00808000585F001F1F001F1F001F1F00
+        1F1F001F1F001F1F001F1F00282F008080007770000000FFFFFFFFFFFF00383F
+        005750FF0000DEDEDEDEDEDEDEDEDEFF0000DEDEDEFF0000FF0000FF0000FF00
+        00007770000000FFFFFFFFFFFF00383F00484FFF0000FF0000FF0000FF0000FF
+        0000DEDEDEDEDEDEDEDEDEDEDEDEFF0000007770000000FFFFFFFFFFFF00383F
+        00484FFF0000DEDEDEDEDEDEDEDEDEFF0000DEDEDEDEDEDEFF0000FF0000DEDE
+        DE007770000000FFFFFFFFFFFF00383F00484FFF0000DEDEDEDEDEDEDEDEDEFF
+        0000DEDEDEFF0000DEDEDEDEDEDEDEDEDE007770000000FFFFFFFFFFFF00383F
+        00484FDEDEDEFF0000DEDEDEFF0000DEDEDEDEDEDEFF0000DEDEDEDEDEDEFF00
+        00002F2F000000FFFFFFFFFFFF00383F00484FDEDEDEDEDEDEFF0000DEDEDEDE
+        DEDEDEDEDEFF0000FF0000FF0000DEDEDE606760000000FFFFFFFFFFFF00181F
+        0020202020205057505057505057505057505057505057505057504F484F0F08
+        0F505050000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF}
+    end
+    object SubmitBtn: TBitBtn
+      Tag = 99
+      Left = 290
+      Top = 7
+      Width = 84
+      Height = 25
+      Cursor = crHandPoint
+      Caption = #25552#20132'(&M)'
+      TabOrder = 2
+      OnClick = SubmitBtnClick
+      Glyph.Data = {
+        36040000424D3604000000000000360000002800000010000000100000000100
+        20000000000000040000C40E0000C40E00000000000000000000FFFFFF00FFFF
+        FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+        FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+        FF00FFFFFF00FFFFFF001C811F231B7E1F7D1B7A1FDB1A731EF31A701EF31B71
+        1FDB1B711F7D1B6C1F23FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+        FF00FFFFFF001C8A21531B831FE642A052FF87CA9AFF9BD3ABFF9BD2ABFF83C7
+        96FF3D974CFF1A6E1EE61B701F53FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+        FF001C912B531B8A20F46DBE83FFA8DBB5FF87CC98FF66BC7DFF64BA7CFF86CB
+        98FFA5D9B4FF66B77DFF1A6C1DF41B711F53FFFFFF00FFFFFF00FFFFFF001D9B
+        36221C962FE572C287FFA8DBB2FF60BC77FF5CBA73FF59B870FF59B56FFF58B5
+        6FFF5BB774FFA5D9B3FF69B87FFF1A711EE51B711F22FFFFFF00FFFFFF001EA4
+        3D7E4CB064FFAADDB4FF64C179FF5FBE71FF75C585FFD4ECD9FF8ACD99FF56B6
+        6CFF58B56EFF5CB774FFA6DAB4FF419B4EFF1B771F7EFFFFFF00FFFFFF001FA9
+        42DB91D29FFF8DD49AFF64C374FF79C987FFF2FAF4FFFFFFFFFFFDFEFDFF86CB
+        96FF57B76DFF5BB972FF85CC97FF87C79AFF1B781FDBFFFFFF00FFFFFF001FAD
+        42F6A6DCAFFF70CA7FFF73CA80FFF0F9F1FFFFFFFFFFEBF7EDFFFFFFFFFFFBFD
+        FCFF88CD96FF5BB971FF67BE7DFFA0D7AFFF1B7A1EF6FFFFFF00FFFFFF0026B4
+        4BF6A7DDB1FF72CC80FF66C773FFB0E1B7FFD2EED6FF63C170FFB8E3BFFFFFFF
+        FFFFFBFDFCFF8CD099FF69C17EFFA1D7AEFF1B7F1EF6FFFFFF00FFFFFF002DBB
+        54DB95D7A1FF91D79BFF69C976FF64C66FFF61C46EFF61C36FFF61C26FFFB9E4
+        C0FFFFFFFFFFE3F4E6FF8BD199FF8BCE9DFF1C8820DBFFFFFF00FFFFFF0034BE
+        597E57BF70FFAFE1B7FF6DCC7AFF68C872FF65C770FF63C56EFF62C46EFF63C4
+        71FFB6E3BEFF6FC77EFFACDFB5FF48A95EFF1C8F267EFFFFFF00FFFFFF0039C2
+        5C2234BE55E57FCE90FFAEE1B5FF6DCC7AFF6ACA76FF68C872FF68C874FF68C8
+        75FF6BC979FFACDFB4FF76C489FF1C962DE51C942D22FFFFFF00FFFFFF00FFFF
+        FF003BC55E5334C055F47FCE90FFAFE1B7FF92D89DFF77CE83FF77CE83FF92D8
+        9DFFAEE1B5FF78C88BFF1D9D32F41D9D3653FFFFFF00FFFFFF00FFFFFF00FFFF
+        FF00FFFFFF003DC7605336C259E659C274FF96D7A3FFA5DCAEFFA5DCAEFF95D6
+        A1FF50B96AFF1FAB42E61FA94253FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+        FF00FFFFFF00FFFFFF0040C962233BC55E7D39C25BDB31BD54F32DBB52F32BB9
+        52DB2BB7527D28B44E23FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+        FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+        FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00}
+    end
+  end
+  object QSInfoPnl: TAutoPanel
+    Left = 241
+    Top = 287
+    Width = 277
+    Height = 131
+    BevelInner = bvLowered
+    Caption = #24050#23457
+    Color = clYellow
+    Font.Charset = ANSI_CHARSET
+    Font.Color = clRed
+    Font.Height = -96
+    Font.Name = #23435#20307
+    Font.Style = []
+    ParentFont = False
+    TabOrder = 3
+    Visible = False
+    OnClick = QSInfoPnlClick
+    OnDblClick = QsJLPnlDblClick
+  end
+  object QsJLPnl: TAutoPanel
+    Left = 222
+    Top = 339
+    Width = 154
+    Height = 136
+    BevelInner = bvLowered
+    Color = clMoneyGreen
+    TabOrder = 4
+    Visible = False
+    OnDblClick = QsJLPnlDblClick
+    object Label12: TLabel
+      Left = 11
+      Top = 47
+      Width = 48
+      Height = 12
+      Caption = #32463#29702#31614#21517
+    end
+    object Label33: TLabel
+      Left = 11
+      Top = 4
+      Width = 108
+      Height = 12
+      Caption = #37096#38376#32463#29702#23457#25209#20449#24687'>>'
+      Font.Charset = ANSI_CHARSET
+      Font.Color = clBlue
+      Font.Height = -12
+      Font.Name = #23435#20307
+      Font.Style = [fsUnderline]
+      ParentFont = False
+    end
+    object cxDBCheckBox1: TcxDBCheckBox
+      Tag = 99
+      Left = 8
+      Top = 22
+      Caption = #32463#29702#26159#21542#23457#25209
+      DataBinding.DataField = #32463#29702#23457#25209
+      DataBinding.DataSource = LKBXs
+      Properties.Alignment = taRightJustify
+      Properties.Glyph.Data = {
+        36090000424D3609000000000000360000002800000030000000100000000100
+        18000000000000090000C40E0000C40E00000000000000000000FFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFF00000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000FFFFFFFFFFFF000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        00000000000000FFFFFFFFFFFF00000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000FFFFFFFFFFFF000000
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFF000000FFFFFFFFFFFF000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000FFFFFFFFFFFF000000
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFF000000FFFFFFFFFFFF000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000FFFFFFFFFFFF000000
+        FFFFFFFFFFFFFFFFFFFFFFFF000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFF000000FFFFFFFFFFFF000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000FFFFFFFFFFFF000000
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFF000000FFFFFFFFFFFF000000FFFFFFFFFFFFFFFFFF0000000000FF00
+        0000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000FFFFFFFFFFFF000000
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFF000000FFFFFFFFFFFF000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000FFFFFFFFFFFF000000
+        FFFFFFFFFFFF0000000000FF0000FF0000FF000000FFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFF000000FFFFFFFFFFFF000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000FFFFFFFFFFFF000000
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFF000000FFFFFFFFFFFF000000FFFFFF0000000000FF0000FF0000FF00
+        00FF0000FF000000FFFFFFFFFFFFFFFFFFFFFFFF000000FFFFFFFFFFFF000000
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFF000000FFFFFFFFFFFF000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000FFFFFFFFFFFF000000
+        FFFFFF0000FF0000FF0000FFFFFFFF0000FF0000FF0000FF000000FFFFFFFFFF
+        FFFFFFFF000000FFFFFFFFFFFF000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000FFFFFFFFFFFF000000
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFF000000FFFFFFFFFFFF000000FFFFFF0000FF0000FFFFFFFFFFFFFFFF
+        FFFF0000FF0000FF0000FF000000FFFFFFFFFFFF000000FFFFFFFFFFFF000000
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFF000000FFFFFFFFFFFF000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000FFFFFFFFFFFF000000
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF0000FF0000FF0000FF0000
+        00FFFFFF000000FFFFFFFFFFFF000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000FFFFFFFFFFFF000000
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFF000000FFFFFFFFFFFF000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFF0000FF0000FF0000FFFFFFFF000000FFFFFFFFFFFF000000
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFF000000FFFFFFFFFFFF000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000FFFFFFFFFFFF000000
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF0000FF0000
+        FFFFFFFF000000FFFFFFFFFFFF000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000FFFFFFFFFFFF000000
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFF000000FFFFFFFFFFFF000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000FFFFFFFFFFFF000000
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFF000000FFFFFFFFFFFF000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000FFFFFFFFFFFF000000
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFF000000FFFFFFFFFFFF000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000FFFFFFFFFFFF000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        00000000000000FFFFFFFFFFFF00000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000FFFFFFFFFFFF000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        00000000000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF}
+      Properties.GlyphCount = 3
+      Properties.ReadOnly = True
+      TabOrder = 0
+      Width = 105
+    end
+    object cxDBTextEdit3: TcxDBTextEdit
+      Tag = 99
+      Left = 62
+      Top = 43
+      DataBinding.DataField = #32463#29702#31614#21517
+      DataBinding.DataSource = LKBXs
+      Properties.ReadOnly = True
+      Style.Color = clBtnFace
+      TabOrder = 1
+      Width = 88
+    end
+    object LockBtn: TBitBtn
+      Tag = 99
+      Left = 12
+      Top = 69
+      Width = 65
+      Height = 60
+      Cursor = crHandPoint
+      Caption = #36890#36807#23457#25209
+      TabOrder = 3
+      OnClick = LockBtnClick
+      Glyph.Data = {
+        F6000000424DF600000000000000760000002800000010000000100000000100
+        0400000000008000000000000000000000001000000010000000000000000000
+        BF0000BF000000BFBF00BF000000BF00BF00BFBF0000C0C0C000808080000000
+        FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00777777777777
+        7777780000000000087770877777777780777087778087778077708777808777
+        8077708777808777807770877700077780777087777777778077708777777777
+        8077780000000000087777707077707077777770708780707777777087000780
+        7777777708777807777777777000007777777777777777777777}
+      Layout = blGlyphTop
+    end
+    object UnLockBtn: TBitBtn
+      Tag = 99
+      Left = 83
+      Top = 68
+      Width = 65
+      Height = 60
+      Cursor = crHandPoint
+      Caption = #25764#28040#23457#25209
+      TabOrder = 2
+      OnClick = UnLockBtnClick
+      Glyph.Data = {
+        F6000000424DF600000000000000760000002800000010000000100000000100
+        0400000000008000000000000000000000001000000010000000000000000000
+        BF0000BF000000BFBF00BF000000BF00BF00BFBF0000C0C0C000808080000000
+        FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00777777777777
+        777777777777777000777777777777033007777777777030B30777777777030B
+        0B077777770030B0B000770000330B0B08F070333300B0B0FFF0037B7B3B0B08
+        F8F007BB3B73B0FFFFF00BB3B3BB00F8F8F088303B3B70FFFFF0070703B3B0F8
+        F8F00B803B3B70CCCCC070BB8BB7000000007700800077777777}
+      Layout = blGlyphTop
+    end
+  end
+  object QsZJLPnl: TAutoPanel
+    Left = 374
+    Top = 339
+    Width = 154
+    Height = 136
+    BevelInner = bvLowered
+    Color = clMoneyGreen
+    TabOrder = 5
+    Visible = False
+    OnDblClick = QsJLPnlDblClick
+    object Label34: TLabel
+      Left = 11
+      Top = 47
+      Width = 60
+      Height = 12
+      Caption = #24635#32463#29702#31614#21517
+    end
+    object Label35: TLabel
+      Left = 11
+      Top = 7
+      Width = 96
+      Height = 12
+      Caption = #24635#32463#29702#23457#25209#20449#24687'>>'
+      Font.Charset = ANSI_CHARSET
+      Font.Color = clBlue
+      Font.Height = -12
+      Font.Name = #23435#20307
+      Font.Style = [fsUnderline]
+      ParentFont = False
+    end
+    object cxDBCheckBox3: TcxDBCheckBox
+      Tag = 99
+      Left = 8
+      Top = 22
+      Caption = #24635#32463#29702#26159#21542#23457#25209
+      DataBinding.DataField = #24635#32463#29702#23457#25209
+      DataBinding.DataSource = LKBXs
+      Properties.Alignment = taRightJustify
+      Properties.Glyph.Data = {
+        36090000424D3609000000000000360000002800000030000000100000000100
+        18000000000000090000C40E0000C40E00000000000000000000FFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFF00000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000FFFFFFFFFFFF000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        00000000000000FFFFFFFFFFFF00000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000FFFFFFFFFFFF000000
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFF000000FFFFFFFFFFFF000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000FFFFFFFFFFFF000000
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFF000000FFFFFFFFFFFF000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000FFFFFFFFFFFF000000
+        FFFFFFFFFFFFFFFFFFFFFFFF000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFF000000FFFFFFFFFFFF000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000FFFFFFFFFFFF000000
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFF000000FFFFFFFFFFFF000000FFFFFFFFFFFFFFFFFF0000000000FF00
+        0000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000FFFFFFFFFFFF000000
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFF000000FFFFFFFFFFFF000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000FFFFFFFFFFFF000000
+        FFFFFFFFFFFF0000000000FF0000FF0000FF000000FFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFF000000FFFFFFFFFFFF000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000FFFFFFFFFFFF000000
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFF000000FFFFFFFFFFFF000000FFFFFF0000000000FF0000FF0000FF00
+        00FF0000FF000000FFFFFFFFFFFFFFFFFFFFFFFF000000FFFFFFFFFFFF000000
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFF000000FFFFFFFFFFFF000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000FFFFFFFFFFFF000000
+        FFFFFF0000FF0000FF0000FFFFFFFF0000FF0000FF0000FF000000FFFFFFFFFF
+        FFFFFFFF000000FFFFFFFFFFFF000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000FFFFFFFFFFFF000000
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFF000000FFFFFFFFFFFF000000FFFFFF0000FF0000FFFFFFFFFFFFFFFF
+        FFFF0000FF0000FF0000FF000000FFFFFFFFFFFF000000FFFFFFFFFFFF000000
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFF000000FFFFFFFFFFFF000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000FFFFFFFFFFFF000000
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF0000FF0000FF0000FF0000
+        00FFFFFF000000FFFFFFFFFFFF000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000FFFFFFFFFFFF000000
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFF000000FFFFFFFFFFFF000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFF0000FF0000FF0000FFFFFFFF000000FFFFFFFFFFFF000000
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFF000000FFFFFFFFFFFF000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000FFFFFFFFFFFF000000
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF0000FF0000
+        FFFFFFFF000000FFFFFFFFFFFF000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000FFFFFFFFFFFF000000
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFF000000FFFFFFFFFFFF000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000FFFFFFFFFFFF000000
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFF000000FFFFFFFFFFFF000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000FFFFFFFFFFFF000000
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFF000000FFFFFFFFFFFF000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000FFFFFFFFFFFF000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        00000000000000FFFFFFFFFFFF00000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000FFFFFFFFFFFF000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        00000000000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF}
+      Properties.GlyphCount = 3
+      Properties.ReadOnly = True
+      TabOrder = 0
+      Width = 113
+    end
+    object cxDBTextEdit6: TcxDBTextEdit
+      Tag = 99
+      Left = 77
+      Top = 43
+      DataBinding.DataField = #24635#32463#29702#31614#21517
+      DataBinding.DataSource = LKBXs
+      Properties.ReadOnly = True
+      Style.Color = clBtnFace
+      TabOrder = 1
+      Width = 73
+    end
+    object LockBtn2: TBitBtn
+      Tag = 100
+      Left = 8
+      Top = 68
+      Width = 65
+      Height = 60
+      Cursor = crHandPoint
+      Caption = #36890#36807#23457#25209
+      TabOrder = 2
+      OnClick = LockBtnClick
+      Glyph.Data = {
+        F6000000424DF600000000000000760000002800000010000000100000000100
+        0400000000008000000000000000000000001000000010000000000000000000
+        BF0000BF000000BFBF00BF000000BF00BF00BFBF0000C0C0C000808080000000
+        FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00777777777777
+        7777780000000000087770877777777780777087778087778077708777808777
+        8077708777808777807770877700077780777087777777778077708777777777
+        8077780000000000087777707077707077777770708780707777777087000780
+        7777777708777807777777777000007777777777777777777777}
+      Layout = blGlyphTop
+    end
+    object unLockBtn2: TBitBtn
+      Tag = 100
+      Left = 79
+      Top = 69
+      Width = 65
+      Height = 60
+      Cursor = crHandPoint
+      Caption = #25764#28040#23457#25209
+      TabOrder = 3
+      OnClick = UnLockBtnClick
+      Glyph.Data = {
+        F6000000424DF600000000000000760000002800000010000000100000000100
+        0400000000008000000000000000000000001000000010000000000000000000
+        BF0000BF000000BFBF00BF000000BF00BF00BFBF0000C0C0C000808080000000
+        FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00777777777777
+        777777777777777000777777777777033007777777777030B30777777777030B
+        0B077777770030B0B000770000330B0B08F070333300B0B0FFF0037B7B3B0B08
+        F8F007BB3B73B0FFFFF00BB3B3BB00F8F8F088303B3B70FFFFF0070703B3B0F8
+        F8F00B803B3B70CCCCC070BB8BB7000000007700800077777777}
+      Layout = blGlyphTop
+    end
+  end
+  object QsCWPnl: TAutoPanel
+    Left = 524
+    Top = 339
+    Width = 154
+    Height = 136
+    BevelInner = bvLowered
+    Color = clMoneyGreen
+    TabOrder = 6
+    Visible = False
+    OnDblClick = QsJLPnlDblClick
+    object Label19: TLabel
+      Left = 10
+      Top = 46
+      Width = 48
+      Height = 12
+      Caption = #36130#21153#31614#21517
+    end
+    object Label20: TLabel
+      Left = 11
+      Top = 4
+      Width = 84
+      Height = 12
+      Caption = #36130#21153#23457#25209#20449#24687'>>'
+      Font.Charset = ANSI_CHARSET
+      Font.Color = clBlue
+      Font.Height = -12
+      Font.Name = #23435#20307
+      Font.Style = [fsUnderline]
+      ParentFont = False
+    end
+    object cxDBCheckBox4: TcxDBCheckBox
+      Tag = 99
+      Left = 8
+      Top = 22
+      Caption = #36130#21153#26159#21542#23457#25209
+      DataBinding.DataField = #36130#21153#23457#25209
+      DataBinding.DataSource = LKBXs
+      Properties.Alignment = taRightJustify
+      Properties.Glyph.Data = {
+        36090000424D3609000000000000360000002800000030000000100000000100
+        18000000000000090000C40E0000C40E00000000000000000000FFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFF00000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000FFFFFFFFFFFF000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        00000000000000FFFFFFFFFFFF00000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000FFFFFFFFFFFF000000
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFF000000FFFFFFFFFFFF000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000FFFFFFFFFFFF000000
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFF000000FFFFFFFFFFFF000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000FFFFFFFFFFFF000000
+        FFFFFFFFFFFFFFFFFFFFFFFF000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFF000000FFFFFFFFFFFF000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000FFFFFFFFFFFF000000
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFF000000FFFFFFFFFFFF000000FFFFFFFFFFFFFFFFFF0000000000FF00
+        0000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000FFFFFFFFFFFF000000
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFF000000FFFFFFFFFFFF000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000FFFFFFFFFFFF000000
+        FFFFFFFFFFFF0000000000FF0000FF0000FF000000FFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFF000000FFFFFFFFFFFF000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000FFFFFFFFFFFF000000
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFF000000FFFFFFFFFFFF000000FFFFFF0000000000FF0000FF0000FF00
+        00FF0000FF000000FFFFFFFFFFFFFFFFFFFFFFFF000000FFFFFFFFFFFF000000
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFF000000FFFFFFFFFFFF000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000FFFFFFFFFFFF000000
+        FFFFFF0000FF0000FF0000FFFFFFFF0000FF0000FF0000FF000000FFFFFFFFFF
+        FFFFFFFF000000FFFFFFFFFFFF000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000FFFFFFFFFFFF000000
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFF000000FFFFFFFFFFFF000000FFFFFF0000FF0000FFFFFFFFFFFFFFFF
+        FFFF0000FF0000FF0000FF000000FFFFFFFFFFFF000000FFFFFFFFFFFF000000
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFF000000FFFFFFFFFFFF000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000FFFFFFFFFFFF000000
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF0000FF0000FF0000FF0000
+        00FFFFFF000000FFFFFFFFFFFF000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000FFFFFFFFFFFF000000
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFF000000FFFFFFFFFFFF000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFF0000FF0000FF0000FFFFFFFF000000FFFFFFFFFFFF000000
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFF000000FFFFFFFFFFFF000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000FFFFFFFFFFFF000000
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF0000FF0000
+        FFFFFFFF000000FFFFFFFFFFFF000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000FFFFFFFFFFFF000000
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFF000000FFFFFFFFFFFF000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000FFFFFFFFFFFF000000
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFF000000FFFFFFFFFFFF000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000FFFFFFFFFFFF000000
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFF000000FFFFFFFFFFFF000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000FFFFFFFFFFFF000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        00000000000000FFFFFFFFFFFF00000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000FFFFFFFFFFFF000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        00000000000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF}
+      Properties.GlyphCount = 3
+      Properties.ReadOnly = True
+      TabOrder = 0
+      Width = 105
+    end
+    object cxDBTextEdit7: TcxDBTextEdit
+      Tag = 99
+      Left = 62
+      Top = 43
+      DataBinding.DataField = #36130#21153#31614#21517
+      DataBinding.DataSource = LKBXs
+      Properties.ReadOnly = True
+      Style.Color = clBtnFace
+      TabOrder = 1
+      Width = 88
+    end
+    object lockBtnCW: TBitBtn
+      Tag = 101
+      Left = 8
+      Top = 68
+      Width = 65
+      Height = 60
+      Cursor = crHandPoint
+      Caption = #36890#36807#23457#25209
+      TabOrder = 2
+      OnClick = LockBtnClick
+      Glyph.Data = {
+        F6000000424DF600000000000000760000002800000010000000100000000100
+        0400000000008000000000000000000000001000000010000000000000000000
+        BF0000BF000000BFBF00BF000000BF00BF00BFBF0000C0C0C000808080000000
+        FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00777777777777
+        7777780000000000087770877777777780777087778087778077708777808777
+        8077708777808777807770877700077780777087777777778077708777777777
+        8077780000000000087777707077707077777770708780707777777087000780
+        7777777708777807777777777000007777777777777777777777}
+      Layout = blGlyphTop
+    end
+    object unLockBtnCW: TBitBtn
+      Tag = 101
+      Left = 83
+      Top = 68
+      Width = 65
+      Height = 60
+      Cursor = crHandPoint
+      Caption = #25764#28040#23457#25209
+      TabOrder = 3
+      OnClick = UnLockBtnClick
+      Glyph.Data = {
+        F6000000424DF600000000000000760000002800000010000000100000000100
+        0400000000008000000000000000000000001000000010000000000000000000
+        BF0000BF000000BFBF00BF000000BF00BF00BFBF0000C0C0C000808080000000
+        FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00777777777777
+        777777777777777000777777777777033007777777777030B30777777777030B
+        0B077777770030B0B000770000330B0B08F070333300B0B0FFF0037B7B3B0B08
+        F8F007BB3B73B0FFFFF00BB3B3BB00F8F8F088303B3B70FFFFF0070703B3B0F8
+        F8F00B803B3B70CCCCC070BB8BB7000000007700800077777777}
+      Layout = blGlyphTop
+    end
+  end
+  object LKBX: TADOQuery
+    Connection = SvData.ADOC
+    CursorType = ctStatic
+    LockType = ltBatchOptimistic
+    AfterOpen = LKBXAfterOpen
+    AfterEdit = LKBXAfterEdit
+    OnNewRecord = LKBXNewRecord
+    Parameters = <>
+    SQL.Strings = (
+      'Select * From '#39046#27454#25253#38144' Where '#25253#38144#21333#21495'='#39#39)
+    Left = 48
+    Top = 16
+  end
+  object LKBXs: TDataSource
+    DataSet = LKBX
+    Left = 80
+    Top = 16
+  end
+  object Timer1: TTimer
+    Interval = 300
+    OnTimer = Timer1Timer
+    Left = 144
+    Top = 16
+  end
+  object ActionList1: TActionList
+    Left = 16
+    Top = 16
+    object EditCut1: TEditCut
+      Category = 'Edit'
+      Caption = #21098#20999'(&T)'
+      Hint = 'Cut|Cuts the selection and puts it on the Clipboard'
+      ImageIndex = 0
+      ShortCut = 16472
+    end
+    object EditCopy1: TEditCopy
+      Category = 'Edit'
+      Caption = #22797#21046'(&C)'
+      Hint = 'Copy|Copies the selection and puts it on the Clipboard'
+      ImageIndex = 1
+      ShortCut = 16451
+    end
+    object EditPaste1: TEditPaste
+      Category = 'Edit'
+      Caption = #31896#36148'(&P)'
+      Hint = 'Paste|Inserts Clipboard contents'
+      ImageIndex = 2
+      ShortCut = 16470
+    end
+    object EditSelectAll1: TEditSelectAll
+      Category = 'Edit'
+      Caption = #36873#25321#25152#26377'(&A)'
+      Hint = 'Select All|Selects the entire document'
+      ShortCut = 16449
+    end
+    object EditUndo1: TEditUndo
+      Category = 'Edit'
+      Caption = #25764#28040'(&U)'
+      Hint = 'Undo|Reverts the last action'
+      ImageIndex = 3
+      ShortCut = 16474
+    end
+    object EditDelete1: TEditDelete
+      Category = 'Edit'
+      Caption = #21024#38500'(&D)'
+      Hint = 'Delete|Erases the selection'
+      ImageIndex = 5
+      ShortCut = 46
+    end
+  end
+  object PopupMenu1: TPopupMenu
+    Left = 112
+    Top = 16
+    object U1: TMenuItem
+      Action = EditCut1
+    end
+    object C1: TMenuItem
+      Action = EditCopy1
+    end
+    object P1: TMenuItem
+      Action = EditPaste1
+    end
+    object D1: TMenuItem
+      Action = EditDelete1
+    end
+    object U2: TMenuItem
+      Action = EditUndo1
+    end
+    object A1: TMenuItem
+      Action = EditSelectAll1
+    end
+    object N1: TMenuItem
+      Caption = '-'
+    end
+    object SetMnu: TMenuItem
+      Caption = #35774#32622#24517#22635#23383#27573'(&S)'
+      OnClick = SetMnuClick
+    end
+  end
+  object LKBXMx: TADOQuery
+    Connection = SvData.ADOC
+    CursorType = ctStatic
+    LockType = ltBatchOptimistic
+    AfterInsert = LKBXMxAfterDelete
+    AfterEdit = LKBXAfterEdit
+    AfterDelete = LKBXMxAfterDelete
+    OnNewRecord = LKBXMxNewRecord
+    Parameters = <>
+    SQL.Strings = (
+      'Select * From '#39046#27454#25253#38144#26126#32454' Where '#25253#38144#21333#21495'='#39#39)
+    Left = 184
+    Top = 16
+  end
+  object LKBXMxs: TDataSource
+    DataSet = LKBXMx
+    Left = 216
+    Top = 16
+  end
+  object pm1: TPopupMenu
+    OnPopup = pm1Popup
+    Left = 224
+    Top = 205
+    object Mnu31: TMenuItem
+      Caption = #25171#24320'(&O)'
+      OnClick = Mnu31Click
+    end
+    object Mnu32: TMenuItem
+      Caption = #21478#23384#20026'(&S)'
+      OnClick = Mnu32Click
+    end
+    object MenuItem1: TMenuItem
+      Caption = '-'
+    end
+    object addattMnu: TMenuItem
+      Caption = #28155#21152#38468#20214'(&N)'
+      OnClick = addattMnuClick
+    end
+    object delattmnu: TMenuItem
+      Caption = #21024#38500#38468#20214'(&D)'
+      OnClick = delattmnuClick
+    end
+  end
+  object OpenDialog1: TOpenDialog
+    Options = [ofHideReadOnly, ofAllowMultiSelect, ofPathMustExist, ofFileMustExist, ofEnableSizing]
+    Left = 288
+    Top = 205
+  end
+  object SaveDialog1: TSaveDialog
+    Left = 368
+    Top = 229
+  end
+  object AttMx: TADOQuery
+    Connection = SvData.ADOC
+    CursorType = ctStatic
+    LockType = ltBatchOptimistic
+    Parameters = <>
+    SQL.Strings = (
+      'select '#25253#38144#21333#21495','#25991#20214#21517',ID from '#39046#27454#25253#38144#38468#20214' Where id<3')
+    Left = 196
+    Top = 260
+  end
+  object AttMxs: TDataSource
+    DataSet = AttMx
+    Left = 232
+    Top = 261
+  end
+end

@@ -1,0 +1,13 @@
+﻿EXIT: 1
+STDOUT:
+Changed database context to 'ZTEX'.
+The module 'Get_MachineID' depends on the missing object 'master.dbo.GetMachineID'. The module will still be created; however, it cannot run successfully until the object exists.
+Msg 207, Level 16, State 1, Server home_desktop\LOCALDB#3F0960DF, Procedure 生产传递单明细绣片View, Line 5
+Invalid column name '入库绣片数'.
+Msg 207, Level 16, State 1, Server home_desktop\LOCALDB#3F0960DF, Procedure 生产传递单明细绣片View, Line 6
+Invalid column name '入库绣片数'.
+Msg 207, Level 16, State 1, Server home_desktop\LOCALDB#3F0960DF, Procedure 生产传递单明细绣片View, Line 6
+Invalid column name '出库绣片数'.
+
+STDERR:
+

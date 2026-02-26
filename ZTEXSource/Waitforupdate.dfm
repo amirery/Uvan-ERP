@@ -1,0 +1,62 @@
+object FrmWaitforupdate: TFrmWaitforupdate
+  Left = 0
+  Top = 0
+  BorderIcons = [biHelp]
+  Caption = #27491#22312#19979#36733
+  ClientHeight = 203
+  ClientWidth = 256
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'Tahoma'
+  Font.Style = []
+  KeyPreview = True
+  OldCreateOrder = False
+  OnCreate = FormCreate
+  OnDblClick = FormDblClick
+  OnKeyDown = FormKeyDown
+  PixelsPerInch = 96
+  TextHeight = 13
+  object PgtMeter1: TPgtMeter
+    Left = 48
+    Top = 8
+    Width = 153
+    Height = 117
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -11
+    Font.Name = 'Tahoma'
+    Font.Style = []
+    OnDblClick = FormDblClick
+    Caption = 'mV'
+    Value = 20
+    TickCount = 11
+  end
+  object lbl1: TLabel
+    Left = 48
+    Top = 140
+    Width = 165
+    Height = 19
+    Caption = #27491#22312#19979#36733#65292#35831#31561#24453#12290#12290#12290
+    Font.Charset = ANSI_CHARSET
+    Font.Color = clBlue
+    Font.Height = -15
+    Font.Name = #24494#36719#38597#40657
+    Font.Style = [fsBold]
+    ParentFont = False
+    OnDblClick = FormDblClick
+  end
+  object pb1: TProgressBar
+    Left = 0
+    Top = 172
+    Width = 257
+    Height = 17
+    TabOrder = 0
+  end
+  object tmr1: TTimer
+    OnTimer = tmr1Timer
+    Left = 24
+    Top = 56
+  end
+end

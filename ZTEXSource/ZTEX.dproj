@@ -1,0 +1,908 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <ProjectGuid>{70b039ab-5d4a-4ae4-98ed-e2464759582c}</ProjectGuid>
+    <MainSource>ZTEX.dpr</MainSource>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <DCC_DCCCompiler>DCC32</DCC_DCCCompiler>
+    <DCC_DependencyCheckOutputName>ZtexERP\ZTEX.exe</DCC_DependencyCheckOutputName>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <Version>7.0</Version>
+    <DCC_DebugInformation>False</DCC_DebugInformation>
+    <DCC_LocalDebugSymbols>False</DCC_LocalDebugSymbols>
+    <DCC_SymbolReferenceInfo>0</DCC_SymbolReferenceInfo>
+    <DCC_StackSize>16384,16777216</DCC_StackSize>
+    <DCC_DcuOutput>.\Dcu</DCC_DcuOutput>
+    <DCC_ObjOutput>.\Dcu</DCC_ObjOutput>
+    <DCC_HppOutput>.\Dcu</DCC_HppOutput>
+    <DCC_UnitSearchPath>.\zmj;.\hxh;E:\Delphi2006\XLSReadWriteII.v4.0.21\D_CB_2006</DCC_UnitSearchPath>
+    <DCC_ResourcePath>.\zmj;.\hxh;E:\Delphi2006\XLSReadWriteII.v4.0.21\D_CB_2006</DCC_ResourcePath>
+    <DCC_ObjPath>.\zmj;.\hxh;E:\Delphi2006\XLSReadWriteII.v4.0.21\D_CB_2006</DCC_ObjPath>
+    <DCC_IncludePath>.\zmj;.\hxh;E:\Delphi2006\XLSReadWriteII.v4.0.21\D_CB_2006</DCC_IncludePath>
+    <DCC_Define>RELEASE</DCC_Define>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <Version>7.0</Version>
+    <DCC_StackSize>16384,16777216</DCC_StackSize>
+    <DCC_DcuOutput>.\Dcu</DCC_DcuOutput>
+    <DCC_ObjOutput>.\Dcu</DCC_ObjOutput>
+    <DCC_HppOutput>.\Dcu</DCC_HppOutput>
+    <DCC_UnitSearchPath>.\zmj;.\hxh;C:\Program Files (x86)\CodeGear\RAD Studio\5.0\OCX\Servers</DCC_UnitSearchPath>
+    <DCC_ResourcePath>.\zmj;.\hxh;C:\Program Files (x86)\CodeGear\RAD Studio\5.0\OCX\Servers</DCC_ResourcePath>
+    <DCC_ObjPath>.\zmj;.\hxh;C:\Program Files (x86)\CodeGear\RAD Studio\5.0\OCX\Servers</DCC_ObjPath>
+    <DCC_IncludePath>.\zmj;.\hxh;C:\Program Files (x86)\CodeGear\RAD Studio\5.0\OCX\Servers</DCC_IncludePath>
+    <DCC_Define>DEBUG</DCC_Define>
+    <DCC_ExeOutput>.\ZtexERP</DCC_ExeOutput>
+  </PropertyGroup>
+  <ProjectExtensions>
+    <Borland.Personality>Delphi.Personality</Borland.Personality>
+    <Borland.ProjectType>VCLApplication</Borland.ProjectType>
+    <BorlandProject>
+<BorlandProject><Delphi.Personality><Parameters><Parameters Name="UseLauncher">False</Parameters><Parameters Name="LoadAllSymbols">True</Parameters><Parameters Name="LoadUnspecifiedSymbols">False</Parameters></Parameters><Language><Language Name="RootDir">C:\Program Files\Borland\Delphi7\Bin\</Language></Language><VersionInfo><VersionInfo Name="IncludeVerInfo">True</VersionInfo><VersionInfo Name="AutoIncBuild">True</VersionInfo><VersionInfo Name="MajorVer">5</VersionInfo><VersionInfo Name="MinorVer">26</VersionInfo><VersionInfo Name="Release">2</VersionInfo><VersionInfo Name="Build">1</VersionInfo><VersionInfo Name="Debug">False</VersionInfo><VersionInfo Name="PreRelease">False</VersionInfo><VersionInfo Name="Special">False</VersionInfo><VersionInfo Name="Private">False</VersionInfo><VersionInfo Name="DLL">False</VersionInfo><VersionInfo Name="Locale">2052</VersionInfo><VersionInfo Name="CodePage">936</VersionInfo></VersionInfo><VersionInfoKeys><VersionInfoKeys Name="CompanyName">杭州唐纯件科技有限公司-彭国瑭</VersionInfoKeys><VersionInfoKeys Name="FileDescription">外贸业务管理系统</VersionInfoKeys><VersionInfoKeys Name="FileVersion">5.26.2.1</VersionInfoKeys><VersionInfoKeys Name="InternalName">TCHUN</VersionInfoKeys><VersionInfoKeys Name="LegalCopyright">CopyRight 2000 (C.)</VersionInfoKeys><VersionInfoKeys Name="LegalTrademarks">TchunTrade</VersionInfoKeys><VersionInfoKeys Name="OriginalFilename">TCHUN</VersionInfoKeys><VersionInfoKeys Name="ProductName">TchunTrade</VersionInfoKeys><VersionInfoKeys Name="ProductVersion">2026系列版</VersionInfoKeys><VersionInfoKeys Name="Comments">针对外贸企业开发的业务财务管理系统</VersionInfoKeys><VersionInfoKeys Name="LastCompiledTime">2013-05-08 9:42:24</VersionInfoKeys></VersionInfoKeys><Source><Source Name="MainSource">ZTEX.dpr</Source></Source></Delphi.Personality></BorlandProject></BorlandProject>
+  </ProjectExtensions>
+  <Import Project="$(MSBuildBinPath)\Borland.Delphi.Targets" />
+  <ItemGroup>
+    <DelphiCompile Include="ZTEX.dpr">
+      <MainSource>MainSource</MainSource>
+    </DelphiCompile>
+    <DCCReference Include="AmzLoadShip.pas" />
+    <DCCReference Include="AmzLoadSku.pas" />
+    <DCCReference Include="AmzOrderToShip.pas" />
+    <DCCReference Include="AmzOrderTrack.pas">
+      <Form>FrmAmzOdTrack</Form>
+    </DCCReference>
+    <DCCReference Include="AmzOrder_Edt.pas">
+      <Form>FrmAmzOrder</Form>
+    </DCCReference>
+    <DCCReference Include="AmzOrder_Mng.pas">
+      <Form>FrmAmzOrderMng</Form>
+    </DCCReference>
+    <DCCReference Include="BankHzb_Mng.pas">
+      <Form>FrmBankHzbMng</Form>
+    </DCCReference>
+    <DCCReference Include="BarcodeScanner.pas">
+      <Form>FrmBcScanner</Form>
+    </DCCReference>
+    <DCCReference Include="BaseDtlEdt_Frm.pas">
+      <Form>FrmBaseDtlEdt</Form>
+    </DCCReference>
+    <DCCReference Include="BaseEdtXls_Frm.pas">
+      <Form>FrmBaseEdtXls</Form>
+    </DCCReference>
+    <DCCReference Include="BaseEdt_Frm.pas">
+      <Form>FrmBaseEdt</Form>
+    </DCCReference>
+    <DCCReference Include="BaseMng0_Frm.pas">
+      <Form>FrmBaseMng0</Form>
+    </DCCReference>
+    <DCCReference Include="BaseMng_Frm.pas">
+      <Form>FrmBaseMng</Form>
+    </DCCReference>
+    <DCCReference Include="Base_Frm.pas">
+      <Form>FrmBase</Form>
+    </DCCReference>
+    <DCCReference Include="BB_KS_Tjb.pas">
+      <Form>FrmBBksTjb</Form>
+    </DCCReference>
+    <DCCReference Include="BCPCkdEdt.pas">
+      <Form>FrmBCPCkdEdt</Form>
+    </DCCReference>
+    <DCCReference Include="BCPCkdMng.pas">
+      <Form>FrmBCPCkdMng</Form>
+    </DCCReference>
+    <DCCReference Include="BCPJYEdt.pas">
+      <Form>FrmBcpjylEdt</Form>
+    </DCCReference>
+    <DCCReference Include="BCPJYMng.pas">
+      <Form>FrmBCPJYMng</Form>
+    </DCCReference>
+    <DCCReference Include="BCPRkdEdt.pas">
+      <Form>FrmBCPRkdEdt</Form>
+    </DCCReference>
+    <DCCReference Include="BCPRkdMng.pas">
+      <Form>FrmBCPRkdMng</Form>
+    </DCCReference>
+    <DCCReference Include="BgtsCeb.pas">
+      <Form>FrmBGTSCEB</Form>
+    </DCCReference>
+    <DCCReference Include="BillMng.pas">
+      <Form>FrmBillMng</Form>
+    </DCCReference>
+    <DCCReference Include="BillYF_Edt.pas">
+      <Form>FrmBillYFEdt</Form>
+    </DCCReference>
+    <DCCReference Include="BillYF_Mng.pas">
+      <Form>FrmBillYFMng</Form>
+    </DCCReference>
+    <DCCReference Include="Bjd.pas">
+      <Form>FrmBjd</Form>
+    </DCCReference>
+    <DCCReference Include="BjdBjMng.pas">
+      <Form>FrmBjdBjMng</Form>
+    </DCCReference>
+    <DCCReference Include="BjdCx.pas">
+      <Form>FrmBjdCx</Form>
+    </DCCReference>
+    <DCCReference Include="BjdMng.pas">
+      <Form>FrmBjdMng</Form>
+    </DCCReference>
+    <DCCReference Include="BLsqdEdt.pas">
+      <Form>FrmBLsqbEdt</Form>
+    </DCCReference>
+    <DCCReference Include="CbcsNew.pas">
+      <Form>FrmCbCsNew</Form>
+    </DCCReference>
+    <DCCReference Include="CGJGHTWt_Edt.pas">
+      <Form>FrmCGJGHTWtEdt</Form>
+    </DCCReference>
+    <DCCReference Include="CGJGHT_Edt.pas">
+      <Form>FrmCGJGHTEdt</Form>
+    </DCCReference>
+    <DCCReference Include="CGJGHT_Mng.pas">
+      <Form>FrmCGJGHTMng</Form>
+    </DCCReference>
+    <DCCReference Include="CGSQEdt.pas">
+      <Form>FrmCGSQEdt</Form>
+    </DCCReference>
+    <DCCReference Include="CGSQMng.pas">
+      <Form>FrmCGSQMng</Form>
+    </DCCReference>
+    <DCCReference Include="Change_Date.pas">
+      <Form>FrmChangeDate</Form>
+    </DCCReference>
+    <DCCReference Include="ChangUserName_u.pas" />
+    <DCCReference Include="Chd_WjhMx.pas">
+      <Form>FrmChd_Wjh</Form>
+    </DCCReference>
+    <DCCReference Include="ChkSQLPort_u.pas" />
+    <DCCReference Include="CJKLDMng.pas">
+      <Form>FrmCJKLDMng</Form>
+    </DCCReference>
+    <DCCReference Include="CJKLD_Edt.pas">
+      <Form>FrmCjkldEdt</Form>
+    </DCCReference>
+    <DCCReference Include="CKDEdt_Frm.pas">
+      <Form>FrmCkdEdit</Form>
+    </DCCReference>
+    <DCCReference Include="Ckd_Mng.pas">
+      <Form>FrmCKDMng</Form>
+    </DCCReference>
+    <DCCReference Include="CK_QCYE.pas">
+      <Form>FrmCkQcYE</Form>
+    </DCCReference>
+    <DCCReference Include="CK_RCK_CX.pas">
+      <Form>FrmCKRCKCX</Form>
+    </DCCReference>
+    <DCCReference Include="CK_RCK_SM.pas">
+      <Form>FrmCKRCKSM</Form>
+    </DCCReference>
+    <DCCReference Include="CLHZB_Mng.pas">
+      <Form>FrmCLHZB</Form>
+    </DCCReference>
+    <DCCReference Include="ClientAdv.pas">
+      <Form>FrmAdvClient</Form>
+    </DCCReference>
+    <DCCReference Include="Cost_Chk.pas">
+      <Form>FrmCostChk</Form>
+    </DCCReference>
+    <DCCReference Include="Cost_Frame.pas">
+      <Form>CostFrame</Form>
+    </DCCReference>
+    <DCCReference Include="Cost_ViewMx.pas">
+      <Form>FrmCostViewMx</Form>
+    </DCCReference>
+    <DCCReference Include="CPCkdEdt.pas">
+      <Form>FrmCPCkdEdt</Form>
+    </DCCReference>
+    <DCCReference Include="CPCkdMng.pas">
+      <Form>FrmCPCkdMng</Form>
+    </DCCReference>
+    <DCCReference Include="CPkckwCx.pas">
+      <Form>FrmCPKCkwCx</Form>
+    </DCCReference>
+    <DCCReference Include="CPRkdEdt.pas">
+      <Form>FrmCPRkdEdt</Form>
+    </DCCReference>
+    <DCCReference Include="CPRkdMng.pas">
+      <Form>FrmCPRkdMng</Form>
+    </DCCReference>
+    <DCCReference Include="CpTMCK.pas">
+      <Form>FrmCPTMCK</Form>
+    </DCCReference>
+    <DCCReference Include="CpTMKCSearch.pas">
+      <Form>FrmCpTMKCSearch</Form>
+    </DCCReference>
+    <DCCReference Include="CpTMRK.pas">
+      <Form>FrmCPTMRK</Form>
+    </DCCReference>
+    <DCCReference Include="CRK_ImportXls.pas" />
+    <DCCReference Include="CRK_mlrpt.pas">
+      <Form>FrmCRKmlrpt</Form>
+    </DCCReference>
+    <DCCReference Include="CSYLMng.pas">
+      <Form>FrmCSYLMng</Form>
+    </DCCReference>
+    <DCCReference Include="CtdGxAlterProcedure.pas" />
+    <DCCReference Include="CTDmx_Prt.pas">
+      <Form>FrmCTDmxPrt</Form>
+    </DCCReference>
+    <DCCReference Include="CTDmx_XPRK.pas">
+      <Form>FrmCtdmxXPRK</Form>
+    </DCCReference>
+    <DCCReference Include="Ctd_CJ_Scan.pas">
+      <Form>FrmCJScan</Form>
+    </DCCReference>
+    <DCCReference Include="CTD_ScglViewMx.pas">
+      <Form>FrmScglViewMX</Form>
+    </DCCReference>
+    <DCCReference Include="CTD_SM_Edt_SL.pas">
+      <Form>FrmSMedtSL</Form>
+    </DCCReference>
+    <DCCReference Include="CTD_to_Excel_Frm.pas">
+      <Form>FrmCTDtoExcel</Form>
+    </DCCReference>
+    <DCCReference Include="CTD_to_FRWeekPlan.pas">
+      <Form>FrmCtdFrWKPlan</Form>
+    </DCCReference>
+    <DCCReference Include="CTD_to_scgl.pas">
+      <Form>FrmCTDtoscgl</Form>
+    </DCCReference>
+    <DCCReference Include="Data_Sync.pas">
+      <Form>FrmDataSync</Form>
+    </DCCReference>
+    <DCCReference Include="DDCtd_Task.pas">
+      <Form>FrmCtdTask</Form>
+    </DCCReference>
+    <DCCReference Include="DDGJBEdt.pas">
+      <Form>FrmDDGJBEdt</Form>
+    </DCCReference>
+    <DCCReference Include="DDGjBMng.pas">
+      <Form>FrmDDGJBMng</Form>
+    </DCCReference>
+    <DCCReference Include="DDHHzCond.pas">
+      <Form>FrmDDHHzCond</Form>
+    </DCCReference>
+    <DCCReference Include="DDHMng.pas">
+      <Form>FrmDDHMng</Form>
+    </DCCReference>
+    <DCCReference Include="DDHscEdt.pas">
+      <Form>FrmDDHscEdt</Form>
+    </DCCReference>
+    <DCCReference Include="DDHscMng.pas">
+      <Form>FrmDDHscMng</Form>
+    </DCCReference>
+    <DCCReference Include="DDReviewEdt.pas">
+      <Form>FrmDDReview</Form>
+    </DCCReference>
+    <DCCReference Include="DDreviewMng.pas">
+      <Form>FrmDDreviewMng</Form>
+    </DCCReference>
+    <DCCReference Include="DDScCTDEdt.pas">
+      <Form>FrmDDScCTDEdt</Form>
+    </DCCReference>
+    <DCCReference Include="DDScCTD_Mng.pas">
+      <Form>FrmDDScCTDMng</Form>
+    </DCCReference>
+    <DCCReference Include="DD_ZXQK.pas">
+      <Form>FrmDDZXQK</Form>
+    </DCCReference>
+    <DCCReference Include="DelTblFunc.pas" />
+    <DCCReference Include="DHTZMng.pas">
+      <Form>FrmDHTZMng</Form>
+    </DCCReference>
+    <DCCReference Include="Dict_assistant.pas">
+      <Form>FrmDictassistant</Form>
+    </DCCReference>
+    <DCCReference Include="DscpKCmng.pas">
+      <Form>FrmDscpKC</Form>
+    </DCCReference>
+    <DCCReference Include="Dzdd_Edt.pas">
+      <Form>FrmDzddEdt</Form>
+    </DCCReference>
+    <DCCReference Include="Ean13unit.pas" />
+    <DCCReference Include="EditorRich.pas">
+      <Form>FMEditorRich</Form>
+    </DCCReference>
+    <DCCReference Include="Emplo_Edt.pas">
+      <Form>FrmEmploEdt</Form>
+    </DCCReference>
+    <DCCReference Include="Emplo_Mng.pas">
+      <Form>FrmEmploMng</Form>
+    </DCCReference>
+    <DCCReference Include="Exam_Mng.pas">
+      <Form>FrmExamMng</Form>
+    </DCCReference>
+    <DCCReference Include="ExportExcel.pas" />
+    <DCCReference Include="Fac_WkExportXls.pas" />
+    <DCCReference Include="Fac_wkplanEdt.pas">
+      <Form>FrmFacwkplanedt</Form>
+    </DCCReference>
+    <DCCReference Include="Fac_Work_Plan.pas">
+      <Form>FrmFacWorkPlan</Form>
+    </DCCReference>
+    <DCCReference Include="FhdMng.pas">
+      <Form>FrmFhdMng</Form>
+    </DCCReference>
+    <DCCReference Include="Fhd_Edt.pas">
+      <Form>FrmFhdEdt</Form>
+    </DCCReference>
+    <DCCReference Include="FHD_IMPort.pas">
+      <Form>FrmFhdIMPort</Form>
+    </DCCReference>
+    <DCCReference Include="FHJHMng.pas">
+      <Form>FrmFHJHMng</Form>
+    </DCCReference>
+    <DCCReference Include="FHJH_Edt.pas">
+      <Form>FrmFHJHEdt</Form>
+    </DCCReference>
+    <DCCReference Include="FKRec_Edit.pas">
+      <Form>FrmFKRecEdit</Form>
+    </DCCReference>
+    <DCCReference Include="FKRec_Mng.pas">
+      <Form>FrmFKRecMng</Form>
+    </DCCReference>
+    <DCCReference Include="Flash.pas">
+      <Form>Flash</Form>
+    </DCCReference>
+    <DCCReference Include="FLCGEdt_Frm.pas">
+      <Form>FrmFLCGEdt</Form>
+    </DCCReference>
+    <DCCReference Include="FLCGMng_Frm.pas">
+      <Form>FrmFLCGMng</Form>
+    </DCCReference>
+    <DCCReference Include="FLJH_Edt.pas">
+      <Form>FrmFLJHEdt</Form>
+    </DCCReference>
+    <DCCReference Include="FLJH_Mng.pas">
+      <Form>FrmFLJHMng</Form>
+    </DCCReference>
+    <DCCReference Include="FPKPEdt.pas">
+      <Form>FrmFPKPEdt</Form>
+    </DCCReference>
+    <DCCReference Include="FPKPMng.pas">
+      <Form>FrmFPKPMng</Form>
+    </DCCReference>
+    <DCCReference Include="FPOutEdt.pas">
+      <Form>FrmFPOutEdt</Form>
+    </DCCReference>
+    <DCCReference Include="FPOutMng.pas">
+      <Form>FrmFPOutMng</Form>
+    </DCCReference>
+    <DCCReference Include="FX_Auto.pas">
+      <Form>FrmAutoFX</Form>
+    </DCCReference>
+    <DCCReference Include="GcxjdCx.pas">
+      <Form>FrmGcxjdCx</Form>
+    </DCCReference>
+    <DCCReference Include="GCXJDMng.pas">
+      <Form>FrmGCXJDMng</Form>
+    </DCCReference>
+    <DCCReference Include="GcXJQR.pas">
+      <Form>FrmGcXJQR</Form>
+    </DCCReference>
+    <DCCReference Include="Get_TJ_Users.pas">
+      <Form>FrmGetTJUsers</Form>
+    </DCCReference>
+    <DCCReference Include="GjPlanEdt.pas">
+      <Form>FrmGjPlan</Form>
+    </DCCReference>
+    <DCCReference Include="Grid_Style.pas" />
+    <DCCReference Include="GysBjbMng.pas">
+      <Form>FrmGysBjbMng</Form>
+    </DCCReference>
+    <DCCReference Include="GysBjb_Edt.pas">
+      <Form>FrmGysBjbEdt</Form>
+    </DCCReference>
+    <DCCReference Include="GZDXZ_Edt.pas">
+      <Form>FrmGZDXZEdt</Form>
+    </DCCReference>
+    <DCCReference Include="GZDXZ_Mng.pas">
+      <Form>FrmGZDXZMng</Form>
+    </DCCReference>
+    <DCCReference Include="GZD_BatchAdd.pas">
+      <Form>FrmGZBatchAdd</Form>
+    </DCCReference>
+    <DCCReference Include="GZD_Edt.pas">
+      <Form>FrmGZDEdt</Form>
+    </DCCReference>
+    <DCCReference Include="GZD_Mng.pas">
+      <Form>FrmGZDMng</Form>
+    </DCCReference>
+    <DCCReference Include="HdzlMng.pas">
+      <Form>FrmHdzlMng</Form>
+    </DCCReference>
+    <DCCReference Include="Hjd2Config.pas">
+      <Form>FrmHJD2Config</Form>
+    </DCCReference>
+    <DCCReference Include="Hjd2Edit_Frm.pas">
+      <Form>FrmHJD2Edt</Form>
+    </DCCReference>
+    <DCCReference Include="Hjd2Mng_Frm.pas">
+      <Form>FrmHJD2Mng</Form>
+    </DCCReference>
+    <DCCReference Include="HjdEdit_Frm.pas">
+      <Form>FrmHjdEdit</Form>
+    </DCCReference>
+    <DCCReference Include="HjdFldSet.pas">
+      <Form>FrmHjdFldSet</Form>
+    </DCCReference>
+    <DCCReference Include="HjdMng_Frm.pas">
+      <Form>FrmHJDMng</Form>
+    </DCCReference>
+    <DCCReference Include="HtQs.pas">
+      <Form>FrmHtQs</Form>
+    </DCCReference>
+    <DCCReference Include="hxh\bjd.pas">
+      <Form>Frmbjd</Form>
+    </DCCReference>
+    <DCCReference Include="hxh\BjdMng.pas">
+      <Form>FrmBjdMng</Form>
+    </DCCReference>
+    <DCCReference Include="hxh\Model.pas">
+      <Form>Fmodel</Form>
+    </DCCReference>
+    <DCCReference Include="hxh\Trade_GNMng.pas">
+      <Form>FrmTradeGNMng</Form>
+    </DCCReference>
+    <DCCReference Include="HYGKXX.pas">
+      <Form>FrmHYGKXX</Form>
+    </DCCReference>
+    <DCCReference Include="IKey_Check.pas" />
+    <DCCReference Include="IKey_Dll_Func.pas" />
+    <DCCReference Include="ImmKeybord.pas" />
+    <DCCReference Include="Import_AmzOrder.pas" />
+    <DCCReference Include="InMoney.pas">
+      <Form>FrmInMoney</Form>
+    </DCCReference>
+    <DCCReference Include="InMoney_Mng.pas">
+      <Form>FrmInMoneyMng</Form>
+    </DCCReference>
+    <DCCReference Include="InsRich.pas" />
+    <DCCReference Include="JCD_Edit.pas">
+      <Form>FrmJcdEdit</Form>
+    </DCCReference>
+    <DCCReference Include="Jcd_Mng.pas">
+      <Form>FrmJcdMng</Form>
+    </DCCReference>
+    <DCCReference Include="JChdMng.pas">
+      <Form>FrmJCHDMng</Form>
+    </DCCReference>
+    <DCCReference Include="KCCX2_frm.pas">
+      <Form>FrmKccx2</Form>
+    </DCCReference>
+    <DCCReference Include="KCCX_Frm.pas">
+      <Form>FrmKCCx</Form>
+    </DCCReference>
+    <DCCReference Include="KcKw_Adj.pas">
+      <Form>FrmKckwAdj</Form>
+    </DCCReference>
+    <DCCReference Include="Kcsl_Mxz.pas">
+      <Form>FrmKcslMxz</Form>
+    </DCCReference>
+    <DCCReference Include="Kcsl_Mxz3.pas">
+      <Form>FrmKcslMxz3</Form>
+    </DCCReference>
+    <DCCReference Include="KGchTzdMng.pas">
+      <Form>FrmKGchTzdMng</Form>
+    </DCCReference>
+    <DCCReference Include="KhGCXJDMng.pas">
+      <Form>FrmKhGCXJDMng</Form>
+    </DCCReference>
+    <DCCReference Include="KHTrackEdt.pas">
+      <Form>FrmKHTrackEdt</Form>
+    </DCCReference>
+    <DCCReference Include="KHTrackMng.pas">
+      <Form>FrmKHTrackMng</Form>
+    </DCCReference>
+    <DCCReference Include="KhXJDMng.pas">
+      <Form>FrmKhXJDMng</Form>
+    </DCCReference>
+    <DCCReference Include="KmML_Mng.pas">
+      <Form>FrmKmMLMng</Form>
+    </DCCReference>
+    <DCCReference Include="KwKcSel.pas">
+      <Form>FrmKwKcSel</Form>
+    </DCCReference>
+    <DCCReference Include="LoadMtFromExcel.pas" />
+    <DCCReference Include="LockBill.pas">
+      <Form>FrmLockBill</Form>
+    </DCCReference>
+    <DCCReference Include="LockDDzx.pas">
+      <Form>FrmDDzxLock</Form>
+    </DCCReference>
+    <DCCReference Include="Login.pas">
+      <Form>FrmLogin</Form>
+    </DCCReference>
+    <DCCReference Include="Main.pas">
+      <Form>FrmMain</Form>
+    </DCCReference>
+    <DCCReference Include="ManRightSetFrm.pas">
+      <Form>FrmManRightSet</Form>
+    </DCCReference>
+    <DCCReference Include="Material_Code.pas" />
+    <DCCReference Include="Material_Library.pas">
+      <Form>FrmMaterialLibrary</Form>
+    </DCCReference>
+    <DCCReference Include="Material_ML_Edt.pas">
+      <Form>FrmMTEdtML</Form>
+    </DCCReference>
+    <DCCReference Include="MLDGHTEdt_Frm.pas">
+      <Form>FrmMLDGHTEdt</Form>
+    </DCCReference>
+    <DCCReference Include="MLDGHTMng_Frm.pas">
+      <Form>FrmMLDGHTMng</Form>
+    </DCCReference>
+    <DCCReference Include="MlJDB.pas">
+      <Form>FrmMLJDB</Form>
+    </DCCReference>
+    <DCCReference Include="MLJGDEdt_Frm.pas">
+      <Form>FrmMLJGDEdt</Form>
+    </DCCReference>
+    <DCCReference Include="MLJGDMng_Frm.pas">
+      <Form>FrmMLJGDMng</Form>
+    </DCCReference>
+    <DCCReference Include="MLJH_Edt.pas">
+      <Form>FrmMLJHEdt</Form>
+    </DCCReference>
+    <DCCReference Include="MLJH_Mng.pas">
+      <Form>FrmMLJHMng</Form>
+    </DCCReference>
+    <DCCReference Include="Modi_Expfrm.pas">
+      <Form>FrmModiExp</Form>
+    </DCCReference>
+    <DCCReference Include="Modi_ExpSortfrm.pas">
+      <Form>FrmModiExpSort</Form>
+    </DCCReference>
+    <DCCReference Include="Msg_Center.pas">
+      <Form>FrmMsgCenter</Form>
+    </DCCReference>
+    <DCCReference Include="MxEditGrid_Set.pas">
+      <Form>FrmMxEditGridSet</Form>
+    </DCCReference>
+    <DCCReference Include="Mxz_XJYH_View.pas">
+      <Form>FrmMxzView</Form>
+    </DCCReference>
+    <DCCReference Include="MYCGBJEdt.pas">
+      <Form>FrmMYCGBJEdt</Form>
+    </DCCReference>
+    <DCCReference Include="MYCGBJMng.pas">
+      <Form>FrmMYCGBJMng</Form>
+    </DCCReference>
+    <DCCReference Include="MyPublic.pas" />
+    <DCCReference Include="Net_Type.pas">
+      <Form>FrmNetType</Form>
+    </DCCReference>
+    <DCCReference Include="NxHt.pas">
+      <Form>FrmNxHt</Form>
+    </DCCReference>
+    <DCCReference Include="NxYsk_Mxz.pas">
+      <Form>FrmNxYskMxz</Form>
+    </DCCReference>
+    <DCCReference Include="NxYsk_YE_Mng.pas">
+      <Form>FrmNxYskYE</Form>
+    </DCCReference>
+    <DCCReference Include="NxYszk_HZB.pas">
+      <Form>FrmNxYszkHzb</Form>
+    </DCCReference>
+    <DCCReference Include="OrderNumberUtils.pas" />
+    <DCCReference Include="PassAuthon.pas">
+      <Form>FrmPassAuthon</Form>
+    </DCCReference>
+    <DCCReference Include="PayReqAbstract.pas">
+      <Form>FrmPRabstract</Form>
+    </DCCReference>
+    <DCCReference Include="PayReqEdt.pas">
+      <Form>FrmPayReqEdt</Form>
+    </DCCReference>
+    <DCCReference Include="PayRequestMng.pas">
+      <Form>FrmPayRequestMng</Form>
+    </DCCReference>
+    <DCCReference Include="Pic_Stretch.pas" />
+    <DCCReference Include="PMC_BaseJH.pas">
+      <Form>FrmPMCbaseJH</Form>
+    </DCCReference>
+    <DCCReference Include="PMC_CHJH.pas">
+      <Form>FrmPMCchjh</Form>
+    </DCCReference>
+    <DCCReference Include="PMC_CopyWeekSCJH.pas" />
+    <DCCReference Include="PMC_FLmonJH.pas">
+      <Form>FrmPmcFlMonJH</Form>
+    </DCCReference>
+    <DCCReference Include="PMC_FLWeekJH.pas">
+      <Form>FrmPmcFLWeekJH</Form>
+    </DCCReference>
+    <DCCReference Include="PMC_MLgxWeekJH.pas">
+      <Form>FrmPmcMLGxWeekJH</Form>
+    </DCCReference>
+    <DCCReference Include="PMC_MLmonJH.pas">
+      <Form>FrmPMCmlMonJH</Form>
+    </DCCReference>
+    <DCCReference Include="PMC_MonSCJH.pas">
+      <Form>FrmPMCmonSCJH</Form>
+    </DCCReference>
+    <DCCReference Include="PMC_WeekSCJH.pas">
+      <Form>FrmPMCWeekSCJH</Form>
+    </DCCReference>
+    <DCCReference Include="PreviewForm.pas">
+      <Form>FrmPreview</Form>
+    </DCCReference>
+    <DCCReference Include="PriceSQ_Edt.pas">
+      <Form>FrmPriceSQEdt</Form>
+    </DCCReference>
+    <DCCReference Include="Price_SQ.pas">
+      <Form>FrmPriceSQ</Form>
+    </DCCReference>
+    <DCCReference Include="PrintGrid.pas">
+      <Form>FrmPrnGrid</Form>
+    </DCCReference>
+    <DCCReference Include="Product_net.pas">
+      <Form>FrmProductNet</Form>
+    </DCCReference>
+    <DCCReference Include="Product_Net_Edt.pas">
+      <Form>FrmProductNetEdt</Form>
+    </DCCReference>
+    <DCCReference Include="Product_New.pas">
+      <Form>FrmProductNew</Form>
+    </DCCReference>
+    <DCCReference Include="PrtCateFldSet.pas">
+      <Form>FrmPrtCateFld</Form>
+    </DCCReference>
+    <DCCReference Include="QCYEB_Mng.pas">
+      <Form>FrmQCYEBMng</Form>
+    </DCCReference>
+    <DCCReference Include="QCYE_Init.pas">
+      <Form>FrmQCYEInit</Form>
+    </DCCReference>
+    <DCCReference Include="QsTxt.pas">
+      <Form>FrmQsTxt</Form>
+    </DCCReference>
+    <DCCReference Include="QTHT_Mng.pas">
+      <Form>FrmQTHTMng</Form>
+    </DCCReference>
+    <DCCReference Include="QtYFRecMng.pas">
+      <Form>FrmQtYfMng</Form>
+    </DCCReference>
+    <DCCReference Include="RCKD_Qry_Edt.pas">
+      <Form>FrmRCKDQryEdt</Form>
+    </DCCReference>
+    <DCCReference Include="RKD_Edit.pas">
+      <Form>FrmRkdEdit</Form>
+    </DCCReference>
+    <DCCReference Include="Sales_Edt.pas">
+      <Form>FrmSalesEdt</Form>
+    </DCCReference>
+    <DCCReference Include="Sales_Mng.pas">
+      <Form>FrmSalesMng</Form>
+    </DCCReference>
+    <DCCReference Include="SaveAsDlg.pas">
+      <Form>FrmSaveAs</Form>
+    </DCCReference>
+    <DCCReference Include="SaveProgressThread.pas" />
+    <DCCReference Include="SaveThread.pas" />
+    <DCCReference Include="SCCLdtl_Frm.pas">
+      <Form>FrmSCCLDtl</Form>
+    </DCCReference>
+    <DCCReference Include="SCCLEdit_Frm.pas">
+      <Form>FrmSCCLEdit</Form>
+    </DCCReference>
+    <DCCReference Include="SCDDGzd.pas">
+      <Form>FrmSCDDGzd</Form>
+    </DCCReference>
+    <DCCReference Include="ScRkHx.pas" />
+    <DCCReference Include="ScRkHxHZB.pas">
+      <Form>FrmScRkHxHZB</Form>
+    </DCCReference>
+    <DCCReference Include="SCSM_Log.pas">
+      <Form>FrmSCSMLog</Form>
+    </DCCReference>
+    <DCCReference Include="SC_AMBslb.pas">
+      <Form>FrmAMBslb</Form>
+    </DCCReference>
+    <DCCReference Include="SC_RK_CX.pas">
+      <Form>FrmSCRKCX</Form>
+    </DCCReference>
+    <DCCReference Include="SC_RK_SM.pas">
+      <Form>FrmSCRKSM</Form>
+    </DCCReference>
+    <DCCReference Include="SC_SM_Record.pas" />
+    <DCCReference Include="SelBG_KPMx.pas">
+      <Form>FrmSelBG_KPMx</Form>
+    </DCCReference>
+    <DCCReference Include="SelClientNew.pas">
+      <Form>FrmNewSelClinet</Form>
+    </DCCReference>
+    <DCCReference Include="SelDzForm.pas">
+      <Form>FrmSelDz</Form>
+    </DCCReference>
+    <DCCReference Include="SelGxDept.pas">
+      <Form>FrmSelGXDept</Form>
+    </DCCReference>
+    <DCCReference Include="Sel_Bank.pas">
+      <Form>FrmSelBank</Form>
+    </DCCReference>
+    <DCCReference Include="Sel_CTDMx.pas">
+      <Form>FrmSelCTDMx</Form>
+    </DCCReference>
+    <DCCReference Include="Sel_DDH.pas">
+      <Form>FrmSelDDH</Form>
+    </DCCReference>
+    <DCCReference Include="Sel_Dept2.pas">
+      <Form>FrmSelDept2</Form>
+    </DCCReference>
+    <DCCReference Include="Sel_FLXM.pas">
+      <Form>FrmSelFLXM</Form>
+    </DCCReference>
+    <DCCReference Include="Sel_PdtRptType.pas">
+      <Form>FrmSelPdtRptType</Form>
+    </DCCReference>
+    <DCCReference Include="Sel_QSMan.pas">
+      <Form>FrmSelQSMan</Form>
+    </DCCReference>
+    <DCCReference Include="Sel_SCEmp.pas">
+      <Form>FrmSelSCEmp</Form>
+    </DCCReference>
+    <DCCReference Include="Sel_Tbl.pas">
+      <Form>FrmSelTbl</Form>
+    </DCCReference>
+    <DCCReference Include="Set_Base_GZ.pas">
+      <Form>FrmSetBaseGZ</Form>
+    </DCCReference>
+    <DCCReference Include="Set_Color.pas" />
+    <DCCReference Include="Set_FldVisible.pas">
+      <Form>FrmSetFldVis</Form>
+    </DCCReference>
+    <DCCReference Include="Show_Error.pas">
+      <Form>FrmShowErr</Form>
+    </DCCReference>
+    <DCCReference Include="SignTask_Mng.pas">
+      <Form>FrmSignTaskMng</Form>
+    </DCCReference>
+    <DCCReference Include="Sign_RSFrame.pas">
+      <Form>FrameSignRS</Form>
+    </DCCReference>
+    <DCCReference Include="Sign_unit.pas" />
+    <DCCReference Include="SJFYQD_Edit.pas">
+      <Form>FrmSJFYQDEdit</Form>
+    </DCCReference>
+    <DCCReference Include="SJFY_Mng.pas">
+      <Form>FrmSJFYQDMng</Form>
+    </DCCReference>
+    <DCCReference Include="SKRec_Edit.pas">
+      <Form>FrmSKRecEdit</Form>
+    </DCCReference>
+    <DCCReference Include="SKRec_Mng.pas">
+      <Form>FrmSKRecMng</Form>
+    </DCCReference>
+    <DCCReference Include="Sv_Data.pas">
+      <Form>SvData</Form>
+    </DCCReference>
+    <DCCReference Include="ThreadOpenClientSet.pas" />
+    <DCCReference Include="TimeHistory.pas" />
+    <DCCReference Include="TMKccx.pas">
+      <Form>FrmTMKccx</Form>
+    </DCCReference>
+    <DCCReference Include="Tsb_Edt.pas">
+      <Form>FrmTsbEdt</Form>
+    </DCCReference>
+    <DCCReference Include="Tsb_Mng.pas">
+      <Form>FrmTSBMng</Form>
+    </DCCReference>
+    <DCCReference Include="TSQR_Edt.pas">
+      <Form>FrmTSQREdt</Form>
+    </DCCReference>
+    <DCCReference Include="TSQR_Mng.pas">
+      <Form>FrmTSQRMng</Form>
+    </DCCReference>
+    <DCCReference Include="TypePublic.pas" />
+    <DCCReference Include="uAttach.pas" />
+    <DCCReference Include="uBillInput.pas">
+      <Form>FrmBillInput</Form>
+    </DCCReference>
+    <DCCReference Include="UKey_Check.pas" />
+    <DCCReference Include="UKey_Edt.pas">
+      <Form>FrmUKeyEdt</Form>
+    </DCCReference>
+    <DCCReference Include="UKey_Mng.pas">
+      <Form>FrmUKeyMng</Form>
+    </DCCReference>
+    <DCCReference Include="uOpenBill.pas">
+      <Form>FrmOpenBill</Form>
+    </DCCReference>
+    <DCCReference Include="uPushTOExamTask.pas" />
+    <DCCReference Include="USBUnit.pas" />
+    <DCCReference Include="UserMng.pas">
+      <Form>FrmUserMng</Form>
+    </DCCReference>
+    <DCCReference Include="Values.pas" />
+    <DCCReference Include="VerChk.pas" />
+    <DCCReference Include="View_Pic.pas">
+      <Form>FrmViewPic</Form>
+    </DCCReference>
+    <DCCReference Include="Waitforupdate.pas">
+      <Form>FrmWaitforupdate</Form>
+    </DCCReference>
+    <DCCReference Include="Warn_KPTDZH.pas">
+      <Form>frmWarnkptzdh</Form>
+    </DCCReference>
+    <DCCReference Include="WeekPlanMng.pas">
+      <Form>FrmWeekPlanMng</Form>
+    </DCCReference>
+    <DCCReference Include="WfJgd_Edt.pas">
+      <Form>FrmWfJgdEdt</Form>
+    </DCCReference>
+    <DCCReference Include="WfJgd_Mng.pas">
+      <Form>FrmWfJGDMng</Form>
+    </DCCReference>
+    <DCCReference Include="WGD_Edt_Frm.pas">
+      <Form>FrmWgdEdt</Form>
+    </DCCReference>
+    <DCCReference Include="WGD_Mng.pas">
+      <Form>FrmWgdMng</Form>
+    </DCCReference>
+    <DCCReference Include="WGD_Query.pas">
+      <Form>FrmWGDQuery</Form>
+    </DCCReference>
+    <DCCReference Include="WGD_Total.pas">
+      <Form>FrmWGDTotal</Form>
+    </DCCReference>
+    <DCCReference Include="WinCrypt.pas" />
+    <DCCReference Include="WxHt.pas">
+      <Form>FrmWXHT</Form>
+    </DCCReference>
+    <DCCReference Include="WxhtMng.pas">
+      <Form>FrmWxhtMng</Form>
+    </DCCReference>
+    <DCCReference Include="XJD_KH.pas">
+      <Form>FrmXJDKH</Form>
+    </DCCReference>
+    <DCCReference Include="XJZ_Edt.pas">
+      <Form>FrmXJZEdt</Form>
+    </DCCReference>
+    <DCCReference Include="XJZ_Mng.pas">
+      <Form>FrmXJZMng</Form>
+    </DCCReference>
+    <DCCReference Include="XLS_Import.pas">
+      <Form>FrmXLSImport</Form>
+    </DCCReference>
+    <DCCReference Include="XpRecEdit.pas">
+      <Form>FrmXPRecEdit</Form>
+    </DCCReference>
+    <DCCReference Include="XpRecMng.pas">
+      <Form>FrmXPRecMng</Form>
+    </DCCReference>
+    <DCCReference Include="XSHTMng.pas">
+      <Form>FrmXSHTMng</Form>
+    </DCCReference>
+    <DCCReference Include="XSHT_Cfg.pas">
+      <Form>FrmXSHTCfg</Form>
+    </DCCReference>
+    <DCCReference Include="XTgs_Mng.pas">
+      <Form>FrmXTgsMng</Form>
+    </DCCReference>
+    <DCCReference Include="YFzk_Mxz.pas">
+      <Form>FrmYfzkMxz</Form>
+    </DCCReference>
+    <DCCReference Include="YHBG_Cond.pas">
+      <Form>FrmYHBGCond</Form>
+    </DCCReference>
+    <DCCReference Include="YHBG_Mng.pas">
+      <Form>FrmYHBGMng</Form>
+    </DCCReference>
+    <DCCReference Include="YHZ_Edt.pas">
+      <Form>FrmYHZEdt</Form>
+    </DCCReference>
+    <DCCReference Include="YHZ_Mng.pas">
+      <Form>FrmYHZMng</Form>
+    </DCCReference>
+    <DCCReference Include="YPKfdMng.pas">
+      <Form>FrmYPKfdMng</Form>
+    </DCCReference>
+    <DCCReference Include="YwChd_ImportXls.pas" />
+    <DCCReference Include="YwChd_KWPP.pas">
+      <Form>FrmYWchdKWPP</Form>
+    </DCCReference>
+    <None Include="ZTEX.todo" />
+  </ItemGroup>
+</Project>

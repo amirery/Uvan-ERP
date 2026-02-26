@@ -1,0 +1,98 @@
+object FrmSetView: TFrmSetView
+  Left = 304
+  Top = 195
+  Width = 261
+  Height = 228
+  BorderIcons = [biSystemMenu]
+  Caption = #36873#25321#21015#34920#35774#32622
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'MS Sans Serif'
+  Font.Style = []
+  OldCreateOrder = False
+  PixelsPerInch = 96
+  TextHeight = 13
+  object SpeedButton1: TSpeedButton
+    Left = 20
+    Top = 176
+    Width = 59
+    Height = 22
+    Cursor = crHandPoint
+    Caption = #19978#31227
+    Glyph.Data = {
+      F6000000424DF600000000000000760000002800000010000000100000000100
+      0400000000008000000000000000000000001000000010000000000000000000
+      80000080000000808000800000008000800080800000C0C0C000808080000000
+      FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00777777777777
+      777777777777777777777777777777777777774CCCC777CCCCC7774CCCC777CC
+      CCC77748000C7C00006777740000C00006777777460000086777777774600006
+      7777777777460067777777777774667777777777777747777777777777774777
+      7777777777777777777777777777777777777777777777777777}
+    OnClick = SpeedButton1Click
+  end
+  object SpeedButton2: TSpeedButton
+    Left = 101
+    Top = 176
+    Width = 59
+    Height = 22
+    Cursor = crHandPoint
+    Caption = #19979#31227
+    Glyph.Data = {
+      F6000000424DF600000000000000760000002800000010000000100000000100
+      04000000000080000000C40E0000C40E00001000000000000000000000000000
+      80000080000000808000800000008000800080800000C0C0C000808080000000
+      FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00777777777777
+      7777777777777777777777777777777777777777777477777777777777747777
+      7777777777664777777777777600647777777777600006477777777680000064
+      77777760000C00004777760000C7C00084777CCCCC777CCCC4777CCCCC777CCC
+      C477777777777777777777777777777777777777777777777777}
+    OnClick = SpeedButton2Click
+  end
+  object Box1: TRxCheckListBox
+    Left = 3
+    Top = 4
+    Width = 181
+    Height = 165
+    ItemHeight = 13
+    PopupMenu = PopupMenu1
+    TabOrder = 0
+    InternalVersion = 202
+  end
+  object BitBtn1: TBitBtn
+    Left = 189
+    Top = 31
+    Width = 62
+    Height = 25
+    Cursor = crHandPoint
+    Caption = #30830#35748
+    TabOrder = 1
+    Kind = bkOK
+  end
+  object BitBtn2: TBitBtn
+    Left = 189
+    Top = 87
+    Width = 62
+    Height = 25
+    Cursor = crHandPoint
+    Caption = #21462#28040
+    TabOrder = 2
+    Kind = bkCancel
+  end
+  object PopupMenu1: TPopupMenu
+    Left = 40
+    Top = 40
+    object N1: TMenuItem
+      Caption = #20840#37096#21462#28040
+      OnClick = N1Click
+    end
+    object N2: TMenuItem
+      Caption = '-'
+    end
+    object N3: TMenuItem
+      Caption = #20840#37096#36873#25321
+      OnClick = N3Click
+    end
+  end
+end

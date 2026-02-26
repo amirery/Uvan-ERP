@@ -1,0 +1,108 @@
+object FrmAddCategory: TFrmAddCategory
+  Left = 129
+  Top = 186
+  BorderStyle = bsDialog
+  Caption = #26032#22686#31867#30446
+  ClientHeight = 132
+  ClientWidth = 388
+  Color = clBtnFace
+  Font.Charset = ANSI_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -12
+  Font.Name = #23435#20307
+  Font.Style = []
+  OldCreateOrder = False
+  Position = poOwnerFormCenter
+  Scaled = False
+  OnShow = FormShow
+  PixelsPerInch = 96
+  TextHeight = 12
+  object Label1: TLabel
+    Left = 14
+    Top = 14
+    Width = 54
+    Height = 12
+    Caption = #31867#21035#21517#31216':'
+  end
+  object Label2: TLabel
+    Left = 14
+    Top = 41
+    Width = 54
+    Height = 12
+    Caption = #31867#21035#36335#24452':'
+  end
+  object Label3: TLabel
+    Left = 263
+    Top = 14
+    Width = 54
+    Height = 12
+    Caption = #31867#21035#32534#21495':'
+  end
+  object Edit1: TMyEdit
+    Left = 70
+    Top = 11
+    Width = 187
+    Height = 20
+    TabOrder = 0
+    OnChange = Edit1Change
+    OnKeyPress = Edit1KeyPress
+  end
+  object OkBtn: TBitBtn
+    Left = 78
+    Top = 96
+    Width = 86
+    Height = 26
+    Caption = #30830#23450
+    Enabled = False
+    ModalResult = 1
+    TabOrder = 2
+    Glyph.Data = {
+      DE010000424DDE01000000000000760000002800000024000000120000000100
+      0400000000006801000000000000000000001000000000000000000000000000
+      80000080000000808000800000008000800080800000C0C0C000808080000000
+      FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00333333333333
+      3333333333333333333333330000333333333333333333333333F33333333333
+      00003333344333333333333333388F3333333333000033334224333333333333
+      338338F3333333330000333422224333333333333833338F3333333300003342
+      222224333333333383333338F3333333000034222A22224333333338F338F333
+      8F33333300003222A3A2224333333338F3838F338F33333300003A2A333A2224
+      33333338F83338F338F33333000033A33333A222433333338333338F338F3333
+      0000333333333A222433333333333338F338F33300003333333333A222433333
+      333333338F338F33000033333333333A222433333333333338F338F300003333
+      33333333A222433333333333338F338F00003333333333333A22433333333333
+      3338F38F000033333333333333A223333333333333338F830000333333333333
+      333A333333333333333338330000333333333333333333333333333333333333
+      0000}
+    NumGlyphs = 2
+  end
+  object BitBtn2: TBitBtn
+    Left = 224
+    Top = 96
+    Width = 86
+    Height = 26
+    Caption = #21462#28040
+    TabOrder = 3
+    Kind = bkCancel
+  end
+  object Memo1: TMemo
+    Left = 70
+    Top = 40
+    Width = 305
+    Height = 45
+    TabStop = False
+    Color = clBtnFace
+    Lines.Strings = (
+      'Memo1')
+    ReadOnly = True
+    TabOrder = 1
+  end
+  object BoxBH: TMyEdit
+    Left = 321
+    Top = 11
+    Width = 59
+    Height = 20
+    TabOrder = 4
+    OnChange = Edit1Change
+    OnKeyPress = Edit1KeyPress
+  end
+end

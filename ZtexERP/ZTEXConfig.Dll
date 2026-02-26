@@ -1,0 +1,14 @@
+[ZTEX]
+数据库连接串=PJftPujuKvaMPfdwPtjvK~aBPpgq7*NtNwf%PJtqPxjeNft*PMKEPHE7N64p3s%JPbuuPyqtKe*#Pvfz2zzv2zts7%PuNftaNB6*NM3%PBpjPvjbKna5PbvbPnqh7*UNN7S%P6bvKbaMPqwtNdf*2ssw2ptu2~ps2ytp2twv.
+
+中国IP=115.239.172.254
+中国DB=ZTEXtemp
+中国强制IP=自动
+
+柬埔寨IP=119.15.84.110
+柬埔寨DB=ZTEXtest
+柬埔寨强制IP=自动
+
+服务器地区=中国
+测试SQL端口=禁止
+跳过更新的版本号=5.25.12.20

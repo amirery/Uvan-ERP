@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(\"C:/Program Files/dotnet/dotnet.exe\" build --no-restore -c Release)",
+      "Bash(\"C:\\\\Users\\\\jenny\\\\.dotnet\\\\tools\\\\dotnet-ef.exe\" dbcontext scaffold \"Server=\\(localdb\\)\\\\MSSQLLocalDB;Database=ZTEX;Integrated Security=True;TrustServerCertificate=True;\" Microsoft.EntityFrameworkCore.SqlServer --output-dir Models/Generated --context ZtexScaffoldContext --namespace ZtexApi.Models.Generated --context-namespace ZtexApi.Models.Generated --no-onconfiguring --force)",
+      "Bash(powershell -ExecutionPolicy Bypass -File \"c:\\\\Users\\\\jenny\\\\Desktop\\\\projects\\\\ERP\\\\fix-scaffold.ps1\")",
+      "Bash($env:PATH = \"C:\\\\Program Files\\\\dotnet;\" + $env:PATH)",
+      "Bash(powershell -ExecutionPolicy Bypass -File \"c:\\\\Users\\\\jenny\\\\Desktop\\\\projects\\\\ERP\\\\run-scaffold.ps1\")",
+      "Bash(\"C:/Program Files/dotnet/dotnet.exe\" build --no-restore)",
+      "Bash(powershell -Command:*)",
+      "Bash(powershell -ExecutionPolicy Bypass -File \"c:\\\\Users\\\\jenny\\\\Desktop\\\\projects\\\\ERP\\\\fix-pk.ps1\")",
+      "Bash(powershell -ExecutionPolicy Bypass -File \"c:\\\\Users\\\\jenny\\\\Desktop\\\\projects\\\\ERP\\\\fix-nokey.ps1\")",
+      "Bash(\"C:\\\\Program Files\\\\dotnet\\\\dotnet.exe\" build)",
+      "Bash(powershell -File \"c:\\\\Users\\\\jenny\\\\Desktop\\\\projects\\\\ERP\\\\fix-api-imports.ps1\")",
+      "Bash(powershell -File \"c:\\\\Users\\\\jenny\\\\Desktop\\\\projects\\\\ERP\\\\fix-program.ps1\")",
+      "Bash(powershell -File \"c:\\\\Users\\\\jenny\\\\Desktop\\\\projects\\\\ERP\\\\fix-router.ps1\")",
+      "Bash(powershell -File \"c:\\\\Users\\\\jenny\\\\Desktop\\\\projects\\\\ERP\\\\fix-memory.ps1\")",
+      "Bash(\"C:/Program Files/dotnet/dotnet.exe\" build --no-restore -v quiet)",
+      "Bash(\"C:\\\\Program Files\\\\dotnet\\\\dotnet.exe\" build --no-restore -v quiet)",
+      "Bash(\"C:\\\\Program Files\\\\Microsoft SQL Server\\\\Client SDK\\\\ODBC\\\\170\\\\Tools\\\\Binn\\\\SQLCMD.EXE\" -S \"\\(localdb\\)\\\\MSSQLLocalDB\" -d ZTEX -Q \"SELECT TOP 5 [编号],[姓名],[职务],[状态],[密码] FROM [用户表]\")",
+      "Bash(\"C:\\\\Program Files\\\\Microsoft SQL Server\\\\Client SDK\\\\ODBC\\\\170\\\\Tools\\\\Binn\\\\SQLCMD.EXE\" -S \"\\(localdb\\)\\\\MSSQLLocalDB\" -d ZTEX -Q \"UPDATE [用户表] SET [状态] = NULL WHERE [编号] = ''admin''; SELECT [编号],[状态] FROM [用户表]\")",
+      "Read(//c/Users/jenny/Desktop/projects/ERP/**)",
+      "Bash(ASPNETCORE_ENVIRONMENT=Development \"C:\\\\Program Files\\\\dotnet\\\\dotnet.exe\" run)"
+    ]
+  }
+}

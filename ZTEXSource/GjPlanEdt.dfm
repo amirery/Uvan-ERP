@@ -1,0 +1,519 @@
+inherited FrmGjPlan: TFrmGjPlan
+  Caption = #24037#20215#26041#26696
+  ClientHeight = 445
+  ClientWidth = 741
+  OnCloseQuery = FormCloseQuery
+  ExplicitWidth = 757
+  ExplicitHeight = 484
+  PixelsPerInch = 96
+  TextHeight = 12
+  object spl1: TSplitter [0]
+    Left = 169
+    Top = 0
+    Height = 445
+    ExplicitLeft = 248
+    ExplicitTop = 112
+    ExplicitHeight = 100
+  end
+  object pnlLeft: TAutoPanel [1]
+    Left = 0
+    Top = 0
+    Width = 169
+    Height = 445
+    Align = alLeft
+    BevelInner = bvLowered
+    TabOrder = 0
+    object spl2: TSplitter
+      Left = 2
+      Top = 217
+      Width = 165
+      Height = 3
+      Cursor = crVSplit
+      Align = alTop
+      ExplicitTop = 148
+      ExplicitWidth = 20
+    end
+    object AutoPanel1: TAutoPanel
+      Left = 2
+      Top = 2
+      Width = 165
+      Height = 41
+      Align = alTop
+      BevelInner = bvRaised
+      BevelOuter = bvLowered
+      TabOrder = 0
+      object Label1: TLabel
+        Left = 7
+        Top = 16
+        Width = 48
+        Height = 12
+        Caption = #24037#20215#26041#26696
+      end
+      object btn1: TSpeedButton
+        Left = 128
+        Top = 13
+        Width = 33
+        Height = 22
+        Cursor = crHandPoint
+        Caption = #21047#26032
+        Flat = True
+        Font.Charset = ANSI_CHARSET
+        Font.Color = clBlue
+        Font.Height = -12
+        Font.Name = #23435#20307
+        Font.Style = [fsUnderline]
+        ParentFont = False
+        OnClick = btn1Click
+      end
+    end
+    object AutoPanel3: TAutoPanel
+      Left = 2
+      Top = 402
+      Width = 165
+      Height = 41
+      Align = alBottom
+      BevelInner = bvRaised
+      BevelOuter = bvLowered
+      TabOrder = 1
+      object btnNewPlan: TSpeedButton
+        Left = 6
+        Top = 9
+        Width = 23
+        Height = 22
+        Cursor = crHandPoint
+        Hint = #26032#24314
+        Glyph.Data = {
+          F6000000424DF600000000000000760000002800000010000000100000000100
+          0400000000008000000000000000000000001000000003000000000000000000
+          80000080000000808000800000008000800080800000C0C0C000808080000000
+          FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00DDDDDDDDDDDD
+          DDDDDDDDDDDDDDDDDDDDDDDDDD0000DDDDDDDDDDDD0BB0DDDDDDDDDDDD0BB0DD
+          DDDDDDDDDD0BB0DDDDDDDD00000BB00000DDDD0BBBBBBBBBB0DDDD0BBBBBBBBB
+          B0DDDD00000BB00000DDDDDDDD0BB0DDDDDDDDDDDD0BB0DDDDDDDDDDDD0BB0DD
+          DDDDDDDDDD0000DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD}
+        ParentShowHint = False
+        ShowHint = True
+        OnClick = btnNewPlanClick
+      end
+      object btnDelPlan: TSpeedButton
+        Left = 39
+        Top = 9
+        Width = 23
+        Height = 22
+        Cursor = crHandPoint
+        Hint = #21024#38500
+        Glyph.Data = {
+          F6000000424DF600000000000000760000002800000010000000100000000100
+          0400000000008000000000000000000000001000000000000000000000000000
+          8000008000000080800080000000800080008080000080808000C0C0C0000000
+          FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00888888888888
+          888888888888888880F88880F8888888888888000F8888880F8888000F888880
+          F888888000F88800F8888888000F800F88888888800000F88888888888000F88
+          88888888800000F888888888000F80F88888880000F88800F88880000F888880
+          0F88800F8888888800F888888888888888888888888888888888}
+        ParentShowHint = False
+        ShowHint = True
+        OnClick = btnDelPlanClick
+      end
+      object btnReName: TSpeedButton
+        Left = 76
+        Top = 9
+        Width = 23
+        Height = 22
+        Cursor = crHandPoint
+        Hint = #37325#20840#21517
+        Glyph.Data = {
+          36040000424D3604000000000000360000002800000010000000100000000100
+          20000000000000040000C40E0000C40E00000000000000000000FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00007D21F5037B1EFF00791521FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF0001832BF543A15FFF007B1FE400791927FFFFFF00FFFFFF00A97151A9C38E
+          68FFC08B66FFBE8864FFBB8561FFB9835FFF229751FF1C9149FF168F43FF108B
+          3BFF3A9F5EFF80C196FF46A362FF107C24FF827344B7FFFFFF00C8926CFFFFFF
+          FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF299B5BFF90CAA9FF8DC8A5FF8AC6
+          A1FF88C59EFF6AB685FF82C297FF48A566FF0E7C25FF00791B30CA946EFFFFFF
+          FFFFFFFFFFFFFFFFFEFFFFFFFDFFFEFEFDFF319F63FF94CDADFF6FBA8EFF6BB8
+          89FF66B685FF61B380FF67B582FF83C298FF3CA05CFF007F25FCCC976FFFFFFF
+          FFFFFFFFFCFFFFFFFDFFFEFEFCFFFEFEFCFF37A36BFF96CEB0FF94CDADFF91CB
+          AAFF90CBA8FF74BC90FF8AC7A1FF46A568FF088735FF01832D0FD19C73FFFFFF
+          FFFFFEFEFCFFFEFEFCFFFEFEFCFFFDFDFBFF3DA56FFF39A46EFF35A268FF319E
+          62FF55AF7CFF91CBAAFF4FAB74FF199046FFA97B57FFFFFFFF00D49E75FFFFFF
+          FFFFFEFEFCFFFDFDFBFFFDFDFCFFFDFDFBFFFDFDF9FFFCFCF8FFFBF9F7FFFBF9
+          F5FF39A269FF5AB381FF289857FFF7FBF9FFB27C5AFFFFFFFF00D5A076FFFFFF
+          FFFFFDFDFCFFFDFDFBFFFDFDFAFFFCFCF9FFFCFBF7FFFBF9F5FFFBF8F4FFFBF7
+          F3FF3FA670FF319F65FFF1EFE7FFFFFFFFFFB57E5CFFFFFFFF00D8A279FFFFFF
+          FFFFFDFDFAFFFCFCFAFFFCFBF9FFFBFAF6FFFBF8F5FFFBF7F4FFFBF6F1FFF8F4
+          EEFFF7F2EBFFF7F0EAFFF6ECE8FFFFFFFFFFB7815EFFFFFFFF00D9A379FFFFFF
+          FFFFFCFBF9FFFCFBF8FFFBF9F7FFFBF7F4FFFAF7F2FFF9F5F0FFF7F3EDFFF6EF
+          EAFFF5EBE7FFF3EAE4FFF2E7DEFFFFFFFFFFBA8560FFFFFFFF00DBA47AFFFFFF
+          FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+          FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFBD8763FFFFFFFF00DCA77BFFDCA7
+          7BFFDCA77BFFDCA77BFFDCA77BFFDCA77BFFDCA77BFFDCA77BFFDCA77BFFDCA7
+          7BFFDCA77BFFDCA77BFFDCA77BFFDCA77BFFC08B66FFFFFFFF00DDAC85FDE8B9
+          92FFE8B992FFE8B992FFE8B992FFE8B992FFE8B992FFE8B992FFE8B992FFE8B9
+          92FFE8B992FFE8B992FFE8B992FFE8B992FFC1906FFDFFFFFF00A971516BDDB1
+          8DF4DCA77BFFDCA67AFFDAA47AFFD8A279FFD5A076FFD49E75FFD29D73FFCF9A
+          72FFCE9970FFCB966FFFC9946CFFC49A7AF4A971516BFFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00}
+        ParentShowHint = False
+        ShowHint = True
+        OnClick = btnReNameClick
+      end
+      object btnCopy: TSpeedButton
+        Left = 105
+        Top = 9
+        Width = 23
+        Height = 22
+        Cursor = crHandPoint
+        Hint = #22797#21046#24037#20215#26041#26696
+        Glyph.Data = {
+          36030000424D3603000000000000360000002800000010000000100000000100
+          1800000000000003000000000000000000000000000000000000B8B8B8B8B8B8
+          B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8
+          B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B87F
+          00007F00007F00007F00007F00007F00007F00007F00007F0000B8B8B8B8B8B8
+          B8B8B8B8B8B8B8B8B8B8B8B8B8B8B89F3F00F0EF00F0EF00F0EF00F0EF00F0EF
+          00F0EF00F0E7007F0000B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B89F
+          4000CFC8001F18001F18001F18001F1800202700FFF7007F0000B8B8B8000000
+          0000000000000000000000002000009F4000F0F700DFDF00DFDF00DFDF00DFDF
+          00DFDF00FFF7007F0000B8B8B800606000D7D000D7D000D7D000D7D02097909F
+          4000CFCF002F28002F28002F28002F2800303700FFF7007F0000B8B8B8007070
+          00A8AF0030300030300030302020209F4000F0F000CFCF00CFCF00CFCF00CFCF
+          00CFCF00FFF7007F0000B8B8B800707000E7E000C7C000C7C000C7C0208F8F9F
+          4000D0D0003F38005F5800F0E7009F38009F38009F37007F0000B8B8B8007070
+          00AFAF004040004040004040202F2F9F4000EFEF00BFBF00C0C700EFDF008010
+          10D0B0B07F0000B8B8B8B8B8B800707000DFDF00B7B000B7B000B7B02080809F
+          4000FFFF00FFFF00FFFF00EFDF008007009F4740B8B8B8B8B8B8B8B8B8007070
+          00B7B0005050008F8F00C7C020383F8F1700AF5000AF5000AF5000A047007000
+          00B8B8B8B8B8B8B8B8B8B8B8B800707000D8DF00A0A000C0C000AFAF0F2F2F2F
+          787F2F0000B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8007070
+          00FFFF00FFFF00FFFF00AFAF001F1F00484FB8B8B8B8B8B8B8B8B8B8B8B8B8B8
+          B8B8B8B8B8B8B8B8B8B8B8B8B800303000686F00686F00686F00484F000000B8
+          B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8
+          B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8
+          B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8
+          B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8}
+        ParentShowHint = False
+        ShowHint = True
+        OnClick = btnCopyClick
+      end
+    end
+    object grp1: TGroupBox
+      Left = 2
+      Top = 43
+      Width = 165
+      Height = 174
+      Align = alTop
+      Caption = #36873#25321#33457#22411#21517#31216' '
+      TabOrder = 2
+      ExplicitLeft = 3
+      object CheckList1: TcxCheckListBox
+        Left = 2
+        Top = 38
+        Width = 161
+        Height = 134
+        Align = alClient
+        Items = <>
+        TabOrder = 0
+        OnClickCheck = CheckList1ClickCheck
+        ExplicitLeft = 3
+        ExplicitTop = 54
+        ExplicitHeight = 117
+      end
+      object PnlSel: TAutoPanel
+        Left = 2
+        Top = 14
+        Width = 161
+        Height = 24
+        Align = alTop
+        BevelInner = bvLowered
+        TabOrder = 1
+        object ChkAll: TcxCheckBox
+          Tag = 1
+          Left = 17
+          Top = 1
+          Cursor = crHandPoint
+          Caption = #20840#36873
+          ParentFont = False
+          Style.Font.Charset = ANSI_CHARSET
+          Style.Font.Color = clBlue
+          Style.Font.Height = -12
+          Style.Font.Name = #23435#20307
+          Style.Font.Style = [fsUnderline]
+          Style.IsFontAssigned = True
+          TabOrder = 0
+          OnClick = ChkAllClick
+          Width = 57
+        end
+        object ChkNone: TcxCheckBox
+          Tag = 2
+          Left = 85
+          Top = 1
+          Cursor = crHandPoint
+          Caption = #20840#19981#36873
+          ParentFont = False
+          Style.Font.Charset = ANSI_CHARSET
+          Style.Font.Color = clMaroon
+          Style.Font.Height = -12
+          Style.Font.Name = #23435#20307
+          Style.Font.Style = [fsUnderline]
+          Style.IsFontAssigned = True
+          TabOrder = 1
+          OnClick = ChkAllClick
+          Width = 62
+        end
+      end
+    end
+    object grp2: TGroupBox
+      Left = 2
+      Top = 220
+      Width = 165
+      Height = 182
+      Align = alClient
+      Caption = #26041#26696#21517#31216' '
+      TabOrder = 3
+      object cxListBox1: TcxListBox
+        Left = 2
+        Top = 14
+        Width = 161
+        Height = 166
+        Align = alClient
+        ItemHeight = 12
+        TabOrder = 0
+        OnClick = cxListBox1Click
+      end
+    end
+  end
+  object pnlMain: TAutoPanel [2]
+    Left = 172
+    Top = 0
+    Width = 569
+    Height = 445
+    Align = alClient
+    BevelInner = bvLowered
+    TabOrder = 1
+    object AutoPanel2: TAutoPanel
+      Left = 2
+      Top = 2
+      Width = 565
+      Height = 41
+      Align = alTop
+      BevelInner = bvRaised
+      BevelOuter = bvLowered
+      TabOrder = 0
+      object btnAddRow: TSpeedButton
+        Left = 40
+        Top = 10
+        Width = 73
+        Height = 22
+        Cursor = crHandPoint
+        Caption = #28155#21152#34892
+        Enabled = False
+        Glyph.Data = {
+          F6000000424DF600000000000000760000002800000010000000100000000100
+          0400000000008000000000000000000000001000000010000000121012009F95
+          940051520400C4C3C300B9090900B7B6B600282724004B4E5200D3D4D400D05C
+          5C00FCFEAC006C6A720037373C00DC423C00F6FAF900BC232400355155533333
+          3333500000C85353535310EEE5683333333350333BC853535353500660785335
+          353510EEE368333888885011176E111BBBBB576C6C13417672703888885F4D65
+          AAA05888885F4D6C27205766C6B8F95BB7BB10111B6E1188888850EEE3683853
+          5335506060C85533353351111153333533333383883335333353}
+        OnClick = btnAddRowClick
+      end
+      object btnDelRow: TSpeedButton
+        Left = 140
+        Top = 10
+        Width = 73
+        Height = 22
+        Cursor = crHandPoint
+        Caption = #21024#38500#34892
+        Enabled = False
+        Glyph.Data = {
+          F6000000424DF600000000000000760000002800000010000000100000000100
+          0400000000008000000000000000000000001000000010000000000000000000
+          BF0000BF000000BFBF00BF000000BF00BF00BFBF0000C0C0C000808080000000
+          FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00777777711177
+          77777011117B9B17777700393911B9B177777193939393931777771939093939
+          3177719093009393917771303930093931777190939393939177771939193939
+          3177771393919393917771B939393939B9171B939311119B9B17193911777719
+          B9B1139177777771139171177777777771117777777777777777}
+        OnClick = btnDelRowClick
+      end
+      object btnSave: TSpeedButton
+        Left = 240
+        Top = 10
+        Width = 73
+        Height = 22
+        Cursor = crHandPoint
+        Caption = #20445#23384
+        Enabled = False
+        Glyph.Data = {
+          F6000000424DF600000000000000760000002800000010000000100000000100
+          0400000000008000000000000000000000001000000010000000000000000000
+          8000008000000080800080000000800080008080000080808000C0C0C0000000
+          FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00888888888888
+          888888000000000000088033000000AA03088033000000AA03088033000000AA
+          03088033000000000308803333333333330880330000000033088030BBBBBBBB
+          03088030BBBBBBBB03088030BBBBBBBB03088030BBBBBBBB03088030BBBBBBBB
+          00088030BBBBBBBB080880000000000000088888888888888888}
+        OnClick = btnSaveClick
+      end
+      object btnOK: TBitBtn
+        Left = 351
+        Top = 8
+        Width = 91
+        Height = 25
+        Caption = #30830#35748'(&O)'
+        Default = True
+        TabOrder = 0
+        OnClick = btnOKClick
+        Glyph.Data = {
+          DE010000424DDE01000000000000760000002800000024000000120000000100
+          0400000000006801000000000000000000001000000000000000000000000000
+          80000080000000808000800000008000800080800000C0C0C000808080000000
+          FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00333333333333
+          3333333333333333333333330000333333333333333333333333F33333333333
+          00003333344333333333333333388F3333333333000033334224333333333333
+          338338F3333333330000333422224333333333333833338F3333333300003342
+          222224333333333383333338F3333333000034222A22224333333338F338F333
+          8F33333300003222A3A2224333333338F3838F338F33333300003A2A333A2224
+          33333338F83338F338F33333000033A33333A222433333338333338F338F3333
+          0000333333333A222433333333333338F338F33300003333333333A222433333
+          333333338F338F33000033333333333A222433333333333338F338F300003333
+          33333333A222433333333333338F338F00003333333333333A22433333333333
+          3338F38F000033333333333333A223333333333333338F830000333333333333
+          333A333333333333333338330000333333333333333333333333333333333333
+          0000}
+        NumGlyphs = 2
+      end
+      object btnCancel: TBitBtn
+        Left = 463
+        Top = 8
+        Width = 91
+        Height = 25
+        Cancel = True
+        Caption = #21462#28040'(&X)'
+        TabOrder = 1
+        OnClick = btnCancelClick
+        Glyph.Data = {
+          DE010000424DDE01000000000000760000002800000024000000120000000100
+          0400000000006801000000000000000000001000000000000000000000000000
+          80000080000000808000800000008000800080800000C0C0C000808080000000
+          FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00333333333333
+          333333333333333333333333000033338833333333333333333F333333333333
+          0000333911833333983333333388F333333F3333000033391118333911833333
+          38F38F333F88F33300003339111183911118333338F338F3F8338F3300003333
+          911118111118333338F3338F833338F3000033333911111111833333338F3338
+          3333F8330000333333911111183333333338F333333F83330000333333311111
+          8333333333338F3333383333000033333339111183333333333338F333833333
+          00003333339111118333333333333833338F3333000033333911181118333333
+          33338333338F333300003333911183911183333333383338F338F33300003333
+          9118333911183333338F33838F338F33000033333913333391113333338FF833
+          38F338F300003333333333333919333333388333338FFF830000333333333333
+          3333333333333333333888330000333333333333333333333333333333333333
+          0000}
+        NumGlyphs = 2
+      end
+    end
+    object cxGrid1: TcxGrid
+      Left = 2
+      Top = 43
+      Width = 565
+      Height = 400
+      Align = alClient
+      TabOrder = 1
+      object View1: TcxGridDBTableView
+        NavigatorButtons.ConfirmDelete = False
+        DataController.DataSource = dsPlan
+        DataController.Summary.DefaultGroupSummaryItems = <>
+        DataController.Summary.FooterSummaryItems = <>
+        DataController.Summary.SummaryGroups = <>
+        OptionsBehavior.CellHints = True
+        OptionsBehavior.FocusCellOnTab = True
+        OptionsBehavior.FocusFirstCellOnNewRecord = True
+        OptionsBehavior.GoToNextCellOnEnter = True
+        OptionsBehavior.NavigatorHints = True
+        OptionsBehavior.FocusCellOnCycle = True
+        OptionsCustomize.ColumnGrouping = False
+        OptionsCustomize.ColumnHidingOnGrouping = False
+        OptionsCustomize.ColumnSorting = False
+        OptionsCustomize.ColumnsQuickCustomization = True
+        OptionsCustomize.ColumnsQuickCustomizationMaxDropDownCount = 15
+        OptionsData.Appending = True
+        OptionsData.Deleting = False
+        OptionsData.Inserting = False
+        OptionsSelection.MultiSelect = True
+        OptionsView.NavigatorOffset = 10
+        OptionsView.Footer = True
+        OptionsView.GroupByBox = False
+        OptionsView.Indicator = True
+        object View1XH: TcxGridDBColumn
+          DataBinding.FieldName = #24207#21495
+          HeaderAlignmentHorz = taCenter
+          HeaderAlignmentVert = vaCenter
+          Width = 40
+        end
+        object View1GXMC: TcxGridDBColumn
+          DataBinding.FieldName = #24037#24207#21517#31216
+          PropertiesClassName = 'TcxComboBoxProperties'
+          HeaderAlignmentHorz = taCenter
+          HeaderAlignmentVert = vaCenter
+          Width = 80
+        end
+        object View1CPGG: TcxGridDBColumn
+          DataBinding.FieldName = #20135#21697#35268#26684
+          PropertiesClassName = 'TcxComboBoxProperties'
+          HeaderAlignmentHorz = taCenter
+          HeaderAlignmentVert = vaCenter
+          Width = 119
+        end
+        object View1GJ: TcxGridDBColumn
+          DataBinding.FieldName = #24037#20215
+          HeaderAlignmentHorz = taCenter
+          HeaderAlignmentVert = vaCenter
+          Width = 132
+        end
+        object View1ID: TcxGridDBColumn
+          DataBinding.FieldName = 'ID'
+          Visible = False
+          HeaderAlignmentHorz = taCenter
+          HeaderAlignmentVert = vaCenter
+          Width = 80
+        end
+      end
+      object Level1: TcxGridLevel
+        GridView = View1
+      end
+    end
+  end
+  object cdsPlan: TADOQuery
+    Connection = SvData.ADOC
+    CursorType = ctStatic
+    AfterOpen = cdsPlanAfterOpen
+    AfterClose = cdsPlanAfterClose
+    AfterInsert = cdsPlanAfterInsert
+    AfterEdit = cdsPlanAfterEdit
+    AfterPost = cdsPlanAfterPost
+    OnNewRecord = cdsPlanNewRecord
+    Parameters = <>
+    SQL.Strings = (
+      'Select * from '#29983#20135#20256#36882#21333'_'#24037#20215#26041#26696
+      'Where '#24037#20215#26041#26696#21517#31216'=SPACE(0)'
+      'Order By '#24037#20215#26041#26696#21517#31216','#24037#24207#21517#31216','#24207#21495)
+    Left = 248
+    Top = 152
+  end
+  object dsPlan: TDataSource
+    DataSet = cdsPlan
+    Left = 288
+    Top = 152
+  end
+  object tmrOpenTimer: TTimer
+    Interval = 300
+    OnTimer = tmrOpenTimerTimer
+    Left = 256
+    Top = 80
+  end
+end

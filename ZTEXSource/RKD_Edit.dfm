@@ -1,0 +1,840 @@
+inherited FrmRkdEdit: TFrmRkdEdit
+  Caption = #20837#24211#21333#32534#36753
+  OnShow = FormShow
+  PixelsPerInch = 96
+  TextHeight = 12
+  inherited AutoPanel1: TAutoPanel
+    inherited Label1: TLabel
+      Caption = #20837#24211#21333#21495':'
+    end
+    object LblHtLx: TLabel [2]
+      Left = 42
+      Top = 13
+      Width = 48
+      Height = 12
+      Caption = #20135#21697#31867#22411
+    end
+    object SetGridBtn: TSpeedButton [3]
+      Left = 232
+      Top = 8
+      Width = 23
+      Height = 22
+      Hint = #35774#32622#23545#24212#20135#21697#31867#22411#34920#26684#26684#24335
+      Flat = True
+      Glyph.Data = {
+        F6000000424DF600000000000000760000002800000010000000100000000100
+        0400000000008000000000000000000000001000000010000000000000000000
+        BF0000BF000000BFBF00BF000000BF00BF00BFBF0000C0C0C000808080000000
+        FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00777077777777
+        0777777077777777077777707777777707770000000000000000777077777777
+        0777777077777777077777707777777707777770777777770777777077777777
+        0777777077777777077777707777777707770000000000000000777077777777
+        0777777077777777077777707777777707777770777777770777}
+      ParentShowHint = False
+      ShowHint = True
+      OnClick = SetViewMnuClick
+    end
+    inherited TtlLbl: TcxLabel
+      Left = 393
+      Top = 4
+      Caption = #20837#24211#21333
+      Style.IsFontAssigned = True
+      ExplicitLeft = 393
+      ExplicitTop = 4
+      ExplicitWidth = 70
+      ExplicitHeight = 25
+    end
+    inherited NoBox: TcxButtonEdit
+      TabOrder = 2
+      ExplicitHeight = 20
+    end
+    object CPLxBox: TcxDBComboBox
+      Tag = 99
+      Left = 96
+      Top = 9
+      DataBinding.DataField = #20135#21697#31867#22411
+      DataBinding.DataSource = dsMain
+      Properties.DropDownListStyle = lsEditFixedList
+      Properties.OnCloseUp = CPLxBoxPropertiesCloseUp
+      Properties.OnValidate = CPLxBoxPropertiesValidate
+      Style.BorderColor = clWindowFrame
+      Style.BorderStyle = ebsUltraFlat
+      StyleHot.BorderStyle = ebsUltraFlat
+      StyleHot.ButtonStyle = btsUltraFlat
+      TabOrder = 1
+      OnEnter = CPLxBoxEnter
+      Width = 130
+    end
+    object KCDJBox: TcxDBCheckBox
+      Left = 272
+      Top = 11
+      Cursor = crHandPoint
+      Caption = #24211#23384#21333#25454
+      DataBinding.DataField = #24211#23384
+      DataBinding.DataSource = dsMain
+      ParentFont = False
+      Properties.Alignment = taRightJustify
+      Properties.Glyph.Data = {
+        46050000424D46050000000000003600000028000000240000000C0000000100
+        18000000000010050000130B0000130B00000000000000000000F0F0F0F0F0F0
+        F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0
+        F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0
+        F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0
+        F0F0F0F0F0F0F0F0F01B1B1B0000000000000000000000000000000000000000
+        00000000222222F0F0F0F0F0F01B1B1B00000000000000000000000000000000
+        00000000000000001B1B1BF0F0F0F0F0F0222222000000000000000000000000
+        000000000000000000000000141414F0F0F0F0F0F0000000FFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000F0F0F0F0F0F0000000FFFFFFFF
+        FFFFB7B7B1DEDED8FFFFFFFFFFFFFFFFFFFFFFFF000000F0F0F0F0F0F0000000
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000F0F0F0F0F0
+        F0000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000F0
+        F0F0F0F0F0000000FFFFFF9F9F860202840E0E72D2D2B9FFFFFFFFFFFFFFFFFF
+        000000F0F0F0F0F0F0000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFF000000F0F0F0F0F0F0000000FFFFFFFFFFFFFDFDFDFDFDFDFDFDFDFD
+        FDFDFFFFFFFFFFFF000000F0F0F0F0F0F0000000B7B7AC02027E0202FF0202F7
+        1A1A64CFCFBCFFFFFFFFFFFF000000F0F0F0F0F0F0000000FFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000F0F0F0F0F0F0000000FFFFFFFF
+        FFFFFDFDFDFDFDFDFDFDFDFDFDFDFFFFFFFFFFFF000000F0F0F0F0F0F0000000
+        4949C90202FF7474FC4848FB0202F41A1A64CACAB4FFFFFF000000F0F0F0F0F0
+        F0000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000F0
+        F0F0F0F0F0000000FFFFFFFFFFFFFDFDFDFDFDFDFDFDFDFDFDFDFFFFFFFFFFFF
+        000000F0F0F0F0F0F00000008282FF5858F5FFFFFDFFFFFF3434FE0202FC0B0B
+        62D6D6C9000000F0F0F0F0F0F0000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFF000000F0F0F0F0F0F0000000FFFFFFFFFFFFFDFDFDFDFDFD
+        FDFDFDFDFDFDFFFFFFFFFFFF000000F0F0F0F0F0F0000000FFFFFFFFFFFFFFFF
+        FFFCFCFEFFFFFF4040FF0202F65353AC000000F0F0F0F0F0F0000000FFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000F0F0F0F0F0F0000000
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000F0F0F0F0F0
+        F0000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF2929F26161FF000000F0
+        F0F0F0F0F0000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        505050F0F0F0F0F0F0000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFF000000F0F0F0F0F0F0000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFF000000F0F0F0F0F0F0000000FFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFF000000F0F0F0F0F0F02A2A2A0000000000000000
+        00000000000000000000000000000000323232F0F0F0F0F0F000000000000000
+        00000000000000000000000000000000000000002A2A2AF0F0F0F0F0F0000000
+        000000000000000000000000000000000000000000000000232323F0F0F0F0F0
+        F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0
+        F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0
+        F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0
+        F0F0F0F0F0F0F0F0F0F0}
+      Properties.GlyphCount = 3
+      Style.Font.Charset = ANSI_CHARSET
+      Style.Font.Color = clBlue
+      Style.Font.Height = -12
+      Style.Font.Name = #23435#20307
+      Style.Font.Style = [fsUnderline]
+      Style.IsFontAssigned = True
+      TabOrder = 3
+      OnClick = KCDJBoxClick
+      Width = 71
+    end
+  end
+  inherited AutoPanel2: TAutoPanel
+    inherited cxLblState2: TcxLabel
+      Style.IsFontAssigned = True
+      ExplicitWidth = 67
+      ExplicitHeight = 32
+    end
+  end
+  inherited PnlHdr: TAutoPanel
+    Height = 31
+    ExplicitHeight = 31
+    object Label2: TLabel
+      Left = 10
+      Top = 9
+      Width = 48
+      Height = 12
+      Caption = #21046#21333#26085#26399
+    end
+    object Label4: TLabel
+      Left = 203
+      Top = 9
+      Width = 48
+      Height = 12
+      Caption = #36865#36135#26085#26399
+    end
+    object Label3: TLabel
+      Left = 393
+      Top = 9
+      Width = 48
+      Height = 12
+      Caption = #21333#25454#25260#22836
+    end
+    object LabelCK: TLabel
+      Left = 585
+      Top = 9
+      Width = 48
+      Height = 12
+      Caption = #20179#24211#21517#31216
+    end
+    object cxDBDateEdit1: TcxDBDateEdit
+      Left = 64
+      Top = 6
+      DataBinding.DataField = #26085#26399
+      DataBinding.DataSource = dsMain
+      TabOrder = 0
+      Width = 121
+    end
+    object SHRQBox: TcxDBDateEdit
+      Left = 257
+      Top = 6
+      DataBinding.DataField = #36865#36135#26085#26399
+      DataBinding.DataSource = dsMain
+      Properties.ShowTime = False
+      TabOrder = 1
+      Width = 121
+    end
+    object GSTTBox: TcxDBComboBox
+      Left = 448
+      Top = 6
+      DataBinding.DataField = #20844#21496#25260#22836
+      DataBinding.DataSource = dsMain
+      TabOrder = 2
+      Width = 121
+    end
+    object StockBox: TcxDBComboBox
+      Left = 636
+      Top = 6
+      DataBinding.DataField = #20179#24211#21517#31216
+      DataBinding.DataSource = dsMain
+      Properties.OnValidate = StockBoxPropertiesValidate
+      TabOrder = 3
+      Width = 145
+    end
+  end
+  inherited PnlDtl: TAutoPanel
+    Top = 66
+    Height = 477
+    ExplicitTop = 66
+    ExplicitHeight = 477
+    inherited PnlTool: TAutoPanel
+      Height = 473
+      ExplicitHeight = 473
+      inherited AppRecBtn: TSpeedButton
+        Left = 6
+        Top = 127
+        ExplicitLeft = 6
+        ExplicitTop = 127
+      end
+      inherited DelRecBtn: TSpeedButton
+        Left = 6
+        Top = 148
+        ExplicitLeft = 6
+        ExplicitTop = 148
+      end
+      inherited UpRecBtn: TSpeedButton
+        Left = 6
+        Top = 172
+        ExplicitLeft = 6
+        ExplicitTop = 172
+      end
+      inherited DnRecBtn: TSpeedButton
+        Left = 6
+        Top = 193
+        ExplicitLeft = 6
+        ExplicitTop = 193
+      end
+      inherited InportRecBtn: TSpeedButton
+        Hint = #20174'..'#24341#20837#25968#25454
+      end
+      inherited CopyRecBtn: TSpeedButton
+        Left = 6
+        Top = 218
+        ExplicitLeft = 6
+        ExplicitTop = 218
+      end
+      inherited CutRecBtn: TSpeedButton
+        Left = 6
+        Top = 238
+        ExplicitLeft = 6
+        ExplicitTop = 238
+      end
+      inherited PasteRecBtn: TSpeedButton
+        Left = 6
+        Top = 258
+        ExplicitLeft = 6
+        ExplicitTop = 258
+      end
+      inherited InsertRecBtn: TSpeedButton
+        Left = 6
+        Top = 278
+        ExplicitLeft = 6
+        ExplicitTop = 278
+      end
+      object KLLBtn: TSpeedButton
+        Tag = 102
+        Left = 7
+        Top = 318
+        Width = 72
+        Height = 19
+        Cursor = crHandPoint
+        AllowAllUp = True
+        GroupIndex = 1
+        Caption = #21487#39046#26009
+        Flat = True
+        Glyph.Data = {
+          36040000424D3604000000000000360000002800000010000000100000000100
+          20000000000000040000C40E0000C40E00000000000000000000FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF001C811F231B7E1F7D1B7A1FDB1A731EF31A701EF31B71
+          1FDB1B711F7D1B6C1F23FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF001C8A21531B831FE642A052FF87CA9AFF9BD3ABFF9BD2ABFF83C7
+          96FF3D974CFF1A6E1EE61B701F53FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF001C912B531B8A20F46DBE83FFA8DBB5FF87CC98FF66BC7DFF64BA7CFF86CB
+          98FFA5D9B4FF66B77DFF1A6C1DF41B711F53FFFFFF00FFFFFF00FFFFFF001D9B
+          36221C962FE572C287FFA8DBB2FF60BC77FF5CBA73FF59B870FF59B56FFF58B5
+          6FFF5BB774FFA5D9B3FF69B87FFF1A711EE51B711F22FFFFFF00FFFFFF001EA4
+          3D7E4CB064FFAADDB4FF64C179FF5FBE71FF75C585FFD4ECD9FF8ACD99FF56B6
+          6CFF58B56EFF5CB774FFA6DAB4FF419B4EFF1B771F7EFFFFFF00FFFFFF001FA9
+          42DB91D29FFF8DD49AFF64C374FF79C987FFF2FAF4FFFFFFFFFFFDFEFDFF86CB
+          96FF57B76DFF5BB972FF85CC97FF87C79AFF1B781FDBFFFFFF00FFFFFF001FAD
+          42F6A6DCAFFF70CA7FFF73CA80FFF0F9F1FFFFFFFFFFEBF7EDFFFFFFFFFFFBFD
+          FCFF88CD96FF5BB971FF67BE7DFFA0D7AFFF1B7A1EF6FFFFFF00FFFFFF0026B4
+          4BF6A7DDB1FF72CC80FF66C773FFB0E1B7FFD2EED6FF63C170FFB8E3BFFFFFFF
+          FFFFFBFDFCFF8CD099FF69C17EFFA1D7AEFF1B7F1EF6FFFFFF00FFFFFF002DBB
+          54DB95D7A1FF91D79BFF69C976FF64C66FFF61C46EFF61C36FFF61C26FFFB9E4
+          C0FFFFFFFFFFE3F4E6FF8BD199FF8BCE9DFF1C8820DBFFFFFF00FFFFFF0034BE
+          597E57BF70FFAFE1B7FF6DCC7AFF68C872FF65C770FF63C56EFF62C46EFF63C4
+          71FFB6E3BEFF6FC77EFFACDFB5FF48A95EFF1C8F267EFFFFFF00FFFFFF0039C2
+          5C2234BE55E57FCE90FFAEE1B5FF6DCC7AFF6ACA76FF68C872FF68C874FF68C8
+          75FF6BC979FFACDFB4FF76C489FF1C962DE51C942D22FFFFFF00FFFFFF00FFFF
+          FF003BC55E5334C055F47FCE90FFAFE1B7FF92D89DFF77CE83FF77CE83FF92D8
+          9DFFAEE1B5FF78C88BFF1D9D32F41D9D3653FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF003DC7605336C259E659C274FF96D7A3FFA5DCAEFFA5DCAEFF95D6
+          A1FF50B96AFF1FAB42E61FA94253FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF0040C962233BC55E7D39C25BDB31BD54F32DBB52F32BB9
+          52DB2BB7527D28B44E23FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00}
+        ParentShowHint = False
+        ShowHint = True
+        OnClick = KLLBtnClick
+      end
+      object imSCCTDBtn: TSpeedButton
+        Left = 5
+        Top = 55
+        Width = 72
+        Height = 19
+        Cursor = crHandPoint
+        Hint = #20174#29983#20135#20256#36882#21333#23548#20837
+        Caption = #23548#20837'2'
+        Flat = True
+        Glyph.Data = {
+          36040000424D3604000000000000360000002800000010000000100000000100
+          2000000000000004000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          00000000000000000000EDEAE700705840007050400060483000705040007050
+          400070504000705040007050400087625A00977D7000B29C9100000000000000
+          000000000000E4E0DB0080584000C07870007050400060403000B0686000B068
+          7000C0707000C0707000C0788000C0808000C0808000A0706000000000000000
+          0000E4E0DB0080584000C0787000E0D8D000A078600090786000A0807000D0B8
+          B000D0D0C000E0D8D000F0E0E000E0E0E000C0788000B068600000000000DBD5
+          CF0080584000C0787000D098A000E0D8D000A0786000E0D0C000E0D0C000A078
+          6000B0908000E0D0D000F0E0E000F0E0E000C0808000B0707000000000008058
+          4000B0707000D0989000F0E8F000E0D8D000A0786000E0C8C000F0E0E000F0E8
+          E000D0C0B000A0786000E0D8D000F0E8E000D0889000C078700000000000AC81
+          8100C0788000F0F8F000F0E8F000E0D8D000A0806000E0C8C000F0E0E000F0F8
+          F000F0E8F000F0F8F00090786000F0E8F000D0909000C078800000000000B580
+          7800C0788000F0F8F000F0E8F000E0D8D000B0807000E0C8C000F0E0E000F0F8
+          F000F0E8F000F0F8F00090786000F0E8E000D0909000D088800000000000C088
+          8000C0808000F0F8F000F0E8F000E0D8D000B0887000E0C8C000F0E0E000F0F8
+          F000F0E8F000F0F8F000A0786000F0E8E000D098A000D088900000000000C088
+          8000C0808000F0F8F000F0E8F000E0D8D000C0988000E0C8C000F0E0E000F0F8
+          F000F0E8F000F0F8F000A0806000F0E8E000D098A000D090900000000000D090
+          9000C0808000F0F8F000F0E8F000E0D8D000D0988000E0C8C000F0E0E000F0F8
+          F000F0E8F000F0F8F000B0807000F0E0E000D098A000D098A00000000000D098
+          9000C0888000F0F8F000F0E8F000E0D0C000E0B8B000E0C8B000F0E0E000F0F8
+          F000F0E8F000F0F8F000C0887000E098A000E0A8B000FEFBFB0000000000D0A0
+          A000C0888000F0F8F000F0E8E000E0C0B00000000000ECD2CD00D0B0A000D0A0
+          9000F0F0F000F0F8F000C090700000000000000000000000000000000000E0B0
+          B000D0908000F0F8F000F0E8E000E2B59700000000000000000000000000EDD7
+          C900C0B0A000D0A09000D0A89000000000000000000000000000000000000000
+          0000D0A09000F0F8F000E4BA9D00F3E9E3000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          000000000000E0B09000FAF0EB00000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000}
+        ParentShowHint = False
+        ShowHint = True
+        OnClick = imSCCTDBtnClick
+      end
+      object btnTK: TSpeedButton
+        Left = 5
+        Top = 80
+        Width = 72
+        Height = 19
+        Cursor = crHandPoint
+        Caption = #36864#24211
+        Flat = True
+        Glyph.Data = {
+          36040000424D3604000000000000360000002800000010000000100000000100
+          2000000000000004000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          00000000000000000000EDEAE700705840007050400060483000705040007050
+          400070504000705040007050400087625A00977D7000B29C9100000000000000
+          000000000000E4E0DB0080584000C07870007050400060403000B0686000B068
+          7000C0707000C0707000C0788000C0808000C0808000A0706000000000000000
+          0000E4E0DB0080584000C0787000E0D8D000A078600090786000A0807000D0B8
+          B000D0D0C000E0D8D000F0E0E000E0E0E000C0788000B068600000000000DBD5
+          CF0080584000C0787000D098A000E0D8D000A0786000E0D0C000E0D0C000A078
+          6000B0908000E0D0D000F0E0E000F0E0E000C0808000B0707000000000008058
+          4000B0707000D0989000F0E8F000E0D8D000A0786000E0C8C000F0E0E000F0E8
+          E000D0C0B000A0786000E0D8D000F0E8E000D0889000C078700000000000AC81
+          8100C0788000F0F8F000F0E8F000E0D8D000A0806000E0C8C000F0E0E000F0F8
+          F000F0E8F000F0F8F00090786000F0E8F000D0909000C078800000000000B580
+          7800C0788000F0F8F000F0E8F000E0D8D000B0807000E0C8C000F0E0E000F0F8
+          F000F0E8F000F0F8F00090786000F0E8E000D0909000D088800000000000C088
+          8000C0808000F0F8F000F0E8F000E0D8D000B0887000E0C8C000F0E0E000F0F8
+          F000F0E8F000F0F8F000A0786000F0E8E000D098A000D088900000000000C088
+          8000C0808000F0F8F000F0E8F000E0D8D000C0988000E0C8C000F0E0E000F0F8
+          F000F0E8F000F0F8F000A0806000F0E8E000D098A000D090900000000000D090
+          9000C0808000F0F8F000F0E8F000E0D8D000D0988000E0C8C000F0E0E000F0F8
+          F000F0E8F000F0F8F000B0807000F0E0E000D098A000D098A00000000000D098
+          9000C0888000F0F8F000F0E8F000E0D0C000E0B8B000E0C8B000F0E0E000F0F8
+          F000F0E8F000F0F8F000C0887000E098A000E0A8B000FEFBFB0000000000D0A0
+          A000C0888000F0F8F000F0E8E000E0C0B00000000000ECD2CD00D0B0A000D0A0
+          9000F0F0F000F0F8F000C090700000000000000000000000000000000000E0B0
+          B000D0908000F0F8F000F0E8E000E2B59700000000000000000000000000EDD7
+          C900C0B0A000D0A09000D0A89000000000000000000000000000000000000000
+          0000D0A09000F0F8F000E4BA9D00F3E9E3000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          000000000000E0B09000FAF0EB00000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000}
+        ParentShowHint = False
+        ShowHint = True
+        OnClick = btnTKClick
+      end
+      object BtnZK: TSpeedButton
+        Left = 5
+        Top = 102
+        Width = 72
+        Height = 19
+        Cursor = crHandPoint
+        Caption = #36716#24211
+        Flat = True
+        Glyph.Data = {
+          36040000424D3604000000000000360000002800000010000000100000000100
+          2000000000000004000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          00000000000000000000EDEAE700705840007050400060483000705040007050
+          400070504000705040007050400087625A00977D7000B29C9100000000000000
+          000000000000E4E0DB0080584000C07870007050400060403000B0686000B068
+          7000C0707000C0707000C0788000C0808000C0808000A0706000000000000000
+          0000E4E0DB0080584000C0787000E0D8D000A078600090786000A0807000D0B8
+          B000D0D0C000E0D8D000F0E0E000E0E0E000C0788000B068600000000000DBD5
+          CF0080584000C0787000D098A000E0D8D000A0786000E0D0C000E0D0C000A078
+          6000B0908000E0D0D000F0E0E000F0E0E000C0808000B0707000000000008058
+          4000B0707000D0989000F0E8F000E0D8D000A0786000E0C8C000F0E0E000F0E8
+          E000D0C0B000A0786000E0D8D000F0E8E000D0889000C078700000000000AC81
+          8100C0788000F0F8F000F0E8F000E0D8D000A0806000E0C8C000F0E0E000F0F8
+          F000F0E8F000F0F8F00090786000F0E8F000D0909000C078800000000000B580
+          7800C0788000F0F8F000F0E8F000E0D8D000B0807000E0C8C000F0E0E000F0F8
+          F000F0E8F000F0F8F00090786000F0E8E000D0909000D088800000000000C088
+          8000C0808000F0F8F000F0E8F000E0D8D000B0887000E0C8C000F0E0E000F0F8
+          F000F0E8F000F0F8F000A0786000F0E8E000D098A000D088900000000000C088
+          8000C0808000F0F8F000F0E8F000E0D8D000C0988000E0C8C000F0E0E000F0F8
+          F000F0E8F000F0F8F000A0806000F0E8E000D098A000D090900000000000D090
+          9000C0808000F0F8F000F0E8F000E0D8D000D0988000E0C8C000F0E0E000F0F8
+          F000F0E8F000F0F8F000B0807000F0E0E000D098A000D098A00000000000D098
+          9000C0888000F0F8F000F0E8F000E0D0C000E0B8B000E0C8B000F0E0E000F0F8
+          F000F0E8F000F0F8F000C0887000E098A000E0A8B000FEFBFB0000000000D0A0
+          A000C0888000F0F8F000F0E8E000E0C0B00000000000ECD2CD00D0B0A000D0A0
+          9000F0F0F000F0F8F000C090700000000000000000000000000000000000E0B0
+          B000D0908000F0F8F000F0E8E000E2B59700000000000000000000000000EDD7
+          C900C0B0A000D0A09000D0A89000000000000000000000000000000000000000
+          0000D0A09000F0F8F000E4BA9D00F3E9E3000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          000000000000E0B09000FAF0EB00000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000}
+        ParentShowHint = False
+        ShowHint = True
+        OnClick = BtnZKClick
+      end
+      object InProductBtn: TSpeedButton
+        Left = 6
+        Top = 31
+        Width = 72
+        Height = 19
+        Cursor = crHandPoint
+        Hint = #20174#20135#21697#24211#24341#20837#25968#25454
+        Caption = '+'#20135#21697
+        Flat = True
+        Glyph.Data = {
+          36040000424D3604000000000000360000002800000010000000100000000100
+          20000000000000040000C40E0000C40E00000000000000000000FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00BBBBBBFFBBBBBBFFBABABAFFB9B9B9FFB7B7B7FFB7B7B7FFB5B5B5FFB4B4
+          B4FFB3B3B3FFB3B3B3FFB3B3B3FFB3B3B3FFFFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00BCBCBCFFF0F0F0FFF0F0F0FFEFEFEFFFEEEEEEFFEDEDEDFFEBEBEBFFEAEA
+          EAFFE8E8E8FFE7E7E7FFE6E6E6FFB3B3B3FFFFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00BCBCBCFFBCBCBCFFBCBCBCFFBCBCBCFFBCBCBCFFBCBCBCFFBBBBBBFFBBBB
+          BBFFBABABAFFB9B9B9FFB7B7B7FFB7B7B7FFFFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF004D4D4DFF444444FF3C3C3CFF333333FF2A2A2AFF212121FF191919FF1212
+          12FF0B0B0BFFFFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00636363FF5B5B5BFF535353FF4A4A4AFF414141FF393939FF303030FF2727
+          27FF1F1F1FFF171717FF101010FF0A0A0AFFFFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00737373FF6D6D6DFF676767FF606060FF585858FF505050FF474747FF3E3E
+          3EFF363636FFFFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00777777FF777777FF767676FF717171FF6C6C6CFF656565FF5E5E5EFF5656
+          56FF4D4D4DFF444444FF3C3C3CFF333333FFFFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00}
+        ParentShowHint = False
+        ShowHint = True
+        OnClick = InProductBtnClick
+      end
+    end
+    inherited cxGrid1: TcxGrid
+      Height = 473
+      ExplicitLeft = 1
+      ExplicitTop = 3
+      ExplicitHeight = 473
+      inherited View1: TcxGridDBTableView
+        OnCustomDrawCell = View1CustomDrawCell
+        OnInitEdit = View1InitEdit
+        DataController.Summary.FooterSummaryItems = <
+          item
+            Kind = skCount
+            FieldName = #20837#24211#24207#21495
+          end
+          item
+            Kind = skSum
+            FieldName = #25968#37327
+            Column = View1SL
+          end
+          item
+            Format = ',0.00'
+            Kind = skSum
+            FieldName = #21547#31246#37329#39069
+            Column = View1JE
+          end
+          item
+            Kind = skSum
+            FieldName = #32467#31639#25968#37327
+            Column = View1JSSL
+          end>
+        OnColumnSizeChanged = View1ColumnPosChanged
+        inherited View1XH: TcxGridDBColumn
+          Visible = False
+        end
+        object View1DDH: TcxGridDBColumn
+          DataBinding.FieldName = #35746#21333#21495
+          PropertiesClassName = 'TcxButtonEditProperties'
+          Properties.Buttons = <
+            item
+              Default = True
+              Kind = bkEllipsis
+            end>
+          HeaderAlignmentHorz = taCenter
+          HeaderAlignmentVert = vaCenter
+          Width = 80
+        end
+        object View1GCJC: TcxGridDBColumn
+          DataBinding.FieldName = #24037#21378#31616#31216
+          PropertiesClassName = 'TcxButtonEditProperties'
+          Properties.Buttons = <
+            item
+              Default = True
+              Kind = bkEllipsis
+            end>
+          HeaderAlignmentHorz = taCenter
+          HeaderAlignmentVert = vaCenter
+          Width = 80
+        end
+        object View1GX: TcxGridDBColumn
+          DataBinding.FieldName = #24037#24207
+          PropertiesClassName = 'TcxComboBoxProperties'
+          Properties.OnValidate = View1GXPropertiesValidate
+          HeaderAlignmentHorz = taCenter
+          HeaderAlignmentVert = vaCenter
+          Width = 80
+        end
+        object View1SKU: TcxGridDBColumn
+          DataBinding.FieldName = 'SKU'
+          FooterAlignmentHorz = taCenter
+          GroupSummaryAlignment = taCenter
+          HeaderAlignmentHorz = taCenter
+          HeaderAlignmentVert = vaCenter
+          HeaderGlyphAlignmentHorz = taCenter
+        end
+        object View1CPBH: TcxGridDBColumn
+          Caption = #29289#26009#32534#30721
+          DataBinding.FieldName = #20135#21697#32534#21495
+          PropertiesClassName = 'TcxButtonEditProperties'
+          Properties.Buttons = <
+            item
+              Default = True
+              Kind = bkEllipsis
+            end>
+          Properties.OnButtonClick = View1CPBHPropertiesButtonClick
+          Properties.OnValidate = View1CPBHPropertiesValidate
+          HeaderAlignmentHorz = taCenter
+          HeaderAlignmentVert = vaCenter
+          Width = 80
+        end
+        object View1CPMC: TcxGridDBColumn
+          Caption = #29289#26009#21517#31216
+          DataBinding.FieldName = #20135#21697#21517#31216
+          PropertiesClassName = 'TcxButtonEditProperties'
+          Properties.Buttons = <
+            item
+              Default = True
+              Kind = bkEllipsis
+            end>
+          Properties.ReadOnly = True
+          Properties.OnButtonClick = View1CPMCPropertiesButtonClick
+          HeaderAlignmentHorz = taCenter
+          HeaderAlignmentVert = vaCenter
+          Styles.Content = SvData.cxStyle1
+          Width = 98
+        end
+        object View1CPGG: TcxGridDBColumn
+          Caption = #29289#26009#35268#26684
+          DataBinding.FieldName = #20135#21697#35268#26684
+          HeaderAlignmentHorz = taCenter
+          HeaderAlignmentVert = vaCenter
+          Styles.Content = SvData.cxStyle3
+          Width = 80
+        end
+        object View1COLOR: TcxGridDBColumn
+          DataBinding.FieldName = #39068#33394
+          HeaderAlignmentHorz = taCenter
+          HeaderAlignmentVert = vaCenter
+          Width = 80
+        end
+        object View1HTSL: TcxGridDBColumn
+          DataBinding.FieldName = #21512#21516#25968#37327
+          Visible = False
+          HeaderAlignmentHorz = taCenter
+          HeaderAlignmentVert = vaCenter
+          Options.Editing = False
+        end
+        object View1SL: TcxGridDBColumn
+          Caption = #20837#24211#25968#37327'('#21547#27425#21697')'
+          DataBinding.FieldName = #25968#37327
+          PropertiesClassName = 'TcxTextEditProperties'
+          Properties.OnValidate = View1SLPropertiesValidate
+          HeaderAlignmentHorz = taCenter
+          HeaderAlignmentVert = vaCenter
+          Width = 114
+        end
+        object View1SLC: TcxGridDBColumn
+          DataBinding.FieldName = #27425#21697#25968#37327
+          HeaderAlignmentHorz = taCenter
+          HeaderAlignmentVert = vaCenter
+          HeaderGlyphAlignmentHorz = taCenter
+          Width = 80
+        end
+        object View1SLDW: TcxGridDBColumn
+          DataBinding.FieldName = #25968#37327#21333#20301
+          PropertiesClassName = 'TcxComboBoxProperties'
+          HeaderAlignmentHorz = taCenter
+          HeaderAlignmentVert = vaCenter
+          Width = 80
+        end
+        object View1ZL: TcxGridDBColumn
+          Caption = #37325#37327'(KG)'
+          DataBinding.FieldName = #37325#37327
+          HeaderAlignmentHorz = taCenter
+          HeaderAlignmentVert = vaCenter
+          Width = 70
+        end
+        object View1JSSL: TcxGridDBColumn
+          DataBinding.FieldName = #32467#31639#25968#37327
+          PropertiesClassName = 'TcxTextEditProperties'
+          Properties.OnValidate = View1JSSLPropertiesValidate
+          HeaderAlignmentHorz = taCenter
+          HeaderAlignmentVert = vaCenter
+          Width = 80
+        end
+        object View1JJFS: TcxGridDBColumn
+          DataBinding.FieldName = #35745#20215#26041#24335
+          PropertiesClassName = 'TcxComboBoxProperties'
+          Properties.DropDownListStyle = lsEditFixedList
+          Properties.Items.Strings = (
+            #25353#25968#37327
+            #25353#37329#39069)
+          Visible = False
+          HeaderAlignmentHorz = taCenter
+          HeaderAlignmentVert = vaCenter
+        end
+        object View1CFQ: TcxGridDBColumn
+          DataBinding.FieldName = #24211#20301
+          HeaderAlignmentHorz = taCenter
+          HeaderAlignmentVert = vaCenter
+          Width = 80
+        end
+        object View1DJ: TcxGridDBColumn
+          DataBinding.FieldName = #21547#31246#21333#20215
+          PropertiesClassName = 'TcxTextEditProperties'
+          Properties.OnValidate = View1DJPropertiesValidate
+          HeaderAlignmentHorz = taCenter
+          HeaderAlignmentVert = vaCenter
+          Width = 80
+        end
+        object View1JE: TcxGridDBColumn
+          DataBinding.FieldName = #21547#31246#37329#39069
+          PropertiesClassName = 'TcxCurrencyEditProperties'
+          Properties.DisplayFormat = ',0.00;-,0.00'
+          HeaderAlignmentHorz = taCenter
+          HeaderAlignmentVert = vaCenter
+          Width = 80
+        end
+        object View1MEMO: TcxGridDBColumn
+          DataBinding.FieldName = #22791#27880
+          PropertiesClassName = 'TcxTextEditProperties'
+          HeaderAlignmentHorz = taCenter
+          HeaderAlignmentVert = vaCenter
+          Width = 80
+        end
+        object View1KZ: TcxGridDBColumn
+          DataBinding.FieldName = #20811#37325
+          Visible = False
+          HeaderAlignmentHorz = taCenter
+          HeaderAlignmentVert = vaCenter
+          Width = 70
+        end
+        object View1MF: TcxGridDBColumn
+          DataBinding.FieldName = #38376#24133
+          Visible = False
+          HeaderAlignmentHorz = taCenter
+          HeaderAlignmentVert = vaCenter
+          Width = 80
+        end
+        object View1HXZWMC: TcxGridDBColumn
+          DataBinding.FieldName = #33457#22411#20013#25991#21517#31216
+          Visible = False
+          HeaderAlignmentHorz = taCenter
+          HeaderAlignmentVert = vaCenter
+          Width = 101
+        end
+        object View1MC: TcxGridDBColumn
+          DataBinding.FieldName = #30721#23610
+          PropertiesClassName = 'TcxTextEditProperties'
+          Properties.OnValidate = View1MCPropertiesValidate
+          Visible = False
+          HeaderAlignmentHorz = taCenter
+          HeaderAlignmentVert = vaCenter
+          Width = 80
+        end
+        object View1TPS: TcxGridDBColumn
+          DataBinding.FieldName = #25237#22383#25968
+          PropertiesClassName = 'TcxTextEditProperties'
+          Visible = False
+          HeaderAlignmentHorz = taCenter
+          HeaderAlignmentVert = vaCenter
+          Width = 80
+        end
+        object View1PS: TcxGridDBColumn
+          DataBinding.FieldName = #21305#25968
+          PropertiesClassName = 'TcxTextEditProperties'
+          Visible = False
+          HeaderAlignmentHorz = taCenter
+          HeaderAlignmentVert = vaCenter
+          Width = 80
+        end
+      end
+    end
+  end
+  inherited PnlQs: TAutoPanel
+    inherited cxLblState: TcxLabel
+      Style.IsFontAssigned = True
+      ExplicitWidth = 67
+      ExplicitHeight = 32
+    end
+    inherited BitBtn2: TBitBtn
+      TabOrder = 3
+    end
+  end
+  inherited attGrpBox: TAutoGrpBox
+    inherited cxListView1: TcxListView
+      Style.IsFontAssigned = True
+    end
+  end
+  inherited ClassTimer: TTimer
+    Left = 429
+    Top = 325
+  end
+  inherited cdsMain: TADOQuery
+    BeforePost = cdsMainBeforePost
+    Left = 493
+    Top = 261
+  end
+  inherited dsMain: TDataSource
+    Left = 461
+    Top = 293
+  end
+  inherited cdsDtl: TADOQuery
+    CursorType = ctStatic
+    BeforePost = cdsDtlBeforePost
+    AfterScroll = cdsDtlAfterScroll
+    SQL.Strings = (
+      'Select * from  '#20837#24211#21333#26126#32454' Where ID=0')
+    Left = 461
+    Top = 261
+  end
+  inherited dsDtl: TDataSource
+    Left = 557
+    Top = 261
+  end
+  inherited OpenTimer: TTimer
+    Left = 461
+    Top = 325
+  end
+  inherited POPMustInPut: TPopupMenu
+    Left = 525
+    Top = 293
+    object N1: TMenuItem
+      Caption = '-'
+    end
+    object SetViewMnu: TMenuItem
+      Caption = #35774#32622#20135#21697#31867#22411#34920#26684#26684#24335
+      OnClick = SetViewMnuClick
+    end
+    object N2: TMenuItem
+      Caption = '-'
+    end
+    object SaveViewMnu: TMenuItem
+      Caption = #20445#23384#24403#21069#20135#21697#31867#22411#34920#26684#26684#24335
+      OnClick = SaveViewMnuClick
+    end
+    object LoadViewMnu: TMenuItem
+      Caption = #24674#22797#24403#21069#20135#21697#31867#22411#30340#34920#26684#26684#24335
+      OnClick = LoadViewMnuClick
+    end
+  end
+  inherited cxMenu1: TcxGridPopupMenu
+    Left = 525
+    Top = 261
+  end
+  inherited GridSaveMenu: TPopupMenu
+    Left = 493
+    Top = 293
+  end
+  object FlashTimer: TTimer
+    Enabled = False
+    Interval = 500
+    OnTimer = FlashTimerTimer
+    Left = 557
+    Top = 293
+  end
+end

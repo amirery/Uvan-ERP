@@ -1,0 +1,76 @@
+object FrmSelSmpType: TFrmSelSmpType
+  Left = 279
+  Top = 253
+  BorderIcons = [biSystemMenu]
+  BorderStyle = bsSingle
+  Caption = #23492#26679#31867#22411
+  ClientHeight = 95
+  ClientWidth = 259
+  Color = clBtnFace
+  Font.Charset = ANSI_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -12
+  Font.Name = #23435#20307
+  Font.Style = []
+  OldCreateOrder = False
+  Position = poScreenCenter
+  PixelsPerInch = 96
+  TextHeight = 12
+  object Label1: TLabel
+    Left = 8
+    Top = 8
+    Width = 138
+    Height = 12
+    Caption = #35831#36873#25321#24405#20837#30340#26679#21697#21333#31867#22411':'
+  end
+  object RChk1: TRadioButton
+    Left = 24
+    Top = 31
+    Width = 89
+    Height = 17
+    Cursor = crHandPoint
+    Caption = #23492#26679#21333#25454
+    Checked = True
+    Font.Charset = ANSI_CHARSET
+    Font.Color = clBlue
+    Font.Height = -16
+    Font.Name = #23435#20307
+    Font.Style = [fsBold]
+    ParentFont = False
+    TabOrder = 0
+    TabStop = True
+  end
+  object RChk2: TRadioButton
+    Left = 144
+    Top = 31
+    Width = 89
+    Height = 17
+    Cursor = crHandPoint
+    Caption = #25910#26679#21333#25454
+    Font.Charset = ANSI_CHARSET
+    Font.Color = clRed
+    Font.Height = -16
+    Font.Name = #23435#20307
+    Font.Style = [fsBold]
+    ParentFont = False
+    TabOrder = 1
+  end
+  object BitBtn1: TBitBtn
+    Left = 30
+    Top = 60
+    Width = 89
+    Height = 25
+    Caption = #30830#35748'(&O)'
+    TabOrder = 2
+    Kind = bkOK
+  end
+  object BitBtn2: TBitBtn
+    Left = 144
+    Top = 60
+    Width = 89
+    Height = 25
+    Caption = #21462#28040'(&C)'
+    TabOrder = 3
+    Kind = bkCancel
+  end
+end
