@@ -1,6 +1,8 @@
 using System.Data;
+using System.Text.RegularExpressions;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Storage;
 using ZtexApi.Models.Generated;
 
 namespace ZtexApi.Services;
@@ -29,20 +31,29 @@ public class SequenceService
         string prefix,
         int digits = 4)
     {
+        ValidateSqlIdentifier(tableName);
+        ValidateSqlIdentifier(fieldName);
+
         // 使用 SERIALIZABLE 事务防止并发重号
         await using var tx = await _db.Database.BeginTransactionAsync(IsolationLevel.Serializable);
         try
         {
-            var sql = $"""
+            // Avoid provider-side scalar alias mapping issues by reading scalar directly.
+            var conn = _db.Database.GetDbConnection();
+            if (conn.State != ConnectionState.Open)
+                await conn.OpenAsync();
+
+            await using var cmd = conn.CreateCommand();
+            cmd.Transaction = tx.GetDbTransaction();
+            cmd.CommandText = $"""
                 SELECT MAX([{fieldName}])
                 FROM [{tableName}] WITH (UPDLOCK, HOLDLOCK)
                 WHERE [{fieldName}] LIKE @prefix + '%'
                 """;
+            cmd.Parameters.Add(new SqlParameter("@prefix", prefix));
 
-            var param = new SqlParameter("@prefix", prefix);
-            var result = await _db.Database
-                .SqlQueryRaw<string?>(sql, param)
-                .FirstOrDefaultAsync();
+            var scalar = await cmd.ExecuteScalarAsync();
+            var result = scalar == null || scalar == DBNull.Value ? null : scalar.ToString();
 
             var next = IncrementNo(result, prefix, digits);
             await tx.CommitAsync();
@@ -77,5 +88,12 @@ public class SequenceService
         }
 
         throw new InvalidOperationException($"无法解析单据号格式：{current}");
+    }
+
+    private static void ValidateSqlIdentifier(string name)
+    {
+        // table/column names are internal constants, still guard against accidental injection.
+        if (!Regex.IsMatch(name, @"^[\p{L}\p{N}_]+$"))
+            throw new ArgumentException($"非法标识符: {name}", nameof(name));
     }
 }
