@@ -136,6 +136,15 @@ body {
   text-align: left;
 }
 
+/* Override AG Grid numeric header alignment to keep all headers left-aligned */
+.ztex-grid-modern .ag-header-cell.ag-right-aligned-header .ag-header-cell-label {
+  justify-content: flex-start !important;
+}
+
+.ztex-grid-modern .ag-header-cell.ag-right-aligned-header .ag-header-cell-text {
+  text-align: left !important;
+}
+
 .ztex-grid-modern .ag-header-cell[col-id="__actions__"] .ag-header-cell-label {
   justify-content: center;
 }
@@ -309,6 +318,7 @@ body {
   font-weight: 600 !important;
   font-size: 12px !important;
   color: #6b7280 !important;
+  text-align: left !important;
 }
 
 /* ── 页面标题区统一样式 ──────────────────────────── */

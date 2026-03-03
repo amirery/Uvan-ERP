@@ -78,7 +78,6 @@ export default function WxhtList() {
       colId: 'totalQty',
       headerName: '合计数量',
       width: 90,
-      type: 'numericColumn',
       valueGetter: p => pickNumber(p.data ?? {}, ['合计数量', '鍚堣鏁伴噺']),
       cellStyle: { textAlign: 'right' } as any,
       valueFormatter: p => (p.value != null ? Number(p.value).toLocaleString('en-US') : ''),
@@ -87,7 +86,6 @@ export default function WxhtList() {
       colId: 'totalAmt',
       headerName: '合计金额',
       width: 105,
-      type: 'numericColumn',
       valueGetter: p => pickNumber(p.data ?? {}, ['合计金额', '鍚堣閲戦']),
       cellStyle: { fontWeight: 500, textAlign: 'right' } as any,
       valueFormatter: p => (

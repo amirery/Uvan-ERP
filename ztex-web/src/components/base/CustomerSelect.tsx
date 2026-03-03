@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Select, Spin } from 'antd';
 import { useDebouncedCallback } from 'use-debounce';
 import { customerApi, type CustomerListItem } from '@/api/customers';
@@ -17,6 +17,22 @@ export default function CustomerSelect({
 }: Props) {
   const [options, setOptions] = useState<CustomerListItem[]>([]);
   const [loading, setLoading] = useState(false);
+
+  // In edit mode, preload selected customer so Select can show label instead of raw code.
+  useEffect(() => {
+    if (!value) return;
+    if (options.some(o => o.customerNo === value)) return;
+
+    let active = true;
+    customerApi.get(value).then(item => {
+      if (!active) return;
+      setOptions(prev => (prev.some(o => o.customerNo === item.customerNo) ? prev : [item, ...prev]));
+    }).catch(() => {});
+
+    return () => {
+      active = false;
+    };
+  }, [value, options]);
 
   const fetchOptions = useDebouncedCallback(async (keyword: string) => {
     setLoading(true);

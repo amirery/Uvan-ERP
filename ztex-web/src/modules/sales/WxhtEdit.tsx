@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   Modal, Form, Input, DatePicker, Select, Button, Space, Table,
   Typography, Divider, InputNumber, message, Spin, Popconfirm,
@@ -43,6 +43,12 @@ export default function WxhtEdit({ open, contractNo, onClose, onSaved }: Props) 
   const [loading, setLoading] = useState(false)
   const [saving, setSaving] = useState(false)
   const isEdit = contractNo !== null
+  const [dragOffset, setDragOffset] = useState({ x: 0, y: 0 })
+  const draggingRef = useRef(false)
+  const startMouseRef = useRef({ x: 0, y: 0 })
+  const startOffsetRef = useRef({ x: 0, y: 0 })
+  const modalWrapRef = useRef<HTMLDivElement | null>(null)
+  const boundsRef = useRef({ minX: -Infinity, maxX: Infinity, minY: -Infinity, maxY: Infinity })
 
   useEffect(() => {
     if (!open) return
@@ -97,6 +103,53 @@ export default function WxhtEdit({ open, contractNo, onClose, onSaved }: Props) 
     }).catch(() => message.error('加载合同数据失败'))
       .finally(() => setLoading(false))
   }, [open, contractNo])
+
+  useEffect(() => {
+    if (open) {
+      setDragOffset({ x: 0, y: 0 })
+      draggingRef.current = false
+    }
+  }, [open])
+
+  useEffect(() => {
+    const onMove = (e: MouseEvent) => {
+      if (!draggingRef.current) return
+      const dx = e.clientX - startMouseRef.current.x
+      const dy = e.clientY - startMouseRef.current.y
+      const nextX = startOffsetRef.current.x + dx
+      const nextY = startOffsetRef.current.y + dy
+      setDragOffset({
+        x: Math.min(boundsRef.current.maxX, Math.max(boundsRef.current.minX, nextX)),
+        y: Math.min(boundsRef.current.maxY, Math.max(boundsRef.current.minY, nextY)),
+      })
+    }
+    const onUp = () => {
+      draggingRef.current = false
+    }
+    window.addEventListener('mousemove', onMove)
+    window.addEventListener('mouseup', onUp)
+    return () => {
+      window.removeEventListener('mousemove', onMove)
+      window.removeEventListener('mouseup', onUp)
+    }
+  }, [])
+
+  function startDrag(e: any) {
+    if (e.button !== 0) return
+    const rect = modalWrapRef.current?.getBoundingClientRect()
+    if (rect) {
+      const padding = 16
+      boundsRef.current = {
+        minX: padding - rect.left,
+        maxX: window.innerWidth - padding - rect.right,
+        minY: padding - rect.top,
+        maxY: window.innerHeight - padding - rect.bottom,
+      }
+    }
+    draggingRef.current = true
+    startMouseRef.current = { x: e.clientX, y: e.clientY }
+    startOffsetRef.current = { ...dragOffset }
+  }
 
   function updateLine(key: number, field: keyof LineRow, value: any) {
     setLines(prev => prev.map(l => {
@@ -265,8 +318,17 @@ export default function WxhtEdit({ open, contractNo, onClose, onSaved }: Props) 
     <Modal
       open={open}
       onCancel={onClose}
-      title={isEdit ? `编辑外销合同 ${contractNo}` : '新建外销合同'}
+      title={
+        <div onMouseDown={startDrag} style={{ cursor: 'move', userSelect: 'none' }}>
+          {isEdit ? `编辑外销合同 ${contractNo}` : '新建外销合同'}
+        </div>
+      }
       width="min(1200px, 96vw)"
+      modalRender={modal => (
+        <div ref={modalWrapRef} style={{ transform: `translate(${dragOffset.x}px, ${dragOffset.y}px)` }}>
+          {modal}
+        </div>
+      )}
       footer={
         <Space>
           <Button onClick={onClose}>取消</Button>
