@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import {
-  Drawer, Form, Input, DatePicker, Select, Button, Space, Table,
+  Modal, Form, Input, DatePicker, Select, Button, Space, Table,
   Typography, Divider, InputNumber, message, Spin, Popconfirm,
 } from 'antd'
 import { PlusOutlined, DeleteOutlined } from '@ant-design/icons'
@@ -262,12 +262,12 @@ export default function WxhtEdit({ open, contractNo, onClose, onSaved }: Props) 
   ]
 
   return (
-    <Drawer
+    <Modal
       open={open}
-      onClose={onClose}
+      onCancel={onClose}
       title={isEdit ? `编辑外销合同 ${contractNo}` : '新建外销合同'}
       width="min(1200px, 96vw)"
-      extra={
+      footer={
         <Space>
           <Button onClick={onClose}>取消</Button>
           <Button type="primary" loading={saving} onClick={handleSave}>保存</Button>
@@ -398,6 +398,6 @@ export default function WxhtEdit({ open, contractNo, onClose, onSaved }: Props) 
           />
         </Form>
       )}
-    </Drawer>
+    </Modal>
   )
 }
