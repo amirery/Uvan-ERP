@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import {
   Drawer, Form, Input, DatePicker, Select, Button, Space, Table,
-  Typography, Divider, InputNumber, message, Spin, Popconfirm,
+  Typography, InputNumber, message, Spin, Popconfirm,
 } from 'antd'
 import { PlusOutlined, DeleteOutlined } from '@ant-design/icons'
 import dayjs from 'dayjs'
@@ -9,7 +9,6 @@ import { xshtApi, type SaveXshtLineRequest } from '@/api/xsht'
 import type { ProductItem } from '@/api/products'
 import ProductSelect from '@/components/base/ProductSelect'
 
-const { Title } = Typography
 const { Option } = Select
 
 interface Props {
@@ -31,6 +30,38 @@ const PAY_MODES = ['T/T', 'L/C', 'D/P', 'D/A', 'O/A', '现金', '支票', '银�
 
 function emptyLine(): LineRow {
   return { _key: nextKey() }
+}
+
+/** 带左侧色条的分区标题 */
+function SectionTitle({ title }: { title: string }) {
+  return (
+    <div style={{
+      display: 'flex',
+      alignItems: 'center',
+      gap: 8,
+      marginBottom: 14,
+      paddingLeft: 10,
+      borderLeft: '3px solid #4f46e5',
+    }}>
+      <span style={{ fontSize: 14, fontWeight: 600, color: '#111827' }}>{title}</span>
+    </div>
+  )
+}
+
+/** 浅灰背景的分区卡片 */
+function SectionCard({ children, style }: { children: React.ReactNode; style?: React.CSSProperties }) {
+  return (
+    <div style={{
+      background: '#f8fafc',
+      borderRadius: 10,
+      padding: '16px 16px 2px',
+      marginBottom: 14,
+      border: '1px solid #eef0f4',
+      ...style,
+    }}>
+      {children}
+    </div>
+  )
 }
 
 export default function XshtEdit({ open, contractNo, onClose, onSaved }: Props) {
@@ -258,6 +289,7 @@ export default function XshtEdit({ open, contractNo, onClose, onSaved }: Props) 
           <Button type="primary" loading={saving} onClick={handleSave}>保存</Button>
         </Space>
       }
+      styles={{ body: { padding: '20px 24px', background: '#f5f7fa' } }}
       destroyOnClose
     >
       {loading ? (
@@ -266,95 +298,149 @@ export default function XshtEdit({ open, contractNo, onClose, onSaved }: Props) 
         </div>
       ) : (
         <Form form={form} layout="vertical" size="small">
-          <Title level={5} style={{ marginTop: 0 }}>合同信息</Title>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '0 16px' }}>
-            <Form.Item name="合同号_display" label="合同号">
-              <Input disabled />
+
+          {/* ── 合同信息 ── */}
+          <SectionCard>
+            <SectionTitle title="合同信息" />
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '0 16px' }}>
+              <Form.Item name="合同号_display" label="合同号">
+                <Input disabled />
+              </Form.Item>
+              <Form.Item name="日期" label="合同日期">
+                <DatePicker style={{ width: '100%' }} />
+              </Form.Item>
+              <Form.Item name="合同类型" label="合同类型">
+                <Select allowClear>
+                  {CONTRACT_TYPES.map(t => <Option key={t} value={t}>{t}</Option>)}
+                </Select>
+              </Form.Item>
+              <Form.Item name="交货日期" label="交货日期">
+                <DatePicker style={{ width: '100%' }} />
+              </Form.Item>
+            </div>
+          </SectionCard>
+
+          {/* ── 买方信息 ── */}
+          <SectionCard>
+            <SectionTitle title="买方信息" />
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '0 16px' }}>
+              <Form.Item name="买方简称" label="买方简称">
+                <Input />
+              </Form.Item>
+              <Form.Item name="买方名称" label="买方全称">
+                <Input />
+              </Form.Item>
+              <Form.Item name="买方代表" label="买方代表">
+                <Input />
+              </Form.Item>
+              <Form.Item name="买方电话" label="买方电话">
+                <Input />
+              </Form.Item>
+              <Form.Item name="买方地址" label="买方地址" style={{ gridColumn: 'span 2' }}>
+                <Input />
+              </Form.Item>
+              <Form.Item name="卖方简称" label="卖方简称">
+                <Input />
+              </Form.Item>
+              <Form.Item name="卖方代表" label="卖方代表">
+                <Input />
+              </Form.Item>
+            </div>
+          </SectionCard>
+
+          {/* ── 合同条款 ── */}
+          <SectionCard>
+            <SectionTitle title="合同条款" />
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '0 16px' }}>
+              <Form.Item name="签订地址" label="签订地址" style={{ gridColumn: 'span 2' }}>
+                <Input />
+              </Form.Item>
+              <Form.Item name="付款方式" label="付款方式">
+                <Select allowClear>
+                  {PAY_MODES.map(p => <Option key={p} value={p}>{p}</Option>)}
+                </Select>
+              </Form.Item>
+              <Form.Item name="业务员名称" label="业务员">
+                <Input />
+              </Form.Item>
+            </div>
+            <Form.Item name="商品描述" label="商品描述">
+              <Input.TextArea rows={2} />
             </Form.Item>
-            <Form.Item name="日期" label="合同日期">
-              <DatePicker style={{ width: '100%' }} />
+            <Form.Item name="合同条款" label="合同条款">
+              <Input.TextArea rows={2} />
             </Form.Item>
-            <Form.Item name="合同类型" label="合同类型">
-              <Select allowClear>
-                {CONTRACT_TYPES.map(t => <Option key={t} value={t}>{t}</Option>)}
-              </Select>
+            <Form.Item name="备注" label="备注">
+              <Input.TextArea rows={2} />
             </Form.Item>
-            <Form.Item name="交货日期" label="交货日期">
-              <DatePicker style={{ width: '100%' }} />
-            </Form.Item>
+            <Form.Item name="业务员编号" hidden><Input /></Form.Item>
+          </SectionCard>
+
+          {/* ── 合同明细 ── */}
+          <div style={{
+            background: '#ffffff',
+            borderRadius: 10,
+            border: '1px solid #eef0f4',
+            overflow: 'hidden',
+          }}>
+            {/* 明细表头 */}
+            <div style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              padding: '12px 16px',
+              borderBottom: '1px solid #eef0f4',
+              background: '#f8fafc',
+            }}>
+              <div style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: 8,
+                paddingLeft: 10,
+                borderLeft: '3px solid #4f46e5',
+              }}>
+                <span style={{ fontSize: 14, fontWeight: 600, color: '#111827' }}>合同明细</span>
+                <span style={{
+                  background: '#ede9fe',
+                  color: '#4f46e5',
+                  fontSize: 12,
+                  fontWeight: 600,
+                  padding: '1px 8px',
+                  borderRadius: 10,
+                }}>
+                  {lines.length} 行
+                </span>
+              </div>
+              <Space>
+                <Typography.Text type="secondary" style={{ fontSize: 12 }}>
+                  总数量: <strong>{totalQty.toFixed(2)}</strong>
+                  &nbsp;&nbsp;总金额: <strong>{totalAmt.toFixed(2)}</strong>
+                </Typography.Text>
+                <Button
+                  size="small"
+                  type="primary"
+                  ghost
+                  icon={<PlusOutlined />}
+                  onClick={addLine}
+                >
+                  添加行
+                </Button>
+              </Space>
+            </div>
+
+            {/* 明细表格 */}
+            <div style={{ padding: '0 0 8px' }}>
+              <Table
+                dataSource={lines}
+                rowKey="_key"
+                columns={lineColumns}
+                pagination={false}
+                size="small"
+                scroll={{ x: 1060 }}
+              />
+            </div>
           </div>
 
-          <Divider style={{ margin: '8px 0' }} />
-          <Title level={5}>买方信息</Title>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '0 16px' }}>
-            <Form.Item name="买方简称" label="买方简称">
-              <Input />
-            </Form.Item>
-            <Form.Item name="买方名称" label="买方全称">
-              <Input />
-            </Form.Item>
-            <Form.Item name="买方代表" label="买方代表">
-              <Input />
-            </Form.Item>
-            <Form.Item name="买方电话" label="买方电话">
-              <Input />
-            </Form.Item>
-            <Form.Item name="买方地址" label="买方地址" style={{ gridColumn: 'span 2' }}>
-              <Input />
-            </Form.Item>
-            <Form.Item name="卖方简称" label="卖方简称">
-              <Input />
-            </Form.Item>
-            <Form.Item name="卖方代表" label="卖方代表">
-              <Input />
-            </Form.Item>
-          </div>
-
-          <Divider style={{ margin: '8px 0' }} />
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '0 16px' }}>
-            <Form.Item name="签订地址" label="签订地址" style={{ gridColumn: 'span 2' }}>
-              <Input />
-            </Form.Item>
-            <Form.Item name="付款方式" label="付款方式">
-              <Select allowClear>
-                {PAY_MODES.map(p => <Option key={p} value={p}>{p}</Option>)}
-              </Select>
-            </Form.Item>
-            <Form.Item name="业务员名称" label="业务员">
-              <Input />
-            </Form.Item>
-          </div>
-          <Form.Item name="商品描述" label="商品描述">
-            <Input.TextArea rows={2} />
-          </Form.Item>
-          <Form.Item name="合同条款" label="合同条款">
-            <Input.TextArea rows={2} />
-          </Form.Item>
-          <Form.Item name="备注" label="备注">
-            <Input.TextArea rows={2} />
-          </Form.Item>
-          <Form.Item name="业务员编号" hidden><Input /></Form.Item>
-
-          <Divider style={{ margin: '8px 0' }} />
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-            <Title level={5} style={{ margin: 0 }}>合同明细</Title>
-            <Space>
-              <Typography.Text type="secondary">
-                共 {lines.length} 行 | 总数量: {totalQty.toFixed(2)} | 总金额: {totalAmt.toFixed(2)}
-              </Typography.Text>
-              <Button size="small" icon={<PlusOutlined />} onClick={addLine}>添加行</Button>
-            </Space>
-          </div>
-
-          <Table
-            dataSource={lines}
-            rowKey="_key"
-            columns={lineColumns}
-            pagination={false}
-            size="small"
-            scroll={{ x: 1060 }}
-            style={{ marginBottom: 16 }}
-          />
         </Form>
       )}
     </Drawer>

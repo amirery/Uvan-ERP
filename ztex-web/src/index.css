@@ -9,6 +9,312 @@ body,
 
 body {
   min-height: 100vh;
-  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
-  background: #f5f5f5;
+  font-family: "Inter", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: #f0f2f5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* ── Custom Scrollbar ───────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
+/* ── Modal 优化 ─────────────────────────────────── */
+.ant-modal-content {
+  border-radius: 12px !important;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12) !important;
+  padding: 0 !important;
+}
+.ant-modal-header {
+  padding: 16px 24px !important;
+  border-bottom: 1px solid #f0f0f0;
+  margin-bottom: 0 !important;
+  background: #ffffff;
+}
+.ant-modal-title {
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  color: #111827 !important;
+}
+.ant-modal-body {
+  padding: 20px 24px !important;
+}
+.ant-modal-footer {
+  padding: 12px 24px !important;
+  border-top: 1px solid #f0f0f0;
+  margin-top: 0 !important;
+  background: #fafafa;
+}
+
+/* ── Drawer 优化 ─────────────────────────────────── */
+.ant-drawer-header {
+  padding: 14px 24px !important;
+  border-bottom: 1px solid #eef0f4 !important;
+  background: #ffffff !important;
+}
+.ant-drawer-title {
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  color: #111827 !important;
+}
+.ant-drawer-body {
+  background: #f5f7fa;
+}
+
+/* ── AG Grid 结构性样式（颜色/字体由 JS themeAlpine.withParams 控制） ── */
+
+/* 表头字体 */
+.ag-header-cell-label {
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* 单元格内容垂直居中 */
+.ag-cell-wrapper {
+  align-items: center;
+}
+
+.ztex-grid-modern .ag-cell-value {
+  display: inline-flex;
+  align-items: center;
+  min-height: 100%;
+}
+
+/* 移除单元格 focus 边框 */
+.ag-cell-focus {
+  border-color: transparent !important;
+  outline: none !important;
+}
+
+/* Modern bill list grid skin */
+.ztex-grid-modern .ag-root-wrapper {
+  border: 0 !important;
+  border-radius: 10px !important;
+  overflow: hidden;
+  background: #f8fafd;
+}
+
+.ztex-grid-modern .ag-header {
+  border-bottom: 1px solid #e6ebf2 !important;
+}
+
+.ztex-grid-modern .ag-header-cell {
+  border-right: 0 !important;
+}
+
+.ztex-grid-modern .ag-header-cell-label {
+  color: #5f6f88;
+  font-size: 12px;
+  font-weight: 700;
+  width: 100%;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 6px;
+}
+
+.ztex-grid-modern .ag-header-cell-comp-wrapper {
+  width: 100%;
+}
+
+.ztex-grid-modern .ag-header-cell-text {
+  text-align: left;
+}
+
+.ztex-grid-modern .ag-header-cell[col-id="__actions__"] .ag-header-cell-label {
+  justify-content: center;
+}
+
+.ztex-grid-modern .ag-cell[col-id="__actions__"] .ag-cell-value {
+  justify-content: center;
+}
+
+.ztex-grid-modern .ag-header-cell.header-right .ag-header-cell-label {
+  justify-content: flex-end;
+}
+
+.ztex-grid-modern .ag-header-cell.header-right .ag-header-cell-text {
+  text-align: right;
+}
+
+.ztex-grid-modern .ag-sort-indicator-container {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.ztex-grid-modern .ag-sort-indicator-icon {
+  display: inline-flex;
+  width: 12px;
+  height: 12px;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  line-height: 12px;
+  color: #5b6b83;
+}
+
+.ztex-grid-modern .ag-sort-indicator-icon::before {
+  line-height: 12px;
+}
+
+.ztex-grid-modern .ag-row {
+  border-bottom: 1px solid #edf1f7 !important;
+}
+
+.ztex-grid-modern .ag-row.ag-row-hover {
+  background: #f2f5fa !important;
+}
+
+.ztex-grid-modern .ag-row.ag-row-selected {
+  background: #e9eef9 !important;
+  box-shadow: inset 3px 0 0 #6c7fda;
+}
+
+.ztex-grid-modern .ag-paging-panel {
+  border-top: 1px solid #e6ebf2 !important;
+  background: #f6f8fc;
+  color: #6f7f95;
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ztex-grid-modern .ag-paging-row-summary-panel,
+.ztex-grid-modern .ag-paging-page-summary-panel,
+.ztex-grid-modern .ag-paging-page-size {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.ztex-grid-modern .ag-paging-row-summary-panel {
+  gap: 4px;
+}
+
+.ztex-grid-modern .ag-paging-page-summary-panel {
+  gap: 4px;
+}
+
+.ztex-grid-modern .ag-paging-button {
+  border-radius: 8px;
+  border: 1px solid #b8c7dd;
+  background: #f8fbff;
+  color: #334155;
+  min-width: 34px;
+  min-height: 32px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+}
+
+.ztex-grid-modern .ag-paging-button:not(.ag-disabled):hover {
+  background: #eef2ff;
+  border-color: #aebcf7;
+  color: #3730a3;
+  box-shadow: 0 2px 6px rgba(79, 70, 229, 0.18);
+}
+
+.ztex-grid-modern .ag-paging-button.ag-disabled {
+  opacity: 1;
+  background: #f4f8fe;
+  border-color: #b8c7dd;
+  color: #475569;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  cursor: not-allowed;
+}
+
+.ztex-grid-modern .ag-paging-button .ag-icon {
+  width: 16px;
+  height: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  line-height: 16px;
+  font-weight: 400;
+}
+
+.ztex-grid-modern .ag-paging-button .ag-icon::before {
+  line-height: 16px;
+}
+
+.ztex-grid-modern .row-actions {
+  opacity: 0.85;
+  pointer-events: auto;
+  transform: translateX(0);
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.ztex-grid-modern .ag-row.ag-row-hover .row-actions,
+.ztex-grid-modern .ag-row.ag-row-selected .row-actions {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(0);
+}
+
+.ztex-grid-modern .row-actions button:hover {
+  background: #eef2ff !important;
+  border-color: #d8dffa !important;
+}
+
+.ztex-grid-modern .ant-tag {
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.ztex-grid-modern .status-pass {
+  color: #1a9a63 !important;
+  background: #e8f7ef !important;
+  border-color: #bde9cd !important;
+}
+
+.ztex-grid-modern .status-done {
+  color: #1f8a70 !important;
+  background: #e7f6f2 !important;
+  border-color: #b9e7dc !important;
+}
+
+/* ── 侧边栏菜单字重调整 ──────────────────────────── */
+.ant-menu-dark .ant-menu-item,
+.ant-menu-dark .ant-menu-submenu-title {
+  font-weight: 400;
+  font-size: 13.5px;
+  letter-spacing: 0.01em;
+}
+.ant-menu-dark .ant-menu-item-selected {
+  font-weight: 500;
+}
+
+/* ── Ant Design Table (Drawer内明细表) ──────────── */
+.ant-table-thead > tr > th {
+  font-weight: 600 !important;
+  font-size: 12px !important;
+  color: #6b7280 !important;
+}
+
+/* ── 页面标题区统一样式 ──────────────────────────── */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
 }

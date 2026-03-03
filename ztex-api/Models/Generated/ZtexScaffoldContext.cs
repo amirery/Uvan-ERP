@@ -1545,6 +1545,7 @@ public partial class ZtexScaffoldContext : DbContext
 
         modelBuilder.Entity<Amz订单>(entity =>
         {
+            entity.ToTable("Amz订单");
             entity.HasKey(e => e.Id);
 
             entity.Property(e => e.Id)
@@ -4114,6 +4115,7 @@ public partial class ZtexScaffoldContext : DbContext
 
         modelBuilder.Entity<Pmc生产计划>(entity =>
         {
+            entity.ToTable("Pmc生产计划");
             entity.HasKey(e => e.Id);
 
             entity.HasIndex(e => new { e.类型, e.生产日期 }, "IX_类型日期");
@@ -11019,6 +11021,7 @@ public partial class ZtexScaffoldContext : DbContext
 
         modelBuilder.Entity<发货单>(entity =>
         {
+            entity.ToTable("发货单");
             entity.HasKey(e => e.Id);
 
             entity.Property(e => e.Id)
@@ -12208,6 +12211,7 @@ public partial class ZtexScaffoldContext : DbContext
 
         modelBuilder.Entity<外销合同明细>(entity =>
         {
+            entity.ToTable("外销合同明细");
             entity.HasKey(e => e.Id);
 
             entity.HasIndex(e => new { e.合同号, e.产品编号 }, "IX_外销合同明细");
@@ -13302,6 +13306,7 @@ public partial class ZtexScaffoldContext : DbContext
 
         modelBuilder.Entity<客户询价单明细>(entity =>
         {
+            entity.ToTable("客户询价单明细");
             entity.HasKey(e => e.Id);
 
             entity.Property(e => e.Id)
@@ -23656,6 +23661,7 @@ public partial class ZtexScaffoldContext : DbContext
 
         modelBuilder.Entity<购销合同明细>(entity =>
         {
+            entity.ToTable("购销合同明细");
             entity.HasKey(e => e.Id);
 
             entity.HasIndex(e => e.合同编号, "IX_购销合同明细");

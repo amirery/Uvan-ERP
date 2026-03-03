@@ -1,6 +1,6 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Outlet, useNavigate, useLocation } from 'react-router-dom'
-import { Layout, Menu, Avatar, Dropdown, Typography, theme } from 'antd'
+import { Layout, Menu, Avatar, Dropdown, Typography } from 'antd'
 import {
   DashboardOutlined,
   ShoppingOutlined,
@@ -102,15 +102,30 @@ const menuItems = [
   },
 ]
 
+// Only leaf items should trigger navigation
+const leafKeys = new Set<string>(
+  menuItems.flatMap(item =>
+    'children' in item && item.children
+      ? item.children.map(c => c.key as string)
+      : [item.key as string]
+  )
+)
+
 export default function AppLayout() {
   const [collapsed, setCollapsed] = useState(false)
+  const [openKeys, setOpenKeys] = useState<string[]>([])
   const navigate = useNavigate()
   const location = useLocation()
-  const { token } = theme.useToken()
   const user = useAuthStore((s) => s.user)
   const clearAuth = useAuthStore((s) => s.clearAuth)
 
-  const currentKey = location.pathname.replace('/', '')
+  const currentKey = location.pathname.replace(/^\//, '')
+
+  // Keep the active section expanded when route changes
+  useEffect(() => {
+    const group = currentKey.split('/')[0]
+    if (group) setOpenKeys(prev => prev.includes(group) ? prev : [...prev, group])
+  }, [currentKey])
 
   const handleLogout = async () => {
     await authApi.logout().catch(() => {})
@@ -136,38 +151,69 @@ export default function AppLayout() {
         collapsible
         collapsed={collapsed}
         width={220}
-        style={{ background: token.colorBgContainer, borderRight: `1px solid ${token.colorBorderSecondary}` }}
+        theme="dark"
+        style={{ boxShadow: '2px 0 8px rgba(0,0,0,0.15)' }}
       >
-        <div style={{ height: 48, display: 'flex', alignItems: 'center', justifyContent: 'center', borderBottom: `1px solid ${token.colorBorderSecondary}` }}>
+        {/* Logo 区域 */}
+        <div style={{
+          height: 56,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: collapsed ? 'center' : 'flex-start',
+          padding: collapsed ? 0 : '0 20px',
+          borderBottom: '1px solid rgba(255,255,255,0.08)',
+          gap: 10,
+          overflow: 'hidden',
+        }}>
+          <div style={{
+            width: 28,
+            height: 28,
+            borderRadius: 8,
+            background: 'linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            flexShrink: 0,
+            fontSize: 14,
+            fontWeight: 700,
+            color: 'white',
+          }}>
+            Z
+          </div>
           {!collapsed && (
-            <Typography.Text strong style={{ fontSize: 16, color: token.colorPrimary }}>
+            <Typography.Text strong style={{ fontSize: 15, color: 'white', letterSpacing: 1 }}>
               ZTEX ERP
             </Typography.Text>
           )}
         </div>
+
         <Menu
           mode="inline"
+          theme="dark"
           selectedKeys={[currentKey]}
-          defaultOpenKeys={[currentKey.split('/')[0]]}
+          openKeys={openKeys}
+          onOpenChange={setOpenKeys}
           items={menuItems}
-          style={{ borderRight: 0, height: 'calc(100vh - 49px)', overflowY: 'auto' }}
-          onClick={({ key }) => navigate(`/${key}`)}
+          style={{ borderRight: 0, height: 'calc(100vh - 57px)', overflowY: 'auto' }}
+          onClick={({ key }) => { if (leafKeys.has(key)) navigate(`/${key}`) }}
         />
       </Sider>
 
       <Layout>
         <Header
           style={{
-            padding: '0 16px',
-            background: token.colorBgContainer,
-            borderBottom: `1px solid ${token.colorBorderSecondary}`,
+            padding: '0 24px',
+            background: '#ffffff',
+            borderBottom: '1px solid #f0f0f0',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
+            height: 56,
+            boxShadow: '0 1px 4px rgba(0,0,0,0.06)',
           }}
         >
           <div
-            style={{ cursor: 'pointer', fontSize: 18 }}
+            style={{ cursor: 'pointer', fontSize: 18, color: '#595959' }}
             onClick={() => setCollapsed(!collapsed)}
           >
             {collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
@@ -175,25 +221,39 @@ export default function AppLayout() {
 
           <Dropdown menu={userMenu} placement="bottomRight">
             <div style={{ cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 8 }}>
-              <Avatar size="small" style={{ background: token.colorPrimary }}>
+              <Avatar
+                size={32}
+                style={{
+                  background: 'linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%)',
+                  fontSize: 13,
+                  fontWeight: 600,
+                }}
+              >
                 {user?.userName?.[0] ?? 'U'}
               </Avatar>
-              <Typography.Text>{user?.userName}</Typography.Text>
+              <Typography.Text style={{ fontSize: 13, color: '#262626' }}>
+                {user?.userName}
+              </Typography.Text>
             </div>
           </Dropdown>
         </Header>
 
         <Content
           style={{
-            margin: 16,
-            padding: 16,
-            background: token.colorBgContainer,
-            borderRadius: token.borderRadius,
-            minHeight: 'calc(100vh - 96px)',
-            overflow: 'auto',
+            margin: 24,
+            background: '#ffffff',
+            borderRadius: 12,
+            height: 'calc(100vh - 104px)',
+            boxSizing: 'border-box',
+            overflow: 'hidden',
+            boxShadow: '0 1px 6px rgba(0,0,0,0.06)',
+            display: 'flex',
+            flexDirection: 'column',
           }}
         >
-          <Outlet />
+          <div style={{ flex: 1, minHeight: 0, padding: 24, overflow: 'auto' }}>
+            <Outlet />
+          </div>
         </Content>
       </Layout>
     </Layout>

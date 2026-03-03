@@ -119,6 +119,8 @@ export const wxhtApi = {
     search?: string
     completed?: boolean
     approved?: boolean
+    sortField?: string
+    sortOrder?: 'asc' | 'desc'
   }) => apiClient.get<PageResult<ContractListItem>>('/wxht', { params }).then(r => r.data),
 
   get: (no: string) =>

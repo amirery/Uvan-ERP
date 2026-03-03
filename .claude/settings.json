@@ -20,7 +20,37 @@
       "Bash(\"C:\\\\Program Files\\\\Microsoft SQL Server\\\\Client SDK\\\\ODBC\\\\170\\\\Tools\\\\Binn\\\\SQLCMD.EXE\" -S \"\\(localdb\\)\\\\MSSQLLocalDB\" -d ZTEX -Q \"SELECT TOP 5 [编号],[姓名],[职务],[状态],[密码] FROM [用户表]\")",
       "Bash(\"C:\\\\Program Files\\\\Microsoft SQL Server\\\\Client SDK\\\\ODBC\\\\170\\\\Tools\\\\Binn\\\\SQLCMD.EXE\" -S \"\\(localdb\\)\\\\MSSQLLocalDB\" -d ZTEX -Q \"UPDATE [用户表] SET [状态] = NULL WHERE [编号] = ''admin''; SELECT [编号],[状态] FROM [用户表]\")",
       "Read(//c/Users/jenny/Desktop/projects/ERP/**)",
-      "Bash(ASPNETCORE_ENVIRONMENT=Development \"C:\\\\Program Files\\\\dotnet\\\\dotnet.exe\" run)"
+      "Bash(ASPNETCORE_ENVIRONMENT=Development \"C:\\\\Program Files\\\\dotnet\\\\dotnet.exe\" run)",
+      "Bash(taskkill /PID 63252 /F)",
+      "Bash(\"C:\\\\Program Files\\\\Microsoft SQL Server\\\\Client SDK\\\\ODBC\\\\170\\\\Tools\\\\Binn\\\\SQLCMD.EXE\" -S \"\\(localdb\\)\\\\MSSQLLocalDB\" -d ZTEX -Q \"SELECT TOP 3 * FROM [部门表]; SELECT TOP 3 客户编号,客户简称,客户名称 FROM [客户表]; SELECT TOP 3 产品编号,产品名称 FROM [产品表]; SELECT COUNT\\(*\\) AS 外销合同数 FROM [外销合同]; SELECT COUNT\\(*\\) AS 入库单数 FROM [入库单]; SELECT COUNT\\(*\\) AS 发货单数 FROM [发货单];\")",
+      "Bash(\"C:\\\\Program Files\\\\Microsoft SQL Server\\\\Client SDK\\\\ODBC\\\\170\\\\Tools\\\\Binn\\\\SQLCMD.EXE\" -S \"\\(localdb\\)\\\\MSSQLLocalDB\" -d ZTEX -Q \"SELECT COUNT\\(*\\) AS 出库单数 FROM [出库单]; SELECT COUNT\\(*\\) AS AMZ订单数 FROM [AMZ订单]; SELECT TOP 3 Fnsku,产品描述 FROM [AMZ-SKU主数据];\")",
+      "Bash(\"C:\\\\Program Files\\\\Microsoft SQL Server\\\\Client SDK\\\\ODBC\\\\170\\\\Tools\\\\Binn\\\\SQLCMD.EXE\" -S \"\\(localdb\\)\\\\MSSQLLocalDB\" -d ZTEX -Q \"SELECT COLUMN_NAME, DATA_TYPE, CHARACTER_MAXIMUM_LENGTH, IS_NULLABLE FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME IN \\(N''外销合同'', N''外销合同明细'', N''入库单'', N''入库单明细'', N''发货单'', N''发货单明细''\\) ORDER BY TABLE_NAME, ORDINAL_POSITION;\")",
+      "Bash(/c/Users/jenny/Desktop/projects/ERP/seed-test-data.sql:*)",
+      "Bash(\"C:\\\\Program Files\\\\Microsoft SQL Server\\\\Client SDK\\\\ODBC\\\\170\\\\Tools\\\\Binn\\\\SQLCMD.EXE\" -S \"\\(localdb\\)\\\\MSSQLLocalDB\" -d ZTEX -i \"C:\\\\Users\\\\jenny\\\\Desktop\\\\projects\\\\ERP\\\\seed-test-data.sql\")",
+      "Bash(powershell -File \"C:\\\\Users\\\\jenny\\\\Desktop\\\\projects\\\\ERP\\\\run-sql.ps1\" -sqlFile \"C:\\\\Users\\\\jenny\\\\Desktop\\\\projects\\\\ERP\\\\seed-test-data.sql\")",
+      "Bash(\"C:\\\\Program Files\\\\Microsoft SQL Server\\\\Client SDK\\\\ODBC\\\\170\\\\Tools\\\\Binn\\\\SQLCMD.EXE\" -S \"\\(localdb\\)\\\\MSSQLLocalDB\" -d ZTEX -Q \"SELECT COUNT\\(*\\) AS dept FROM [部门表]; SELECT COUNT\\(*\\) AS customers FROM [客户表]; SELECT COUNT\\(*\\) AS products FROM [产品表]; SELECT COUNT\\(*\\) AS wxht FROM [外销合同]; SELECT COUNT\\(*\\) AS rk FROM [入库单]; SELECT COUNT\\(*\\) AS ck FROM [出库单]; SELECT COUNT\\(*\\) AS fhd FROM [发货单];\")",
+      "Bash(\"C:\\\\Program Files\\\\Microsoft SQL Server\\\\Client SDK\\\\ODBC\\\\170\\\\Tools\\\\Binn\\\\SQLCMD.EXE\" -S \"\\(localdb\\)\\\\MSSQLLocalDB\" -d ZTEX -Q \"SELECT TOP 3 合同号, 日期, 客户简称 FROM [外销合同] ORDER BY 日期 DESC;\")",
+      "Bash(netstat -ano)",
+      "Bash(taskkill /F /IM dotnet.exe)",
+      "Bash(taskkill //F //IM dotnet.exe)",
+      "Bash(grep -r \"外销合同明细\" \"c:\\\\Users\\\\jenny\\\\Desktop\\\\projects\\\\ERP\\\\ztex-api\\\\Models\\\\Generated\"\" --include=\"*.cs \" -l)",
+      "Bash(\"C:\\\\Program Files\\\\dotnet\\\\dotnet.exe\" build --nologo -q)",
+      "Bash(\"C:\\\\Program Files\\\\dotnet\\\\dotnet.exe\" build --nologo)",
+      "Bash(taskkill /PID 30164 /F)",
+      "Bash(node -e \"console.log\\(require\\(''./ztex-web/node_modules/ag-grid-community/package.json''\\).version\\)\")",
+      "Bash(\"C:\\\\Program Files\\\\Microsoft SQL Server\\\\Client SDK\\\\ODBC\\\\170\\\\Tools\\\\Binn\\\\SQLCMD.EXE\" -S \"\\(localdb\\)\\\\MSSQLLocalDB\" -d ZTEX -Q \"SELECT TOP 5 合同号, 日期, 客户简称 FROM 外销合同 ORDER BY 日期 DESC\")",
+      "Bash(TOKEN=\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6ImFkbWluIiwiaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvd3MvMjAwNS8wNS9pZGVudGl0eS9jbGFpbXMvbmFtZSI6IkFkbWluIiwiZGVwdF9jb2RlIjoiIiwiZGVwdF9uYW1lIjoiIiwiam9iIjoiQSIsIm1hbl90eXBlIjoiMCIsIm1lbnVfcmlnaHRzIjoiIiwiYmluZF9mYWN0b3J5IjoiIiwia2hfamNfbGlzdCI6IiIsImNvbXBhbnlfY29kZSI6IiIsImV4cCI6MTc3MjQ1NzY0MywiaXNzIjoienRleC1hcGkiLCJhdWQiOiJ6dGV4LXdlYiJ9.xt_r0bMefKOV4iPZumyHxemnytj8A1SmZy_0oSZEpbs\")",
+      "Bash(\"c:/Users/jenny/Desktop/projects/ERP/ztex-web/src/modules/admin/ProductList.tsx\":*)",
+      "Bash(python skills/ui-ux-pro-max/scripts/search.py \"enterprise ERP dashboard table list professional\" --design-system -p \"ZTEX ERP\")",
+      "Read(//c/Users/jenny/.claude/commands/ui-ux-pro-max 2>/dev/null || ls /c/Users/jenny/.claude/commands/**)",
+      "Bash(python \"C:/Users/jenny/.claude/commands/ui-ux-pro-max/scripts/search.py\" \"enterprise ERP dashboard table list professional\" --design-system -p \"ZTEX ERP\")",
+      "Read(//c/Users/jenny/.claude/commands/ui-ux-pro-max/**)",
+      "Bash(node -e \"const ag = require\\(''ag-grid-community''\\); console.log\\(''themeAlpine:'', typeof ag.themeAlpine\\); console.log\\(''Theme keys:'', Object.keys\\(ag\\).filter\\(k => k.toLowerCase\\(\\).includes\\(''theme''\\)\\).slice\\(0,10\\)\\)\")",
+      "Bash(node -e \":*)"
+    ],
+    "additionalDirectories": [
+      "C:\\Users\\jenny\\Desktop\\projects\\ERP",
+      "\\tmp"
     ]
   }
 }
