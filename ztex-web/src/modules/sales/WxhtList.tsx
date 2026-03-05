@@ -34,6 +34,11 @@ function pickBoolean(row: GridRow, keys: string[]): boolean {
   return false
 }
 
+function compareText(a: string, b: string, order: 'asc' | 'desc'): number {
+  const dir = order === 'asc' ? 1 : -1
+  return a.localeCompare(b, 'zh-CN', { numeric: true, sensitivity: 'base' }) * dir
+}
+
 export default function WxhtList() {
   const [filterCompleted, setFilterCompleted] = useState<boolean | undefined>()
   const [refreshVersion, setRefreshVersion] = useState(0)
@@ -148,8 +153,86 @@ export default function WxhtList() {
             pageSize: params.pageSize,
             search: params.search as string,
             completed: filterCompleted,
+            // Local sort: backend field names are not aligned with grid colIds.
+            sortField: undefined,
+            sortOrder: undefined,
           })
-          return { items: result.items as unknown as GridRow[], total: result.total }
+          const items = [...(result.items as unknown as GridRow[])]
+          const order = params.sortOrder
+          const field = params.sortField
+
+          if (order && field) {
+            items.sort((a, b) => {
+              switch (field) {
+                case 'contractNo':
+                  return compareText(
+                    pickString(a, ['合同号', '鍚堝悓鍙?']),
+                    pickString(b, ['合同号', '鍚堝悓鍙?']),
+                    order,
+                  )
+                case 'date':
+                  return compareText(
+                    pickString(a, ['日期', '鏃ユ湡']),
+                    pickString(b, ['日期', '鏃ユ湡']),
+                    order,
+                  )
+                case 'customerShort':
+                  return compareText(
+                    pickString(a, ['客户简称', '瀹㈡埛绠€绉?']),
+                    pickString(b, ['客户简称', '瀹㈡埛绠€绉?']),
+                    order,
+                  )
+                case 'customerOrderNo':
+                  return compareText(
+                    pickString(a, ['客户订单号', '瀹㈡埛璁㈠崟鍙?']),
+                    pickString(b, ['客户订单号', '瀹㈡埛璁㈠崟鍙?']),
+                    order,
+                  )
+                case 'currency':
+                  return compareText(
+                    pickString(a, ['外币币别', '澶栧竵甯佸埆']),
+                    pickString(b, ['外币币别', '澶栧竵甯佸埆']),
+                    order,
+                  )
+                case 'totalQty': {
+                  const av = pickNumber(a, ['合计数量', '鍚堣鏁伴噺']) ?? 0
+                  const bv = pickNumber(b, ['合计数量', '鍚堣鏁伴噺']) ?? 0
+                  return (av - bv) * (order === 'asc' ? 1 : -1)
+                }
+                case 'totalAmt': {
+                  const av = pickNumber(a, ['合计金额', '鍚堣閲戦']) ?? 0
+                  const bv = pickNumber(b, ['合计金额', '鍚堣閲戦']) ?? 0
+                  return (av - bv) * (order === 'asc' ? 1 : -1)
+                }
+                case 'salesName':
+                  return compareText(
+                    pickString(a, ['业务员名称', '涓氬姟鍛樺悕绉?']),
+                    pickString(b, ['业务员名称', '涓氬姟鍛樺悕绉?']),
+                    order,
+                  )
+                case 'signStatus':
+                  return compareText(
+                    pickString(a, ['签审状态', '绛惧鐘舵€?']),
+                    pickString(b, ['签审状态', '绛惧鐘舵€?']),
+                    order,
+                  )
+                case 'approved': {
+                  const av = pickBoolean(a, ['审批ok', '瀹℃壒ok']) ? 1 : 0
+                  const bv = pickBoolean(b, ['审批ok', '瀹℃壒ok']) ? 1 : 0
+                  return (av - bv) * (order === 'asc' ? 1 : -1)
+                }
+                case 'completed': {
+                  const av = pickBoolean(a, ['完成', '瀹屾垚']) ? 1 : 0
+                  const bv = pickBoolean(b, ['完成', '瀹屾垚']) ? 1 : 0
+                  return (av - bv) * (order === 'asc' ? 1 : -1)
+                }
+                default:
+                  return 0
+              }
+            })
+          }
+
+          return { items, total: result.total }
         }}
         columnDefs={colDefs}
         rowIdField="合同号"
