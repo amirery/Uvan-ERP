@@ -46,7 +46,11 @@
       "Bash(python \"C:/Users/jenny/.claude/commands/ui-ux-pro-max/scripts/search.py\" \"enterprise ERP dashboard table list professional\" --design-system -p \"ZTEX ERP\")",
       "Read(//c/Users/jenny/.claude/commands/ui-ux-pro-max/**)",
       "Bash(node -e \"const ag = require\\(''ag-grid-community''\\); console.log\\(''themeAlpine:'', typeof ag.themeAlpine\\); console.log\\(''Theme keys:'', Object.keys\\(ag\\).filter\\(k => k.toLowerCase\\(\\).includes\\(''theme''\\)\\).slice\\(0,10\\)\\)\")",
-      "Bash(node -e \":*)"
+      "Bash(node -e \":*)",
+      "Bash(xargs grep -l \"已发货\")",
+      "Bash(xargs grep -i \"发货\\\\|装箱\\\\|出货\")",
+      "Bash(git add:*)",
+      "Bash(git commit:*)"
     ],
     "additionalDirectories": [
       "C:\\Users\\jenny\\Desktop\\projects\\ERP",

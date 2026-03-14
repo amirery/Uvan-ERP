@@ -99,6 +99,7 @@ export default function BillListPage<T extends Record<string, unknown>>({
 
   const searchRef = useRef('')
   const dateRangeRef = useRef<[string, string] | null>(null)
+  const sortRef = useRef<{ field?: string; order?: 'asc' | 'desc' }>({})
   const fetchDataRef = useRef(fetchData)
   useEffect(() => { fetchDataRef.current = fetchData }, [fetchData])
 
@@ -107,10 +108,6 @@ export default function BillListPage<T extends Record<string, unknown>>({
     gridApiRef.current.setGridOption('datasource', {
       getRows: async (params: IGetRowsParams) => {
         const page = Math.floor(params.startRow / 50) + 1
-        const rawSortModel = (params as unknown as { sortModel?: Array<{ colId?: string; sort?: 'asc' | 'desc' }> }).sortModel
-        const firstSort = Array.isArray(rawSortModel) && rawSortModel.length > 0 ? rawSortModel[0] : undefined
-        const sortField = firstSort?.colId
-        const sortOrder = firstSort?.sort
         try {
           const result = await fetchDataRef.current({
             page,
@@ -118,24 +115,10 @@ export default function BillListPage<T extends Record<string, unknown>>({
             search: searchRef.current || undefined,
             dateFrom: dateRangeRef.current?.[0],
             dateTo: dateRangeRef.current?.[1],
-            sortField,
-            sortOrder,
+            sortField: sortRef.current.field,
+            sortOrder: sortRef.current.order,
           })
-          let items = result.items as Record<string, unknown>[]
-          // Fallback sorting for APIs that do not yet support sort parameters.
-          if (sortField && (sortOrder === 'asc' || sortOrder === 'desc')) {
-            const direction = sortOrder === 'asc' ? 1 : -1
-            items = [...items].sort((a, b) => {
-              const av = a?.[sortField]
-              const bv = b?.[sortField]
-              if (av == null && bv == null) return 0
-              if (av == null) return 1
-              if (bv == null) return -1
-              if (typeof av === 'number' && typeof bv === 'number') return (av - bv) * direction
-              return String(av).localeCompare(String(bv), 'zh-CN', { numeric: true, sensitivity: 'base' }) * direction
-            })
-          }
-          params.successCallback(items, result.total)
+          params.successCallback(result.items as Record<string, unknown>[], result.total)
         } catch {
           params.failCallback()
         }
@@ -159,8 +142,17 @@ export default function BillListPage<T extends Record<string, unknown>>({
   }, [])
 
   const refresh = useCallback(() => {
-    gridApiRef.current?.refreshInfiniteCache()
-  }, [])
+    setDatasource()
+  }, [setDatasource])
+
+  const handleSortChanged = useCallback(() => {
+    const sorted = gridApiRef.current
+      ?.getColumnState()
+      .filter(s => s.sort != null)
+      .sort((a, b) => (a.sortIndex ?? 0) - (b.sortIndex ?? 0))[0]
+    sortRef.current = { field: sorted?.colId, order: sorted?.sort as 'asc' | 'desc' | undefined }
+    refresh()
+  }, [refresh])
 
   useEffect(() => {
     if (gridApiRef.current) refresh()
@@ -338,7 +330,7 @@ export default function BillListPage<T extends Record<string, unknown>>({
           onGridReady={onGridReady}
           onFirstDataRendered={(_: FirstDataRenderedEvent) => fitColumns()}
           onGridSizeChanged={(_: GridSizeChangedEvent) => fitColumns()}
-          onSortChanged={refresh}
+          onSortChanged={handleSortChanged}
           onRowDoubleClicked={(e) => e.data && onEdit?.(e.data)}
           getRowId={(p) => String(p.data[rowIdField as string])}
           rowHeight={42}

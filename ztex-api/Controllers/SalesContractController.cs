@@ -20,9 +20,11 @@ public class SalesContractController : ControllerBase
         [FromQuery] int pageSize = 20,
         [FromQuery] string? search = null,
         [FromQuery] bool? completed = null,
-        [FromQuery] bool? approved = null)
+        [FromQuery] bool? approved = null,
+        [FromQuery] string? sortField = null,
+        [FromQuery] string? sortOrder = null)
     {
-        var result = await _svc.GetListAsync(page, pageSize, search, completed, approved);
+        var result = await _svc.GetListAsync(page, pageSize, search, completed, approved, sortField, sortOrder);
         return Ok(result);
     }
 

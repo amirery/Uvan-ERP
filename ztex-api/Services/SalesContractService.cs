@@ -54,7 +54,8 @@ public class SalesContractService
     }
 
     public async Task<PageResult<ContractListItem>> GetListAsync(
-        int page, int pageSize, string? search, bool? completed, bool? approved)
+        int page, int pageSize, string? search, bool? completed, bool? approved,
+        string? sortField = null, string? sortOrder = null)
     {
         var q = _db.外销合同s.AsNoTracking().AsQueryable();
 
@@ -71,8 +72,19 @@ public class SalesContractService
             q = q.Where(c => c.审批ok == approved.Value);
 
         var total = await q.CountAsync();
-        var items = await q
-            .OrderByDescending(c => c.合同号)
+        bool asc = sortOrder == "asc";
+        IOrderedQueryable<外销合同> ordered = sortField switch
+        {
+            "date"          => asc ? q.OrderBy(c => c.日期)           : q.OrderByDescending(c => c.日期),
+            "customerShort" => asc ? q.OrderBy(c => c.客户简称)        : q.OrderByDescending(c => c.客户简称),
+            "customerOrderNo" => asc ? q.OrderBy(c => c.客户订单号)    : q.OrderByDescending(c => c.客户订单号),
+            "currency"      => asc ? q.OrderBy(c => c.外币币别)        : q.OrderByDescending(c => c.外币币别),
+            "totalQty"      => asc ? q.OrderBy(c => c.合计数量)        : q.OrderByDescending(c => c.合计数量),
+            "totalAmt"      => asc ? q.OrderBy(c => c.合计金额)        : q.OrderByDescending(c => c.合计金额),
+            "salesName"     => asc ? q.OrderBy(c => c.业务员名称)      : q.OrderByDescending(c => c.业务员名称),
+            _               => q.OrderByDescending(c => c.合同号),
+        };
+        var items = await ordered
             .Skip((page - 1) * pageSize)
             .Take(pageSize)
             .Select(c => new ContractListItem(
