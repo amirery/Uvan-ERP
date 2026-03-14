@@ -50,7 +50,10 @@
       "Bash(xargs grep -l \"已发货\")",
       "Bash(xargs grep -i \"发货\\\\|装箱\\\\|出货\")",
       "Bash(git add:*)",
-      "Bash(git commit:*)"
+      "Bash(git commit:*)",
+      "Bash(git push:*)",
+      "Bash(mv build-check.ps1 smoke-test.ps1 smoke-test-p2.ps1 scaffold.ps1 run-scaffold.ps1 check-db.ps1 check-encoding.ps1 check-create-error.ps1 find-dbset.ps1 find-user-model.ps1 read-values.ps1 read-values2.ps1 scripts/)",
+      "Bash(mv fix-api-imports.ps1 fix-memory.ps1 fix-nokey.ps1 fix-pk.ps1 fix-program.ps1 fix-router.ps1 fix-scaffold.ps1 alter-password-col.sql fix-admin-name.sql check-user-table.sql import-db.ps1 import-log.txt seed-admin.ps1 seed-test-data.sql scripts/fix/)"
     ],
     "additionalDirectories": [
       "C:\\Users\\jenny\\Desktop\\projects\\ERP",
