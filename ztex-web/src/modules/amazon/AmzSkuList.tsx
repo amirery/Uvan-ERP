@@ -32,6 +32,7 @@ export default function AmzSkuList() {
           search: params.search as string,
         })}
         columnDefs={colDefs}
+        layoutKey={editOpen}
         rowIdField="fnsku"
         onNew={() => { setEditFnsku(null); setEditOpen(true) }}
         onEdit={row => { setEditFnsku(row.fnsku as string); setEditOpen(true) }}

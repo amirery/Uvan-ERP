@@ -8,7 +8,7 @@ import CgsqEdit from './CgsqEdit'
 export default function CgsqList() {
   const [filterCompleted, setFilterCompleted] = useState<boolean | undefined>()
   const [refreshVersion, setRefreshVersion] = useState(0)
-  const [drawerOpen, setDrawerOpen] = useState(false)
+  const [modalOpen, setModalOpen] = useState(false)
   const [editId, setEditId] = useState<string | null>(null)
 
   const colDefs: ColDef<CgsqListItem>[] = [
@@ -68,16 +68,17 @@ export default function CgsqList() {
         rowIdField="uuid"
         extraFilters={statusFilter}
         filterKey={`${String(filterCompleted)}-${refreshVersion}`}
-        onNew={() => { setEditId(null); setDrawerOpen(true) }}
-        onEdit={row => { setEditId(row.uuid as string); setDrawerOpen(true) }}
+        layoutKey={modalOpen}
+        onNew={() => { setEditId(null); setModalOpen(true) }}
+        onEdit={row => { setEditId(row.uuid as string); setModalOpen(true) }}
         onDelete={row => cgsqApi.delete(row.uuid as string)}
       />
       <CgsqEdit
-        open={drawerOpen}
+        open={modalOpen}
         uuid={editId}
-        onClose={() => setDrawerOpen(false)}
+        onClose={() => setModalOpen(false)}
         onSaved={() => {
-          setDrawerOpen(false)
+          setModalOpen(false)
           setRefreshVersion(v => v + 1)
         }}
       />

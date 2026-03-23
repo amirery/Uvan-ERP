@@ -82,6 +82,7 @@ export default function PmcList() {
           search: params.search as string,
         })}
         columnDefs={colDefs}
+        layoutKey={modalOpen}
         rowIdField="id"
         onNew={openNew}
         onEdit={row => openEdit(row as unknown as PmcItem)}

@@ -64,7 +64,7 @@ export interface BillListPageProps<T> {
 
   onNew?: () => void
   onEdit?: (row: T) => void
-  onDelete?: (row: T) => Promise<void>
+  onDelete?: (row: T) => Promise<unknown>
   onPrint?: (row: T) => void
   onExport?: () => void
 
@@ -77,7 +77,7 @@ export interface BillListPageProps<T> {
   layoutKey?: unknown
 }
 
-export default function BillListPage<T extends Record<string, unknown>>({
+export default function BillListPage<T>({
   title,
   formName,
   fetchData,

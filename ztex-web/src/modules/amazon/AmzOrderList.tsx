@@ -36,6 +36,7 @@ export default function AmzOrderList() {
           search: params.search as string,
         })}
         columnDefs={colDefs}
+        layoutKey={editOpen}
         rowIdField="id"
         onNew={() => { setEditId(null); setEditOpen(true) }}
         onEdit={row => { setEditId(row.id as number); setEditOpen(true) }}

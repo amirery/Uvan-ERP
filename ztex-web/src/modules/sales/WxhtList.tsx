@@ -42,7 +42,7 @@ function compareText(a: string, b: string, order: 'asc' | 'desc'): number {
 export default function WxhtList() {
   const [filterCompleted, setFilterCompleted] = useState<boolean | undefined>()
   const [refreshVersion, setRefreshVersion] = useState(0)
-  const [drawerOpen, setDrawerOpen] = useState(false)
+  const [modalOpen, setModalOpen] = useState(false)
   const [editNo, setEditNo] = useState<string | null>(null)
 
   const colDefs = useMemo<ColDef<GridRow>[]>(() => [
@@ -238,13 +238,13 @@ export default function WxhtList() {
         rowIdField="合同号"
         extraFilters={statusFilter}
         filterKey={`${String(filterCompleted)}-${refreshVersion}`}
-        layoutKey={drawerOpen}
-        onNew={() => { setEditNo(null); setDrawerOpen(true) }}
+        layoutKey={modalOpen}
+        onNew={() => { setEditNo(null); setModalOpen(true) }}
         onEdit={row => {
           const no = pickString(row, ['合同号', '鍚堝悓鍙?'])
           if (!no) return
           setEditNo(no)
-          setDrawerOpen(true)
+          setModalOpen(true)
         }}
         onDelete={async row => {
           const no = pickString(row, ['合同号', '鍚堝悓鍙?'])
@@ -253,11 +253,11 @@ export default function WxhtList() {
         }}
       />
       <WxhtEdit
-        open={drawerOpen}
+        open={modalOpen}
         contractNo={editNo}
-        onClose={() => setDrawerOpen(false)}
+        onClose={() => setModalOpen(false)}
         onSaved={() => {
-          setDrawerOpen(false)
+          setModalOpen(false)
           setRefreshVersion(v => v + 1)
         }}
       />

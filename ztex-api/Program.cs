@@ -69,6 +69,16 @@ builder.Services.AddScoped<QcService>();
 builder.Services.AddScoped<AmzOrderService>();
 builder.Services.AddScoped<AmzSkuService>();
 builder.Services.AddScoped<AmzShipService>();
+builder.Services.AddScoped<ShoukuanService>();
+builder.Services.AddScoped<FhsqdService>();
+builder.Services.AddScoped<KhgzService>();
+builder.Services.AddScoped<BankhzbService>();
+builder.Services.AddScoped<CpckdService>();
+builder.Services.AddScoped<CprkdService>();
+builder.Services.AddScoped<WfjgdService>();
+builder.Services.AddScoped<FhjhService>();
+builder.Services.AddScoped<DdpsbService>();
+builder.Services.AddScoped<EmployeeService>();
 
 // Redis（可选，如果未配置则跳过）
 var redisConn = builder.Configuration.GetConnectionString("Redis");

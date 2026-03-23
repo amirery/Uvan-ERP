@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Drawer, Form, Input, Button, Space, InputNumber, message, Spin } from 'antd'
+import { Modal, Form, Input, Button, Space, InputNumber, message, Spin } from 'antd'
 import { amzSkuApi } from '@/api/amzSku'
 
 interface Props {
@@ -73,12 +73,12 @@ export default function AmzSkuEdit({ open, fnsku, onClose, onSaved }: Props) {
   }
 
   return (
-    <Drawer
+    <Modal
       open={open}
-      onClose={onClose}
+      onCancel={onClose}
       title={isEdit ? `编辑SKU: ${fnsku}` : '新建SKU'}
       width="min(650px, 96vw)"
-      extra={
+      footer={
         <Space>
           <Button onClick={onClose}>取消</Button>
           <Button type="primary" loading={saving} onClick={handleSave}>保存</Button>
@@ -139,6 +139,6 @@ export default function AmzSkuEdit({ open, fnsku, onClose, onSaved }: Props) {
           </div>
         </Form>
       )}
-    </Drawer>
+    </Modal>
   )
 }

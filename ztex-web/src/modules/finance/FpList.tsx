@@ -41,6 +41,7 @@ export default function FpList() {
           search: params.search as string,
         })}
         columnDefs={colDefs}
+        layoutKey={editOpen}
         rowIdField="流水号"
         onNew={() => { setEditNo(null); setEditOpen(true) }}
         onEdit={row => { setEditNo(row.流水号 as string); setEditOpen(true) }}

@@ -33,6 +33,7 @@ export default function AmzShipList() {
           search: params.search as string,
         })}
         columnDefs={colDefs}
+        layoutKey={editOpen}
         rowIdField="shipuuid"
         onNew={() => { setEditUuid(null); setEditOpen(true) }}
         onEdit={row => { setEditUuid(row.shipuuid as string); setEditOpen(true) }}

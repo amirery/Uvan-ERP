@@ -8,7 +8,7 @@ import GysbjEdit from './GysbjEdit'
 export default function GysbjList() {
   const [filterCompleted, setFilterCompleted] = useState<boolean | undefined>()
   const [refreshVersion, setRefreshVersion] = useState(0)
-  const [drawerOpen, setDrawerOpen] = useState(false)
+  const [modalOpen, setModalOpen] = useState(false)
   const [editNo, setEditNo] = useState<string | null>(null)
 
   const colDefs: ColDef<GysbjListItem>[] = [
@@ -66,16 +66,17 @@ export default function GysbjList() {
         rowIdField="报价表号"
         extraFilters={statusFilter}
         filterKey={`${String(filterCompleted)}-${refreshVersion}`}
-        onNew={() => { setEditNo(null); setDrawerOpen(true) }}
-        onEdit={row => { setEditNo(row.报价表号 as string); setDrawerOpen(true) }}
+        layoutKey={modalOpen}
+        onNew={() => { setEditNo(null); setModalOpen(true) }}
+        onEdit={row => { setEditNo(row.报价表号 as string); setModalOpen(true) }}
         onDelete={row => gysbjApi.delete(row.报价表号 as string)}
       />
       <GysbjEdit
-        open={drawerOpen}
+        open={modalOpen}
         billNo={editNo}
-        onClose={() => setDrawerOpen(false)}
+        onClose={() => setModalOpen(false)}
         onSaved={() => {
-          setDrawerOpen(false)
+          setModalOpen(false)
           setRefreshVersion(v => v + 1)
         }}
       />

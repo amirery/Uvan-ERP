@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import {
-  Drawer, Form, Input, DatePicker, Button, Space, Table,
+  Modal, Form, Input, DatePicker, Button, Space, Table,
   Typography, Divider, message, Spin, Popconfirm,
 } from 'antd'
 import { PlusOutlined, DeleteOutlined } from '@ant-design/icons'
@@ -172,12 +172,12 @@ export default function CgsqEdit({ open, uuid, onClose, onSaved }: Props) {
   ]
 
   return (
-    <Drawer
+    <Modal
       open={open}
-      onClose={onClose}
+      onCancel={onClose}
       title={isEdit ? '编辑采购申请' : '新建采购申请'}
       width="min(1000px, 96vw)"
-      extra={
+      footer={
         <Space>
           <Button onClick={onClose}>取消</Button>
           <Button type="primary" loading={saving} onClick={handleSave}>保存</Button>
@@ -236,6 +236,6 @@ export default function CgsqEdit({ open, uuid, onClose, onSaved }: Props) {
           />
         </Form>
       )}
-    </Drawer>
+    </Modal>
   )
 }

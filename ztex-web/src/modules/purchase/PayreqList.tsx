@@ -8,7 +8,7 @@ import PayreqEdit from './PayreqEdit'
 export default function PayreqList() {
   const [filterPaid, setFilterPaid] = useState<boolean | undefined>()
   const [refreshVersion, setRefreshVersion] = useState(0)
-  const [drawerOpen, setDrawerOpen] = useState(false)
+  const [modalOpen, setModalOpen] = useState(false)
   const [editNo, setEditNo] = useState<string | null>(null)
 
   const colDefs: ColDef<PayreqListItem>[] = [
@@ -66,16 +66,17 @@ export default function PayreqList() {
         rowIdField="申请单号"
         extraFilters={paidFilter}
         filterKey={`${String(filterPaid)}-${refreshVersion}`}
-        onNew={() => { setEditNo(null); setDrawerOpen(true) }}
-        onEdit={row => { setEditNo(row.申请单号 as string); setDrawerOpen(true) }}
+        layoutKey={modalOpen}
+        onNew={() => { setEditNo(null); setModalOpen(true) }}
+        onEdit={row => { setEditNo(row.申请单号 as string); setModalOpen(true) }}
         onDelete={row => payreqApi.delete(row.申请单号 as string)}
       />
       <PayreqEdit
-        open={drawerOpen}
+        open={modalOpen}
         billNo={editNo}
-        onClose={() => setDrawerOpen(false)}
+        onClose={() => setModalOpen(false)}
         onSaved={() => {
-          setDrawerOpen(false)
+          setModalOpen(false)
           setRefreshVersion(v => v + 1)
         }}
       />

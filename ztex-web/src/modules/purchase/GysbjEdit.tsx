@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import {
-  Drawer, Form, Input, DatePicker, Button, Space, Table,
+  Modal, Form, Input, DatePicker, Button, Space, Table,
   Typography, Divider, InputNumber, message, Spin, Popconfirm,
 } from 'antd'
 import { PlusOutlined, DeleteOutlined } from '@ant-design/icons'
@@ -212,12 +212,12 @@ export default function GysbjEdit({ open, billNo, onClose, onSaved }: Props) {
   ]
 
   return (
-    <Drawer
+    <Modal
       open={open}
-      onClose={onClose}
+      onCancel={onClose}
       title={isEdit ? `编辑报价单 ${billNo}` : '新建供应商报价单'}
       width="min(1200px, 96vw)"
-      extra={
+      footer={
         <Space>
           <Button onClick={onClose}>取消</Button>
           <Button type="primary" loading={saving} onClick={handleSave}>保存</Button>
@@ -273,6 +273,6 @@ export default function GysbjEdit({ open, billNo, onClose, onSaved }: Props) {
           />
         </Form>
       )}
-    </Drawer>
+    </Modal>
   )
 }

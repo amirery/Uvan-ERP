@@ -8,7 +8,7 @@ import XshtEdit from './XshtEdit'
 export default function XshtList() {
   const [filterCompleted, setFilterCompleted] = useState<boolean | undefined>()
   const [refreshVersion, setRefreshVersion] = useState(0)
-  const [drawerOpen, setDrawerOpen] = useState(false)
+  const [modalOpen, setModalOpen] = useState(false)
   const [editNo, setEditNo] = useState<string | null>(null)
 
   const colDefs: ColDef<XshtListItem>[] = [
@@ -66,16 +66,17 @@ export default function XshtList() {
         rowIdField="合同号"
         extraFilters={statusFilter}
         filterKey={`${String(filterCompleted)}-${refreshVersion}`}
-        onNew={() => { setEditNo(null); setDrawerOpen(true) }}
-        onEdit={row => { setEditNo(row.合同号); setDrawerOpen(true) }}
+        layoutKey={modalOpen}
+        onNew={() => { setEditNo(null); setModalOpen(true) }}
+        onEdit={row => { setEditNo(row.合同号); setModalOpen(true) }}
         onDelete={row => xshtApi.delete(row.合同号)}
       />
       <XshtEdit
-        open={drawerOpen}
+        open={modalOpen}
         contractNo={editNo}
-        onClose={() => setDrawerOpen(false)}
+        onClose={() => setModalOpen(false)}
         onSaved={() => {
-          setDrawerOpen(false)
+          setModalOpen(false)
           setRefreshVersion(v => v + 1)
         }}
       />

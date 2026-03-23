@@ -8,7 +8,7 @@ import CgjghtEdit from './CgjghtEdit'
 export default function CgjghtList() {
   const [filterApproved, setFilterApproved] = useState<boolean | undefined>()
   const [refreshVersion, setRefreshVersion] = useState(0)
-  const [drawerOpen, setDrawerOpen] = useState(false)
+  const [modalOpen, setModalOpen] = useState(false)
   const [editNo, setEditNo] = useState<string | null>(null)
 
   const colDefs: ColDef<CgjghtListItem>[] = [
@@ -63,16 +63,17 @@ export default function CgjghtList() {
         rowIdField="合同编号"
         extraFilters={approvedFilter}
         filterKey={`${String(filterApproved)}-${refreshVersion}`}
-        onNew={() => { setEditNo(null); setDrawerOpen(true) }}
-        onEdit={row => { setEditNo(row.合同编号); setDrawerOpen(true) }}
+        layoutKey={modalOpen}
+        onNew={() => { setEditNo(null); setModalOpen(true) }}
+        onEdit={row => { setEditNo(row.合同编号); setModalOpen(true) }}
         onDelete={row => cgjghtApi.delete(row.合同编号)}
       />
       <CgjghtEdit
-        open={drawerOpen}
+        open={modalOpen}
         contractNo={editNo}
-        onClose={() => setDrawerOpen(false)}
+        onClose={() => setModalOpen(false)}
         onSaved={() => {
-          setDrawerOpen(false)
+          setModalOpen(false)
           setRefreshVersion(v => v + 1)
         }}
       />

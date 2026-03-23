@@ -44,6 +44,7 @@ export default function BankList() {
           search: params.search as string,
         })}
         columnDefs={colDefs}
+        layoutKey={editOpen}
         rowIdField="对账单号"
         onNew={() => { setEditNo(null); setEditOpen(true) }}
         onEdit={row => { setEditNo(row.对账单号 as string); setEditOpen(true) }}

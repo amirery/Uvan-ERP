@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Drawer, Form, Input, DatePicker, Button, Space, InputNumber, message, Spin } from 'antd'
+import { Modal, Form, Input, DatePicker, Button, Space, InputNumber, message, Spin } from 'antd'
 import dayjs from 'dayjs'
 import { kpApi } from '@/api/kp'
 
@@ -81,12 +81,12 @@ export default function KpEdit({ open, billNo, onClose, onSaved }: Props) {
   }
 
   return (
-    <Drawer
+    <Modal
       open={open}
-      onClose={onClose}
+      onCancel={onClose}
       title={isEdit ? `编辑开票记录 ${billNo}` : '新建开票记录'}
       width="min(700px, 96vw)"
-      extra={
+      footer={
         <Space>
           <Button onClick={onClose}>取消</Button>
           <Button type="primary" loading={saving} onClick={handleSave}>保存</Button>
@@ -144,6 +144,6 @@ export default function KpEdit({ open, billNo, onClose, onSaved }: Props) {
           </div>
         </Form>
       )}
-    </Drawer>
+    </Modal>
   )
 }

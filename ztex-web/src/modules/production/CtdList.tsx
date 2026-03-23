@@ -47,6 +47,7 @@ export default function CtdList() {
           search: params.search as string,
         })}
         columnDefs={colDefs}
+        layoutKey={editOpen}
         rowIdField="生产传递单号"
         onNew={() => { setEditNo(null); setEditOpen(true) }}
         onEdit={row => { setEditNo(row.生产传递单号 as string); setEditOpen(true) }}

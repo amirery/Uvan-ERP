@@ -37,6 +37,7 @@ export default function KpList() {
           search: params.search as string,
         })}
         columnDefs={colDefs}
+        layoutKey={editOpen}
         rowIdField="单据编号"
         onNew={() => { setEditNo(null); setEditOpen(true) }}
         onEdit={row => { setEditNo(row.单据编号 as string); setEditOpen(true) }}

@@ -32,6 +32,8 @@ const menuItems = [
       { key: 'sales/cgjght', label: '购销合同' },
       { key: 'sales/xsht', label: '销售合同' },
       { key: 'sales/xjd', label: '客户询价单' },
+      { key: 'sales/khgz', label: '客户跟踪' },
+      { key: 'sales/ddpsb', label: '订单评审' },
     ],
   },
   {
@@ -48,6 +50,7 @@ const menuItems = [
       { key: 'production/ctd', label: '生产传递单' },
       { key: 'production/wgd', label: '完工单' },
       { key: 'production/pmc', label: 'PMC计划' },
+      { key: 'production/wfjgd', label: '外发加工单' },
     ],
   },
   {
@@ -56,12 +59,16 @@ const menuItems = [
       { key: 'inventory/rk', label: '入库单' },
       { key: 'inventory/ck', label: '出库单' },
       { key: 'inventory/balance', label: '库存余额' },
+      { key: 'inventory/cprkd', label: '成品入库单' },
+      { key: 'inventory/cpckd', label: '成品出库单' },
     ],
   },
   {
     key: 'finance', label: '财务管理', icon: <DollarOutlined />,
     children: [
       { key: 'finance/bank', label: '银行账' },
+      { key: 'finance/bankhzb', label: '银行对账单' },
+      { key: 'finance/shoukuan', label: '收款记录' },
       { key: 'finance/payrec', label: '付款记录' },
       { key: 'finance/kp', label: '开票记录' },
       { key: 'finance/fp', label: '发票记录' },
@@ -70,7 +77,9 @@ const menuItems = [
   {
     key: 'shipping', label: '物流发货', icon: <CarOutlined />,
     children: [
+      { key: 'shipping/fhsqd', label: '发货申请单' },
       { key: 'shipping/fhd', label: '发货单' },
+      { key: 'shipping/fhjh', label: '发货计划' },
     ],
   },
   {
@@ -98,6 +107,7 @@ const menuItems = [
     key: 'admin', label: '系统管理', icon: <SettingOutlined />,
     children: [
       { key: 'admin/users', label: '用户管理' },
+      { key: 'admin/employees', label: '员工管理' },
     ],
   },
 ]

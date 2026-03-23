@@ -42,6 +42,7 @@ export default function CkList() {
           search: params.search as string,
         })}
         columnDefs={colDefs}
+        layoutKey={editOpen}
         rowIdField="出库单号"
         onNew={() => { setEditNo(null); setEditOpen(true) }}
         onEdit={row => { setEditNo(row.出库单号 as string); setEditOpen(true) }}

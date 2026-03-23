@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Drawer, Form, Input, DatePicker, Button, Space, InputNumber, message, Spin } from 'antd'
+import { Modal, Form, Input, DatePicker, Button, Space, InputNumber, message, Spin } from 'antd'
 import dayjs from 'dayjs'
 import { fpApi } from '@/api/fp'
 
@@ -85,12 +85,12 @@ export default function FpEdit({ open, billNo, onClose, onSaved }: Props) {
   }
 
   return (
-    <Drawer
+    <Modal
       open={open}
-      onClose={onClose}
+      onCancel={onClose}
       title={isEdit ? `编辑发票记录 ${billNo}` : '新建发票记录'}
       width="min(700px, 96vw)"
-      extra={
+      footer={
         <Space>
           <Button onClick={onClose}>取消</Button>
           <Button type="primary" loading={saving} onClick={handleSave}>保存</Button>
@@ -154,6 +154,6 @@ export default function FpEdit({ open, billNo, onClose, onSaved }: Props) {
           </div>
         </Form>
       )}
-    </Drawer>
+    </Modal>
   )
 }

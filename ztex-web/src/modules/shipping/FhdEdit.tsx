@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import {
-  Drawer, Form, Input, DatePicker, Button, Space, Table,
+  Modal, Form, Input, DatePicker, Button, Space, Table,
   Typography, Divider, InputNumber, message, Spin, Popconfirm,
 } from 'antd'
 import { PlusOutlined, DeleteOutlined, PrinterOutlined } from '@ant-design/icons'
@@ -203,12 +203,12 @@ export default function FhdEdit({ open, billId, onClose, onSaved }: Props) {
   ]
 
   return (
-    <Drawer
+    <Modal
       open={open}
-      onClose={onClose}
+      onCancel={onClose}
       title={isEdit ? `编辑发货单` : '新建发货单'}
       width="min(1100px, 96vw)"
-      extra={
+      footer={
         <Space>
           {isEdit && (
             <Button icon={<PrinterOutlined />} onClick={handlePrint}>打印</Button>
@@ -282,6 +282,6 @@ export default function FhdEdit({ open, billId, onClose, onSaved }: Props) {
           />
         </Form>
       )}
-    </Drawer>
+    </Modal>
   )
 }

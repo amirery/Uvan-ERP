@@ -45,8 +45,28 @@ const AmzOrderList = lazy(() => import('@/modules/amazon/AmzOrderList'))
 const AmzSkuList = lazy(() => import('@/modules/amazon/AmzSkuList'))
 const AmzShipList = lazy(() => import('@/modules/amazon/AmzShipList'))
 
+// 财务模块（新增）
+const ShoukuanList = lazy(() => import('@/modules/finance/ShoukuanList'))
+const BankhzbList = lazy(() => import('@/modules/finance/BankhzbList'))
+
+// 物流模块（新增）
+const FhsqdList = lazy(() => import('@/modules/shipping/FhsqdList'))
+const FhjhList = lazy(() => import('@/modules/shipping/FhjhList'))
+
+// 销售模块（新增）
+const KhgzList = lazy(() => import('@/modules/sales/KhgzList'))
+const DdpsbList = lazy(() => import('@/modules/sales/DdpsbList'))
+
+// 仓库模块（新增）
+const CpckdList = lazy(() => import('@/modules/inventory/CpckdList'))
+const CprkdList = lazy(() => import('@/modules/inventory/CprkdList'))
+
+// 生产模块（新增）
+const WfjgdList = lazy(() => import('@/modules/production/WfjgdList'))
+
 // 系统管理
 const UserManagement = lazy(() => import('@/modules/admin/UserManagement'))
+const EmployeeList = lazy(() => import('@/modules/admin/EmployeeList'))
 
 // 主数据
 const CustomerManagement = lazy(() => import('@/modules/admin/CustomerManagement'))
@@ -107,8 +127,23 @@ export const router = createBrowserRouter([
       { path: 'amazon/orders', element: wrap(<AmzOrderList />) },
       { path: 'amazon/sku', element: wrap(<AmzSkuList />) },
       { path: 'amazon/ship', element: wrap(<AmzShipList />) },
+      // 销售模块（新增）
+      { path: 'sales/khgz', element: wrap(<KhgzList />) },
+      { path: 'sales/ddpsb', element: wrap(<DdpsbList />) },
+      // 财务模块（新增）
+      { path: 'finance/shoukuan', element: wrap(<ShoukuanList />) },
+      { path: 'finance/bankhzb', element: wrap(<BankhzbList />) },
+      // 物流模块（新增）
+      { path: 'shipping/fhsqd', element: wrap(<FhsqdList />) },
+      { path: 'shipping/fhjh', element: wrap(<FhjhList />) },
+      // 仓库模块（新增）
+      { path: 'inventory/cpckd', element: wrap(<CpckdList />) },
+      { path: 'inventory/cprkd', element: wrap(<CprkdList />) },
+      // 生产模块（新增）
+      { path: 'production/wfjgd', element: wrap(<WfjgdList />) },
       // 系统管理
       { path: 'admin/users', element: wrap(<UserManagement />) },
+      { path: 'admin/employees', element: wrap(<EmployeeList />) },
       // 主数据
       { path: 'master/customers', element: wrap(<CustomerManagement />) },
       { path: 'master/products', element: wrap(<ProductList />) },

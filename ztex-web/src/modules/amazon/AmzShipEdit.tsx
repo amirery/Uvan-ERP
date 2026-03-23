@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Drawer, Form, Input, DatePicker, Button, Space, InputNumber, message, Spin } from 'antd'
+import { Modal, Form, Input, DatePicker, Button, Space, InputNumber, message, Spin } from 'antd'
 import dayjs from 'dayjs'
 import { amzShipApi } from '@/api/amzShip'
 
@@ -73,12 +73,12 @@ export default function AmzShipEdit({ open, uuid, onClose, onSaved }: Props) {
   }
 
   return (
-    <Drawer
+    <Modal
       open={open}
-      onClose={onClose}
+      onCancel={onClose}
       title={isEdit ? 'AMZ发货记录详情' : '新建发货记录'}
       width="min(650px, 96vw)"
-      extra={
+      footer={
         <Space>
           <Button onClick={onClose}>取消</Button>
           <Button type="primary" loading={saving} onClick={handleSave}>保存</Button>
@@ -130,6 +130,6 @@ export default function AmzShipEdit({ open, uuid, onClose, onSaved }: Props) {
           </div>
         </Form>
       )}
-    </Drawer>
+    </Modal>
   )
 }

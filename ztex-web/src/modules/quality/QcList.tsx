@@ -36,6 +36,7 @@ export default function QcList() {
           search: params.search as string,
         })}
         columnDefs={colDefs}
+        layoutKey={editOpen}
         rowIdField="uuid"
         onNew={() => { setEditUuid(null); setEditOpen(true) }}
         onEdit={row => { setEditUuid(row.uuid as string); setEditOpen(true) }}

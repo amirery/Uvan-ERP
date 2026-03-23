@@ -1,18 +1,31 @@
-import { useState, useRef } from 'react';
+import { useState } from 'react'
 import {
-  Button, Space, Tag, Popconfirm, Modal, Form, Input, Select,
-  message, Typography, Tooltip,
-} from 'antd';
+  Button,
+  Form,
+  Input,
+  Modal,
+  Popconfirm,
+  Select,
+  Space,
+  Tag,
+  Tooltip,
+  Typography,
+  message,
+} from 'antd'
 import {
-  PlusOutlined, EditOutlined, DeleteOutlined, KeyOutlined, ReloadOutlined,
-} from '@ant-design/icons';
-import { useQuery, useMutation } from '@tanstack/react-query';
-import { AgGridReact } from 'ag-grid-react';
-import type { ColDef, IGetRowsParams } from 'ag-grid-community';
-import { userApi, deptApi, type UserDetail, type UserListItem } from '@/api/users';
+  DeleteOutlined,
+  EditOutlined,
+  KeyOutlined,
+} from '@ant-design/icons'
+import { useMutation, useQuery } from '@tanstack/react-query'
+import type { ColDef } from 'ag-grid-community'
+import type { AxiosError } from 'axios'
+import BillListPage from '@/components/base/BillListPage'
+import { deptApi, userApi, type UserDetail, type UserListItem, type UpdateUserRequest } from '@/api/users'
 
-const { Title } = Typography;
-const { Option } = Select;
+type UserGridRow = UserListItem
+
+const { Option } = Select
 
 const JOB_OPTIONS = [
   { value: 'A', label: 'A - 系统管理员' },
@@ -26,122 +39,160 @@ const JOB_OPTIONS = [
   { value: 'I', label: 'I - 仓库员' },
   { value: 'J', label: 'J - 仓库管理员' },
   { value: 'K', label: 'K - 生产班组' },
-];
+]
 
 const STATUS_OPTIONS = [
   { value: '启用', label: '启用' },
   { value: '停用', label: '停用' },
-];
+]
 
-type ModalMode = 'create' | 'edit' | 'resetPwd' | null;
+type ModalMode = 'create' | 'edit' | 'resetPwd' | null
+
+function getErrorMessage(error: unknown, fallback: string) {
+  const axiosError = error as AxiosError<{ message?: string }>
+  return axiosError.response?.data?.message ?? fallback
+}
+
+function getUserStatusTone(status?: string) {
+  if (status === '启用') return 'is-active'
+  if (status === '停用') return 'is-inactive'
+  return ''
+}
 
 export default function UserManagement() {
-  const gridRef = useRef<AgGridReact>(null);
-
-  const [modalMode, setModalMode] = useState<ModalMode>(null);
-  const [currentUser, setCurrentUser] = useState<Partial<UserDetail> | null>(null);
-  const [searchText, setSearchText] = useState('');
-  const [filterStatus, setFilterStatus] = useState<string | undefined>();
-
-  const [form] = Form.useForm();
-  const [pwdForm] = Form.useForm();
+  const [modalMode, setModalMode] = useState<ModalMode>(null)
+  const [currentUser, setCurrentUser] = useState<Partial<UserDetail> | null>(null)
+  const [filterStatus, setFilterStatus] = useState<string | undefined>()
+  const [refreshVersion, setRefreshVersion] = useState(0)
+  const [form] = Form.useForm()
+  const [pwdForm] = Form.useForm()
 
   const { data: depts = [] } = useQuery({
     queryKey: ['depts'],
     queryFn: () => deptApi.list(),
     staleTime: 5 * 60 * 1000,
-  });
+  })
 
   const createMut = useMutation({
     mutationFn: userApi.create,
-    onSuccess: () => { message.success('用户已创建'); closeModal(); refreshGrid(); },
-    onError: (e: any) => message.error(e.response?.data?.message ?? '创建失败'),
-  });
+    onSuccess: () => {
+      message.success('用户已创建')
+      closeModal()
+      refresh()
+    },
+    onError: (error) => message.error(getErrorMessage(error, '创建失败')),
+  })
 
   const updateMut = useMutation({
-    mutationFn: ({ id, data }: { id: string; data: any }) => userApi.update(id, data),
-    onSuccess: () => { message.success('保存成功'); closeModal(); refreshGrid(); },
-    onError: (e: any) => message.error(e.response?.data?.message ?? '保存失败'),
-  });
+    mutationFn: ({ id, data }: { id: string; data: UpdateUserRequest }) =>
+      userApi.update(id, data),
+    onSuccess: () => {
+      message.success('保存成功')
+      closeModal()
+      refresh()
+    },
+    onError: (error) => message.error(getErrorMessage(error, '保存失败')),
+  })
 
   const deleteMut = useMutation({
     mutationFn: userApi.delete,
-    onSuccess: () => { message.success('已停用'); refreshGrid(); },
-    onError: (e: any) => message.error(e.response?.data?.message ?? '操作失败'),
-  });
+    onSuccess: () => {
+      message.success('用户已停用')
+      refresh()
+    },
+    onError: (error) => message.error(getErrorMessage(error, '操作失败')),
+  })
 
   const resetPwdMut = useMutation({
     mutationFn: ({ id, pwd }: { id: string; pwd: string }) => userApi.resetPassword(id, pwd),
-    onSuccess: () => { message.success('密码已重置'); closeModal(); },
-    onError: (e: any) => message.error(e.response?.data?.message ?? '重置失败'),
-  });
+    onSuccess: () => {
+      message.success('密码已重置')
+      closeModal()
+    },
+    onError: (error) => message.error(getErrorMessage(error, '重置失败')),
+  })
 
-  function refreshGrid() {
-    gridRef.current?.api?.refreshInfiniteCache();
+  function refresh() {
+    setRefreshVersion((value) => value + 1)
   }
 
   function closeModal() {
-    setModalMode(null);
-    setCurrentUser(null);
-    form.resetFields();
-    pwdForm.resetFields();
+    setModalMode(null)
+    setCurrentUser(null)
+    form.resetFields()
+    pwdForm.resetFields()
   }
 
   async function openEdit(userId: string) {
-    const detail = await userApi.get(userId);
-    setCurrentUser(detail);
-    form.setFieldsValue(detail);
-    setModalMode('edit');
+    const detail = await userApi.get(userId)
+    setCurrentUser(detail)
+    form.setFieldsValue(detail)
+    setModalMode('edit')
   }
 
   function openCreate() {
-    form.resetFields();
-    form.setFieldsValue({ status: '启用', menuRights: '' });
-    setModalMode('create');
+    form.resetFields()
+    form.setFieldsValue({ status: '启用', menuRights: '' })
+    setModalMode('create')
   }
 
   function openResetPwd(user: UserListItem) {
-    setCurrentUser({ userId: user.userId });
-    pwdForm.resetFields();
-    setModalMode('resetPwd');
+    setCurrentUser({ userId: user.userId })
+    pwdForm.resetFields()
+    setModalMode('resetPwd')
   }
 
   async function handleFormSubmit() {
-    const values = await form.validateFields();
+    const values = await form.validateFields()
     if (modalMode === 'create') {
-      createMut.mutate(values);
+      createMut.mutate(values)
     } else if (modalMode === 'edit' && currentUser) {
-      const { userId: _id, password: _pw, ...rest } = values;
-      updateMut.mutate({ id: currentUser.userId!, data: rest });
+      const rest = { ...values }
+      delete rest.userId
+      delete rest.password
+      updateMut.mutate({ id: currentUser.userId!, data: rest })
     }
   }
 
   async function handleResetPwd() {
-    const { newPassword } = await pwdForm.validateFields();
-    resetPwdMut.mutate({ id: currentUser!.userId!, pwd: newPassword });
+    const { newPassword } = await pwdForm.validateFields()
+    resetPwdMut.mutate({ id: currentUser!.userId!, pwd: newPassword })
   }
 
-  const colDefs: ColDef<UserListItem>[] = [
-    { field: 'userId', headerName: '编号', width: 90, pinned: 'left' },
-    { field: 'userName', headerName: '姓名', width: 110 },
+  const colDefs: ColDef<UserGridRow>[] = [
+    { field: 'userId', headerName: '编号', width: 100, pinned: 'left' },
+    { field: 'userName', headerName: '姓名', width: 120 },
     {
-      field: 'job', headerName: '职务', width: 140,
-      valueFormatter: p => JOB_OPTIONS.find(o => o.value === p.value)?.label ?? (p.value ?? ''),
+      field: 'job',
+      headerName: '职务',
+      width: 180,
+      valueFormatter: (p) => JOB_OPTIONS.find((item) => item.value === p.value)?.label ?? (p.value ?? ''),
     },
-    { field: 'deptName', headerName: '部门', flex: 1, minWidth: 120 },
+    { field: 'deptName', headerName: '部门', flex: 1, minWidth: 160 },
     {
-      field: 'status', headerName: '状态', width: 80,
-      cellRenderer: (p: any) => (
-        <Tag color={p.value === '启用' ? 'success' : 'default'}>{p.value ?? '-'}</Tag>
+      field: 'status',
+      headerName: '状态',
+      width: 92,
+      cellRenderer: (p: { value?: string }) => (
+        <Tag className={`admin-status-tag ${getUserStatusTone(p.value)}`}>{p.value ?? '-'}</Tag>
       ),
     },
     {
-      headerName: '操作', width: 160, pinned: 'right', sortable: false,
-      cellRenderer: (p: any) => {
-        const user: UserListItem = p.data;
-        if (!user) return null;
+      headerName: '操作',
+      colId: '__actions__',
+      width: 132,
+      minWidth: 132,
+      pinned: 'right',
+      sortable: false,
+      resizable: false,
+      suppressMovable: true,
+      suppressSizeToFit: true,
+      cellRenderer: (p: { data?: UserGridRow }) => {
+        const user = p.data
+        if (!user) return null
+
         return (
-          <Space size={4}>
+          <Space size={8} className="admin-row-actions">
             <Tooltip title="编辑">
               <Button size="small" icon={<EditOutlined />} onClick={() => openEdit(user.userId)} />
             </Tooltip>
@@ -150,95 +201,84 @@ export default function UserManagement() {
             </Tooltip>
             <Tooltip title="停用用户">
               <Popconfirm
-                title={`确认停用 "${user.userName}"？`}
+                title={`确认停用“${user.userName}”？`}
                 onConfirm={() => deleteMut.mutate(user.userId)}
-                okText="停用" cancelText="取消"
+                okText="停用"
+                cancelText="取消"
               >
                 <Button size="small" danger icon={<DeleteOutlined />} />
               </Popconfirm>
             </Tooltip>
           </Space>
-        );
+        )
       },
     },
-  ];
+  ]
 
-  const datasource = {
-    getRows: async (params: IGetRowsParams) => {
-      const page = Math.floor(params.startRow / 20) + 1;
-      try {
-        const result = await userApi.list({
-          page, pageSize: 20,
-          search: searchText || undefined,
-          status: filterStatus,
-        });
-        params.successCallback(result.items, result.total);
-      } catch {
-        params.failCallback();
-      }
-    },
-  };
+  const statusFilter = (
+    <Select
+      placeholder="状态筛选"
+      allowClear
+      size="small"
+      style={{ width: 110 }}
+      value={filterStatus}
+      onChange={(value) => setFilterStatus(value)}
+    >
+      {STATUS_OPTIONS.map((option) => (
+        <Option key={option.value} value={option.value}>
+          {option.label}
+        </Option>
+      ))}
+    </Select>
+  )
 
   return (
-    <div style={{ height: '100%', display: 'flex', flexDirection: 'column', gap: 12 }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <Title level={4} style={{ margin: 0 }}>用户管理</Title>
-        <Space>
-          <Input.Search
-            placeholder="搜索编号/姓名"
-            allowClear
-            style={{ width: 200 }}
-            onSearch={v => { setSearchText(v); setTimeout(refreshGrid, 0); }}
-          />
-          <Select
-            placeholder="状态筛选"
-            allowClear
-            style={{ width: 100 }}
-            onChange={v => { setFilterStatus(v); setTimeout(refreshGrid, 0); }}
-          >
-            {STATUS_OPTIONS.map(o => <Option key={o.value} value={o.value}>{o.label}</Option>)}
-          </Select>
-          <Button icon={<ReloadOutlined />} onClick={refreshGrid}>刷新</Button>
-          <Button type="primary" icon={<PlusOutlined />} onClick={openCreate}>新增用户</Button>
-        </Space>
-      </div>
+    <>
+      <BillListPage<UserGridRow>
+        title="用户管理"
+        formName="用户管理"
+        showDateFilter={false}
+        fetchData={async (params) => {
+          const result = await userApi.list({
+            page: params.page,
+            pageSize: params.pageSize,
+            search: params.search as string,
+            status: filterStatus,
+          })
+          return { items: result.items, total: result.total }
+        }}
+        columnDefs={colDefs}
+        rowIdField="userId"
+        extraFilters={statusFilter}
+        filterKey={`${String(filterStatus)}-${refreshVersion}`}
+        onNew={openCreate}
+      />
 
-      <div className="ag-theme-alpine" style={{ flex: 1, minHeight: 400 }}>
-        <AgGridReact
-          ref={gridRef}
-          columnDefs={colDefs}
-          rowModelType="infinite"
-          datasource={datasource}
-          cacheBlockSize={20}
-          maxBlocksInCache={10}
-          rowHeight={36}
-          headerHeight={38}
-          defaultColDef={{ sortable: true, resizable: true }}
-          overlayNoRowsTemplate="<span>暂无用户数据</span>"
-        />
-      </div>
-
-      {/* Create / Edit Modal */}
       <Modal
         open={modalMode === 'create' || modalMode === 'edit'}
         title={modalMode === 'create' ? '新增用户' : '编辑用户'}
         onCancel={closeModal}
         onOk={handleFormSubmit}
         confirmLoading={createMut.isPending || updateMut.isPending}
-        width={640}
+        width={680}
         destroyOnClose
       >
         <Form form={form} layout="vertical" style={{ marginTop: 16 }}>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0 16px' }}>
             <Form.Item
-              name="userId" label="用户编号"
-              rules={[{ required: true, message: '请输入用户编号' }, { max: 5, message: '编号最长5位' }]}
+              name="userId"
+              label="用户编号"
+              rules={[
+                { required: true, message: '请输入用户编号' },
+                { max: 5, message: '编号最长 5 位' },
+              ]}
             >
-              <Input disabled={modalMode === 'edit'} placeholder="最长5位" />
+              <Input disabled={modalMode === 'edit'} placeholder="最长 5 位" />
             </Form.Item>
 
             <Form.Item
-              name="userName" label="姓名"
+              name="userName"
+              label="姓名"
               rules={[{ required: true, message: '请输入姓名' }]}
             >
               <Input />
@@ -246,8 +286,12 @@ export default function UserManagement() {
 
             {modalMode === 'create' && (
               <Form.Item
-                name="password" label="初始密码"
-                rules={[{ required: true, message: '请设置初始密码' }, { min: 4 }]}
+                name="password"
+                label="初始密码"
+                rules={[
+                  { required: true, message: '请设置初始密码' },
+                  { min: 4, message: '密码至少 4 位' },
+                ]}
               >
                 <Input.Password />
               </Form.Item>
@@ -255,39 +299,60 @@ export default function UserManagement() {
 
             <Form.Item name="job" label="职务角色">
               <Select placeholder="请选择角色" allowClear>
-                {JOB_OPTIONS.map(o => <Option key={o.value} value={o.value}>{o.label}</Option>)}
+                {JOB_OPTIONS.map((option) => (
+                  <Option key={option.value} value={option.value}>
+                    {option.label}
+                  </Option>
+                ))}
               </Select>
             </Form.Item>
 
             <Form.Item name="deptCode" label="部门">
               <Select
                 placeholder="请选择部门"
-                allowClear showSearch
+                allowClear
+                showSearch
                 filterOption={(input, option) =>
                   String(option?.children ?? '').toLowerCase().includes(input.toLowerCase())
                 }
-                onChange={val => {
-                  const dept = depts.find(d => d.code === val);
-                  form.setFieldValue('deptName', dept?.name ?? '');
+                onChange={(value) => {
+                  const dept = depts.find((item) => item.code === value)
+                  form.setFieldValue('deptName', dept?.name ?? '')
                 }}
               >
-                {depts.map(d => (
-                  <Option key={d.code} value={d.code}>{d.code} - {d.name}</Option>
+                {depts.map((dept) => (
+                  <Option key={dept.code} value={dept.code}>
+                    {dept.code} - {dept.name}
+                  </Option>
                 ))}
               </Select>
             </Form.Item>
-            <Form.Item name="deptName" hidden><Input /></Form.Item>
+            <Form.Item name="deptName" hidden>
+              <Input />
+            </Form.Item>
 
             <Form.Item name="status" label="状态">
               <Select>
-                {STATUS_OPTIONS.map(o => <Option key={o.value} value={o.value}>{o.label}</Option>)}
+                {STATUS_OPTIONS.map((option) => (
+                  <Option key={option.value} value={option.value}>
+                    {option.label}
+                  </Option>
+                ))}
               </Select>
             </Form.Item>
 
-            <Form.Item name="phone" label="电话"><Input /></Form.Item>
-            <Form.Item name="email" label="邮箱"><Input /></Form.Item>
-            <Form.Item name="bindFactory" label="所属工厂"><Input /></Form.Item>
-            <Form.Item name="companyCode" label="所属公司"><Input /></Form.Item>
+            <Form.Item name="phone" label="电话">
+              <Input />
+            </Form.Item>
+            <Form.Item name="email" label="邮箱">
+              <Input />
+            </Form.Item>
+            <Form.Item name="bindFactory" label="所属工厂">
+              <Input />
+            </Form.Item>
+            <Form.Item name="companyCode" label="所属公司">
+              <Input />
+            </Form.Item>
           </div>
 
           <Form.Item
@@ -296,12 +361,12 @@ export default function UserManagement() {
               <span>
                 菜单权限{' '}
                 <Typography.Text type="secondary" style={{ fontSize: 12 }}>
-                  （填 AllMenu 表示全部权限，或填具体权限键名）
+                  （填 `AllMenu` 表示全部权限，或填写具体权限键名）
                 </Typography.Text>
               </span>
             }
           >
-            <Input.TextArea rows={3} placeholder="AllMenu  或  ;SalesContract;PurchaseOrder;" />
+            <Input.TextArea rows={3} placeholder="AllMenu 或 ;SalesContract;PurchaseOrder;" />
           </Form.Item>
 
           <Form.Item
@@ -310,20 +375,19 @@ export default function UserManagement() {
               <span>
                 客户范围{' '}
                 <Typography.Text type="secondary" style={{ fontSize: 12 }}>
-                  （留空 = 可访问全部客户）
+                  （留空表示可访问全部客户）
                 </Typography.Text>
               </span>
             }
           >
-            <Input.TextArea rows={2} placeholder="客户简称列表，分号分隔" />
+            <Input.TextArea rows={2} placeholder="客户简称列表，用分号分隔" />
           </Form.Item>
         </Form>
       </Modal>
 
-      {/* Reset Password Modal */}
       <Modal
         open={modalMode === 'resetPwd'}
-        title={`重置密码 — ${currentUser?.userId ?? ''}`}
+        title={`重置密码 - ${currentUser?.userId ?? ''}`}
         onCancel={closeModal}
         onOk={handleResetPwd}
         confirmLoading={resetPwdMut.isPending}
@@ -331,20 +395,25 @@ export default function UserManagement() {
       >
         <Form form={pwdForm} layout="vertical" style={{ marginTop: 16 }}>
           <Form.Item
-            name="newPassword" label="新密码"
-            rules={[{ required: true }, { min: 4, message: '至少4位' }]}
+            name="newPassword"
+            label="新密码"
+            rules={[
+              { required: true, message: '请输入新密码' },
+              { min: 4, message: '至少 4 位' },
+            ]}
           >
             <Input.Password />
           </Form.Item>
           <Form.Item
-            name="confirmPassword" label="确认新密码"
+            name="confirmPassword"
+            label="确认新密码"
             dependencies={['newPassword']}
             rules={[
-              { required: true },
+              { required: true, message: '请再次输入新密码' },
               ({ getFieldValue }) => ({
                 validator(_, value) {
-                  if (!value || getFieldValue('newPassword') === value) return Promise.resolve();
-                  return Promise.reject(new Error('两次密码不一致'));
+                  if (!value || getFieldValue('newPassword') === value) return Promise.resolve()
+                  return Promise.reject(new Error('两次密码输入不一致'))
                 },
               }),
             ]}
@@ -353,6 +422,6 @@ export default function UserManagement() {
           </Form.Item>
         </Form>
       </Modal>
-    </div>
-  );
+    </>
+  )
 }

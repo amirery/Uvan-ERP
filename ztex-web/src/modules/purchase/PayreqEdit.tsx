@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import {
-  Drawer, Form, Input, DatePicker, Select, Button, Space,
+  Modal, Form, Input, DatePicker, Select, Button, Space,
   Typography, Divider, InputNumber, message, Spin,
 } from 'antd'
 import dayjs from 'dayjs'
@@ -105,12 +105,12 @@ export default function PayreqEdit({ open, billNo, onClose, onSaved }: Props) {
   }
 
   return (
-    <Drawer
+    <Modal
       open={open}
-      onClose={onClose}
+      onCancel={onClose}
       title={isEdit ? `编辑付款申请单 ${billNo}` : '新建付款申请单'}
       width="min(900px, 96vw)"
-      extra={
+      footer={
         <Space>
           <Button onClick={onClose}>取消</Button>
           <Button type="primary" loading={saving} onClick={handleSave}>保存</Button>
@@ -211,6 +211,6 @@ export default function PayreqEdit({ open, billNo, onClose, onSaved }: Props) {
           </Form.Item>
         </Form>
       )}
-    </Drawer>
+    </Modal>
   )
 }

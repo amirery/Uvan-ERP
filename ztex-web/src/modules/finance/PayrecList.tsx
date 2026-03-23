@@ -38,6 +38,7 @@ export default function PayrecList() {
           search: params.search as string,
         })}
         columnDefs={colDefs}
+        layoutKey={editOpen}
         rowIdField="付款编号"
         onNew={() => { setEditNo(null); setEditOpen(true) }}
         onEdit={row => { setEditNo(row.付款编号 as string); setEditOpen(true) }}
