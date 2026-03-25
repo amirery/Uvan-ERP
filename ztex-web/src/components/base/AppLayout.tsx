@@ -28,12 +28,15 @@ const menuItems = [
   {
     key: 'sales', label: '销售合同', icon: <ShoppingOutlined />,
     children: [
+      { key: 'sales/ddh', label: '订单号申请' },
       { key: 'sales/wxht', label: '外销合同' },
       { key: 'sales/cgjght', label: '购销合同' },
       { key: 'sales/xsht', label: '销售合同' },
       { key: 'sales/xjd', label: '客户询价单' },
       { key: 'sales/khgz', label: '客户跟踪' },
       { key: 'sales/ddpsb', label: '订单评审' },
+      { key: 'sales/dz', label: '单证管理' },
+      { key: 'sales/ypkfd', label: '样品开发单' },
     ],
   },
   {
@@ -41,6 +44,9 @@ const menuItems = [
     children: [
       { key: 'purchase/cgsq', label: '采购申请' },
       { key: 'purchase/gysbj', label: '供应商报价' },
+      { key: 'purchase/mldg', label: '面料采购合同' },
+      { key: 'purchase/flcg', label: '辅料采购合同' },
+      { key: 'purchase/cpjg', label: '成品加工合同' },
       { key: 'purchase/payreq', label: '付款申请' },
     ],
   },
@@ -50,7 +56,13 @@ const menuItems = [
       { key: 'production/ctd', label: '生产传递单' },
       { key: 'production/wgd', label: '完工单' },
       { key: 'production/pmc', label: 'PMC计划' },
+      { key: 'production/mljh', label: '面料计划' },
+      { key: 'production/fljh', label: '辅料计划' },
       { key: 'production/wfjgd', label: '外发加工单' },
+      { key: 'production/rw', label: '生产任务' },
+      { key: 'production/bgd', label: '产量报工单' },
+      { key: 'production/rksm', label: '入库扫码记录' },
+      { key: 'production/smqd', label: '工序扫码待处理' },
     ],
   },
   {
@@ -59,6 +71,7 @@ const menuItems = [
       { key: 'inventory/rk', label: '入库单' },
       { key: 'inventory/ck', label: '出库单' },
       { key: 'inventory/balance', label: '库存余额' },
+      { key: 'inventory/kufeng', label: '库丰查询' },
       { key: 'inventory/cprkd', label: '成品入库单' },
       { key: 'inventory/cpckd', label: '成品出库单' },
     ],
@@ -69,6 +82,11 @@ const menuItems = [
       { key: 'finance/bank', label: '银行账' },
       { key: 'finance/bankhzb', label: '银行对账单' },
       { key: 'finance/shoukuan', label: '收款记录' },
+      { key: 'finance/jh', label: '结汇记录' },
+      { key: 'finance/fpfy', label: '订单费用管理' },
+      { key: 'finance/cbhz', label: '成本核算表' },
+      { key: 'finance/yszk', label: '应收账款(国外)' },
+      { key: 'finance/yfzk', label: '应付账款' },
       { key: 'finance/payrec', label: '付款记录' },
       { key: 'finance/kp', label: '开票记录' },
       { key: 'finance/fp', label: '发票记录' },
@@ -101,6 +119,9 @@ const menuItems = [
     children: [
       { key: 'master/customers', label: '客户档案' },
       { key: 'master/products', label: '产品档案' },
+      { key: 'master/wlbm', label: '物料编码库' },
+      { key: 'master/hxk', label: '产品花型库' },
+      { key: 'master/gys', label: '供应商管理' },
     ],
   },
   {
@@ -108,6 +129,8 @@ const menuItems = [
     children: [
       { key: 'admin/users', label: '用户管理' },
       { key: 'admin/employees', label: '员工管理' },
+      { key: 'admin/fcode', label: '基础代码库' },
+      { key: 'admin/gsth', label: '公司抬头编辑' },
     ],
   },
 ]
