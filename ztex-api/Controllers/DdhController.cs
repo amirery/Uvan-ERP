@@ -12,14 +12,14 @@ public class DdhController(DdhService svc) : ControllerBase
     [HttpGet]
     public async Task<IActionResult> List(
         [FromQuery] string? search,
-        [FromQuery] string? dept,
-        [FromQuery] int? year,
-        [FromQuery] int? month,
-        [FromQuery] string? customer,
+        [FromQuery] string? dateFrom,
+        [FromQuery] string? dateTo,
         [FromQuery] int page = 1,
         [FromQuery] int pageSize = 50)
     {
-        var (items, total) = await svc.ListAsync(search, dept, year, month, customer, page, pageSize);
+        DateTime? from = DateTime.TryParse(dateFrom, out var f) ? f : null;
+        DateTime? to = DateTime.TryParse(dateTo, out var t) ? t : null;
+        var (items, total) = await svc.ListAsync(search, from, to, page, pageSize);
         return Ok(new { items, total });
     }
 

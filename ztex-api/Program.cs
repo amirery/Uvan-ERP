@@ -13,11 +13,11 @@ var connStr = builder.Configuration.GetConnectionString("DefaultConnection");
 
 // 主 DbContext（Scaffold 自动生成，包含全部 454 张表）
 builder.Services.AddDbContext<ZtexScaffoldContext>(options =>
-    options.UseSqlServer(connStr));
+    options.UseSqlServer(connStr, o => o.UseCompatibilityLevel(100)));
 
 // 兼容旧手写 DbContext（包含自定义实体，逐步迁移）
 builder.Services.AddDbContext<ZtexDbContext>(options =>
-    options.UseSqlServer(connStr));
+    options.UseSqlServer(connStr, o => o.UseCompatibilityLevel(100)));
 
 // JWT 认证
 var jwtKey = builder.Configuration["Jwt:Key"]

@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using ZtexApi.Models.Generated;
 
 namespace ZtexApi.Services;
 

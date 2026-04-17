@@ -1,5 +1,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using ZtexApi.Models.Generated;
 using ZtexApi.Services;
 
 namespace ZtexApi.Controllers;
@@ -9,10 +11,37 @@ namespace ZtexApi.Controllers;
 public class AuthController : ControllerBase
 {
     private readonly AuthService _auth;
+    private readonly ZtexScaffoldContext _db;
 
-    public AuthController(AuthService auth)
+    public AuthController(AuthService auth, ZtexScaffoldContext db)
     {
         _auth = auth;
+        _db = db;
+    }
+
+    /// <summary>获取部门列表（公开接口，登录页使用）</summary>
+    [HttpGet("depts")]
+    public async Task<IActionResult> Depts()
+    {
+        var depts = await _db.用户表s
+            .Where(u => u.状态 != "停用" && u.部门名称 != null && u.部门名称 != "")
+            .Select(u => u.部门名称!)
+            .Distinct()
+            .OrderBy(n => n)
+            .ToListAsync();
+        return Ok(depts);
+    }
+
+    /// <summary>按部门获取用户列表（公开接口，登录页使用）</summary>
+    [HttpGet("users")]
+    public async Task<IActionResult> Users([FromQuery] string dept)
+    {
+        var users = await _db.用户表s
+            .Where(u => u.部门名称 == dept && u.状态 != "停用")
+            .OrderBy(u => u.编号)
+            .Select(u => new { userId = u.编号, userName = u.姓名 })
+            .ToListAsync();
+        return Ok(users);
     }
 
     [HttpPost("login")]
@@ -20,7 +49,7 @@ public class AuthController : ControllerBase
     {
         var result = await _auth.LoginAsync(req.Username, req.Password);
         if (result == null)
-            return Unauthorized(new { message = "用户名或密码错误" });
+            return Unauthorized(new { message = "密码错误" });
 
         // Refresh token 存入 httpOnly cookie
         Response.Cookies.Append("refresh_token", result.RefreshToken, new CookieOptions

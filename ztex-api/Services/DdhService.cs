@@ -14,17 +14,16 @@ public record DdhListItem(
     string? 产品名称,
     string? 数量,
     string? 订单状态,
-    string? 目的港,
-    DateTime? 下单日期,
     DateTime? 工厂交期,
     string? 船期,
-    string? 加工单位,
     string? 操作人,
     string? 理单人员,
-    string? 工厂,
-    string? 部门名称,
-    bool? 完成,
-    string? 签审状态
+    bool? 工厂已完成,
+    string? 面料情况,
+    string? 辅料情况,
+    string? 产品类别,
+    double? 已完成数量,
+    string? 订单备注
 );
 
 public record DdhDetailDto(
@@ -102,36 +101,62 @@ public record SaveDdhRequest(
 public class DdhService(ZtexScaffoldContext db, SequenceService seq)
 {
     public async Task<(List<DdhListItem> Items, int Total)> ListAsync(
-        string? search, string? dept, int? year, int? month, string? customer,
+        string? search, DateTime? dateFrom, DateTime? dateTo,
         int page, int pageSize)
     {
         var q = db.订单号表s.AsQueryable();
 
         if (!string.IsNullOrWhiteSpace(search))
-            q = q.Where(x => x.订单号.Contains(search) || x.客户简称!.Contains(search) || x.产品名称!.Contains(search) || x.客户订单号!.Contains(search));
-        if (!string.IsNullOrWhiteSpace(dept))
-            q = q.Where(x => x.部门名称 == dept);
-        if (year.HasValue)
-            q = q.Where(x => x.日期.HasValue && x.日期.Value.Year == year.Value);
-        if (month.HasValue)
-            q = q.Where(x => x.日期.HasValue && x.日期.Value.Month == month.Value);
-        if (!string.IsNullOrWhiteSpace(customer))
-            q = q.Where(x => x.客户简称 == customer || x.客户名称!.Contains(customer));
+        {
+            var s = search.Trim();
+            q = q.Where(x =>
+                x.订单号.Contains(s) ||
+                (x.客户订单号 != null && x.客户订单号.Contains(s)) ||
+                (x.客户简称 != null && x.客户简称.Contains(s)) ||
+                (x.客户名称 != null && x.客户名称.Contains(s)) ||
+                (x.产品名称 != null && x.产品名称.Contains(s)) ||
+                (x.订单来源 != null && x.订单来源.Contains(s)) ||
+                (x.订单状态 != null && x.订单状态.Contains(s)) ||
+                (x.操作人 != null && x.操作人.Contains(s)) ||
+                (x.理单人员 != null && x.理单人员.Contains(s)) ||
+                (x.面料情况 != null && x.面料情况.Contains(s)) ||
+                (x.辅料情况 != null && x.辅料情况.Contains(s)) ||
+                (x.产品类别 != null && x.产品类别.Contains(s)) ||
+                (x.订单备注 != null && x.订单备注.Contains(s)) ||
+                (x.数量 != null && x.数量.Contains(s)) ||
+                (x.船期 != null && x.船期.Contains(s))
+            );
+        }
+        if (dateFrom.HasValue)
+            q = q.Where(x => x.日期 >= dateFrom.Value);
+        if (dateTo.HasValue)
+            q = q.Where(x => x.日期 < dateTo.Value.AddDays(1));
 
         var total = await q.CountAsync();
-        var items = await q.OrderByDescending(x => x.日期).ThenByDescending(x => x.Id)
-            .Skip((page - 1) * pageSize).Take(pageSize)
+
+        // SQL Server 2008 不支持 OFFSET...FETCH，使用 raw SQL 分页
+        var ordered = q
+            .OrderByDescending(x => x.更新日期)
+            .ThenByDescending(x => x.订单号);
+
+        // 用 AsEnumerable 在内存中分页（数据量可控时安全）
+        // 先只取前 page*pageSize 条记录到内存
+        var topN = page * pageSize;
+        var allItems = await ordered
+            .Take(topN)
             .Select(x => new DdhListItem(
                 x.Id, x.订单号, x.日期, x.订单来源, x.客户订单号, x.客户简称,
-                x.产品名称, x.数量, x.订单状态, x.目的港, x.下单日期, x.工厂交期,
-                x.船期, x.加工单位, x.操作人, x.理单人员, x.工厂, x.部门名称, x.完成, x.签审状态))
+                x.产品名称, x.数量, x.订单状态, x.工厂交期, x.船期,
+                x.操作人, x.理单人员, x.工厂已完成, x.面料情况, x.辅料情况,
+                x.产品类别, x.已完成数量, x.订单备注))
             .ToListAsync();
+        var items = allItems.Skip((page - 1) * pageSize).ToList();
         return (items, total);
     }
 
     public async Task<DdhDetailDto?> GetAsync(int id)
     {
-        var x = await db.订单号表s.FindAsync(id);
+        var x = await db.订单号表s.FirstOrDefaultAsync(e => e.Id == id);
         if (x == null) return null;
         return ToDto(x);
     }
@@ -147,7 +172,7 @@ public class DdhService(ZtexScaffoldContext db, SequenceService seq)
 
     public async Task<DdhDetailDto?> UpdateAsync(int id, SaveDdhRequest req)
     {
-        var entity = await db.订单号表s.FindAsync(id);
+        var entity = await db.订单号表s.FirstOrDefaultAsync(e => e.Id == id);
         if (entity == null) return null;
         Apply(entity, req);
         await db.SaveChangesAsync();
@@ -156,7 +181,7 @@ public class DdhService(ZtexScaffoldContext db, SequenceService seq)
 
     public async Task DeleteAsync(int id)
     {
-        var entity = await db.订单号表s.FindAsync(id);
+        var entity = await db.订单号表s.FirstOrDefaultAsync(e => e.Id == id);
         if (entity != null) { db.订单号表s.Remove(entity); await db.SaveChangesAsync(); }
     }
 

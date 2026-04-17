@@ -10,17 +10,16 @@ export interface DdhListItem {
   产品名称: string | null
   数量: string | null
   订单状态: string | null
-  目的港: string | null
-  下单日期: string | null
   工厂交期: string | null
   船期: string | null
-  加工单位: string | null
   操作人: string | null
   理单人员: string | null
-  工厂: string | null
-  部门名称: string | null
-  完成: boolean | null
-  签审状态: string | null
+  工厂已完成: boolean | null
+  面料情况: string | null
+  辅料情况: string | null
+  产品类别: string | null
+  已完成数量: number | null
+  订单备注: string | null
 }
 
 export interface DdhDetailDto {
@@ -96,7 +95,7 @@ export interface SaveDdhRequest {
 }
 
 export const ddhApi = {
-  list: (params: { search?: string; dept?: string; year?: number; month?: number; customer?: string; page?: number; pageSize?: number }) =>
+  list: (params: { search?: string; dateFrom?: string; dateTo?: string; page?: number; pageSize?: number; [key: string]: unknown }) =>
     apiClient.get<{ items: DdhListItem[]; total: number }>('/ddh', { params }).then(r => r.data),
   get: (id: number) =>
     apiClient.get<DdhDetailDto>(`/ddh/${id}`).then(r => r.data),
