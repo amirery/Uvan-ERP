@@ -96,6 +96,7 @@ export interface BillListPageProps<T> {
   extraFilters?: React.ReactNode
   filterKey?: unknown
   layoutKey?: unknown
+  noHeader?: boolean
 }
 
 export default function BillListPage<T>({
@@ -116,6 +117,7 @@ export default function BillListPage<T>({
   extraFilters,
   filterKey,
   layoutKey,
+  noHeader = false,
 }: BillListPageProps<T>) {
   const navigate = useNavigate()
   const { canEdit, canDelete, canPrint } = usePermission()
@@ -364,8 +366,8 @@ export default function BillListPage<T>({
       if (!toolbarEl) return
       const rect = toolbarEl.getBoundingClientRect()
       // grid top = toolbar bottom + 12px gap
-      // grid bottom = viewport bottom - 24px content margin - 24px content padding - 8px grid padding
-      const available = window.innerHeight - rect.bottom - 12 - 24 - 8
+      // grid bottom = viewport bottom - 12px content padding bottom - 8px grid padding
+      const available = window.innerHeight - rect.bottom - 12 - 12 - 8
       setGridHeight(Math.max(300, available))
     }
     compute()
@@ -376,23 +378,28 @@ export default function BillListPage<T>({
   }, [])
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', height: '100%', gap: 12 }}>
+    <div style={{ display: 'flex', flexDirection: 'column', height: '100%', gap: 6 }}>
+      {/* Page Title Header */}
+      {!noHeader && (
+        <div style={{ flexShrink: 0, padding: '0 2px' }}>
+          <Typography.Text style={{ fontSize: 14, fontWeight: 700, color: '#2f3b50' }}>
+            {title}
+          </Typography.Text>
+        </div>
+      )}
       {/* Toolbar */}
       <Flex
         ref={toolbarRef}
         wrap="wrap"
-        gap={8}
+        gap={4}
         align="center"
         style={{
-          padding: '10px 12px',
+          padding: '4px 10px',
           border: '1px solid #e6ebf2',
-          borderRadius: 10,
+          borderRadius: 8,
           background: '#f8fafd',
         }}
       >
-        <Typography.Text style={{ fontSize: 16, fontWeight: 700, color: '#2f3b50', marginRight: 8 }}>
-          {title}
-        </Typography.Text>
 
         <Space wrap size={4}>
           {extraFilters}

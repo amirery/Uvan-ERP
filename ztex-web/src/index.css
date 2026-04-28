@@ -638,3 +638,97 @@ body.ant-scrolling-effect {
     flex: 1 1 100%;
   }
 }
+
+/* ── Module-level tabs (AppLayout multi-tab bar) ── */
+.module-level-tabs > .ant-tabs-nav {
+  min-height: 0;
+}
+.module-level-tabs .ant-tabs-tab {
+  padding: 4px 12px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  line-height: 1.4 !important;
+}
+.module-level-tabs .ant-tabs-content-holder {
+  display: none; /* content rendered manually via display:none toggle */
+}
+
+/* ── Left-side Vertical Narrow Tabs (DdhList) ──────── */
+.ddh-compact-tabs {
+  height: 100%;
+}
+
+/* Narrow right nav: 1 Chinese char wide */
+.ddh-compact-tabs.ant-tabs-right > .ant-tabs-nav {
+  width: 32px !important;
+  min-width: 32px !important;
+  background: #f8fafd;
+  border-left: 1px solid #e6ebf2;
+}
+.ddh-compact-tabs.ant-tabs-right > .ant-tabs-nav .ant-tabs-nav-wrap {
+  justify-content: flex-start;
+}
+
+/* Each tab: column layout (close button on top, text below) */
+.ddh-compact-tabs .ant-tabs-tab {
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  width: 28px !important;
+  min-width: 28px !important;
+  max-width: 28px !important;
+  padding: 6px 0 8px !important;
+  margin: 0 0 3px 0 !important;
+  border-radius: 4px !important;
+  height: auto !important;
+  overflow: hidden !important;
+}
+
+/* Close button at the top */
+.ddh-compact-tabs .ant-tabs-tab .ant-tabs-tab-remove {
+  order: -1 !important;
+  margin: 0 0 5px 0 !important;
+  width: 14px !important;
+  height: 14px !important;
+  min-width: 14px !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  font-size: 9px !important;
+  line-height: 1 !important;
+  border-radius: 3px !important;
+}
+
+/* Vertical text — characters stacked top to bottom */
+.ddh-compact-tabs .ant-tabs-tab-btn {
+  writing-mode: vertical-rl !important;
+  text-orientation: mixed !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  letter-spacing: 1px !important;
+  max-height: 180px !important;
+  overflow: hidden !important;
+  line-height: 1 !important;
+  padding: 0 !important;
+}
+
+/* Active tab */
+.ddh-compact-tabs .ant-tabs-tab.ant-tabs-tab-active .ant-tabs-tab-btn {
+  color: #4f46e5 !important;
+  font-weight: 700 !important;
+}
+
+/* Content fills remaining space */
+.ddh-compact-tabs .ant-tabs-content-holder {
+  height: 100%;
+  overflow: hidden;
+}
+.ddh-compact-tabs .ant-tabs-content {
+  height: 100%;
+}
+.ddh-compact-tabs .ant-tabs-tabpane {
+  height: 100%;
+  padding: 0 !important;
+}

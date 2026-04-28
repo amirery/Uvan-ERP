@@ -55,6 +55,8 @@ public record DdhDetailDto(
     string? 签审状态,
     bool? 完成,
     bool? 工厂已完成,
+    string? 面料情况,
+    string? 辅料情况,
     string? 订单备注,
     string? 备注,
     string? 产品类别,
@@ -90,6 +92,8 @@ public record SaveDdhRequest(
     string? 签审状态,
     bool? 完成,
     bool? 工厂已完成,
+    string? 面料情况,
+    string? 辅料情况,
     string? 订单备注,
     string? 备注,
     string? 产品类别,
@@ -213,12 +217,15 @@ public class DdhService(ZtexScaffoldContext db, SequenceService seq)
         e.签审状态 = r.签审状态;
         e.完成 = r.完成;
         e.工厂已完成 = r.工厂已完成;
+        e.面料情况 = r.面料情况;
+        e.辅料情况 = r.辅料情况;
         e.订单备注 = r.订单备注;
         e.备注 = r.备注;
         e.产品类别 = r.产品类别;
         e.产品款式 = r.产品款式;
         e.所属公司 = r.所属公司;
         e.销售金额 = r.销售金额;
+        e.更新日期 = DateTime.Now;
         return e;
     }
 
@@ -227,6 +234,6 @@ public class DdhService(ZtexScaffoldContext db, SequenceService seq)
         x.客户编号, x.客户简称, x.客户名称, x.产品编号, x.产品名称, x.数量,
         x.目的港, x.下单日期, x.工厂交期, x.船期, x.加工单位, x.操作人,
         x.部门编号, x.部门名称, x.业务员编号, x.业务员名称, x.理单人员, x.工厂,
-        x.订单状态, x.签审状态, x.完成, x.工厂已完成, x.订单备注, x.备注,
+        x.订单状态, x.签审状态, x.完成, x.工厂已完成, x.面料情况, x.辅料情况, x.订单备注, x.备注,
         x.产品类别, x.产品款式, x.所属公司, x.销售金额);
 }

@@ -46,13 +46,14 @@ export default function DdhList() {
   const tabCounter = useRef(0)
 
   const openEditTab = useCallback((id: number | null, orderNo?: string) => {
-    if (id !== null) {
+    const isEdit = id !== null
+    if (isEdit) {
       const existing = tabs.find(t => t.editId === id)
       if (existing) { setActiveKey(existing.key); return }
     }
     tabCounter.current++
     const key = `edit-${tabCounter.current}`
-    const label = id ? `编辑: ${orderNo ?? id}` : '新建订单号'
+    const label = isEdit ? `编辑: ${orderNo ?? id}` : '新建订单号'
     setTabs(prev => [...prev, { key, label, editId: id }])
     setActiveKey(key)
   }, [tabs])
@@ -106,9 +107,11 @@ export default function DdhList() {
       key: 'list',
       label: '订单号列表',
       closable: false,
+      forceRender: true,
       children: (
         <BillListPage<DdhListItem>
           title="订单号申请"
+          noHeader
           formName="订单号申请"
           fetchData={p => ddhApi.list(p)}
           columnDefs={columns}
@@ -140,6 +143,8 @@ export default function DdhList() {
     <Tabs
       type="editable-card"
       hideAdd
+      size="small"
+      tabPosition="right"
       activeKey={activeKey}
       onChange={setActiveKey}
       onEdit={(targetKey, action) => {
@@ -147,6 +152,7 @@ export default function DdhList() {
       }}
       items={tabItems}
       style={{ height: '100%' }}
+      className="ddh-compact-tabs"
     />
   )
 }

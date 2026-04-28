@@ -51,6 +51,8 @@ export interface DdhDetailDto {
   签审状态: string | null
   完成: boolean | null
   工厂已完成: boolean | null
+  面料情况: string | null
+  辅料情况: string | null
   订单备注: string | null
   备注: string | null
   产品类别: string | null
@@ -86,6 +88,8 @@ export interface SaveDdhRequest {
   签审状态?: string
   完成?: boolean
   工厂已完成?: boolean
+  面料情况?: string
+  辅料情况?: string
   订单备注?: string
   备注?: string
   产品类别?: string

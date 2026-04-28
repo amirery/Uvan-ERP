@@ -17,11 +17,12 @@ export default function DdhEdit({ id, onSaved, onCancel }: Props) {
   const [form] = Form.useForm()
   const [loading, setLoading] = useState(false)
   const [saving, setSaving] = useState(false)
+  const isEdit = id !== null
 
   useEffect(() => {
-    if (id) {
+    if (isEdit) {
       setLoading(true)
-      ddhApi.get(id).then(d => {
+      ddhApi.get(id as number).then(d => {
         form.setFieldsValue({
           ...d,
           日期: d.日期 ? dayjs(d.日期) : null,
@@ -34,7 +35,7 @@ export default function DdhEdit({ id, onSaved, onCancel }: Props) {
       form.resetFields()
       form.setFieldValue('日期', dayjs())
     }
-  }, [id, form])
+  }, [id, form, isEdit])
 
   async function handleSave() {
     const v = await form.validateFields()
@@ -46,7 +47,7 @@ export default function DdhEdit({ id, onSaved, onCancel }: Props) {
     }
     setSaving(true)
     try {
-      if (id) await ddhApi.update(id, payload)
+      if (isEdit) await ddhApi.update(id as number, payload)
       else await ddhApi.create(payload)
       message.success('已保存')
       onSaved()
@@ -62,7 +63,7 @@ export default function DdhEdit({ id, onSaved, onCancel }: Props) {
       <Card
         title={
           <Title level={5} style={{ margin: 0 }}>
-            {id ? '编辑订单号' : '申请新订单号'}
+            {isEdit ? '编辑订单号' : '申请新订单号'}
           </Title>
         }
         extra={
